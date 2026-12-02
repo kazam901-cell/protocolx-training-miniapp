@@ -218,87 +218,64 @@ function createProfileRow(label, value) {
 
 function renderAthleteHome(user) {
 
-    const page = createElement(
-        "section",
-        "page-content"
+    const page = createElement("section", "page-content");
+
+    const brand = createElement("div", "brand");
+    const logo = createElement("img", "brand-logo");
+    logo.src = new URL("../assets/images/protocolx-logo-glow.svg", import.meta.url).href;
+    logo.alt = "ProtocolX Training";
+    logo.width = 1123;
+    logo.height = 255;
+    brand.append(logo);
+
+    const name = user.first_name.trim();
+    const greeting = name ? `Добро пожаловать, ${name}!` : "Добро пожаловать!";
+
+    const statistics = createElement("div", "bento-grid");
+    const nextWorkout = createElement("section", "card card-accent stack bento-span-2");
+    const heading = createElement("div", "page-header");
+    heading.append(
+        createElement("h2", "card-title", "Следующая тренировка"),
+        createIcon("training")
     );
-
-    const name =
-        user.first_name.trim();
-
-    const greeting = name
-        ? `Добро пожаловать, ${name}!`
-        : "Добро пожаловать!";
-
-    page.append(
-        createPageHeader(
-            greeting,
-            "Личный кабинет спортсмена"
-        )
-    );
-
-    const nextWorkout = createElement(
-        "section",
-        "card stack"
-    );
-
     nextWorkout.append(
-        createIcon("training"),
-
-        createElement(
-            "h2",
-            "card-title",
-            "Следующая тренировка"
-        ),
-
-        createElement(
-            "p",
-            "card-description",
-            "Данные пока не подключены."
-        ),
-
-        createDevelopmentButton(
-            "Начать тренировку"
-        )
+        heading,
+        createElement("div", "stat-value", "—"),
+        createElement("p", "card-description", "Данные программы пока не подключены."),
+        createDevelopmentButton("Начать тренировку")
     );
-
-    const statistics = createElement(
-        "div",
-        "grid-2"
-    );
-
     statistics.append(
-        createStatCard(
-            "Тренировки",
-            "training"
-        ),
+        nextWorkout,
+        createStatCard("Тренировки", "training"),
+        createStatCard("За неделю", "calendar"),
+        createStatCard("Масса тела", "bodyweight"),
+        createStatCard("Личные рекорды", "records")
+    );
 
-        createStatCard(
-            "Тренировки за неделю",
-            "calendar"
-        ),
-
-        createStatCard(
-            "Прогресс",
-            "progress"
-        ),
-
-        createStatCard(
-            "Личные рекорды",
-            "records"
-        )
+    const stats = createElement("section", "card stack");
+    stats.append(createElement("h2", "card-title", "ATHLETE STATS"));
+    for (const [code, label] of [
+        ["STR", "Сила"],
+        ["END", "Мышечная выносливость"],
+        ["MUS", "Мышечное развитие"],
+        ["DSC", "Дисциплина"],
+        ["BW", "Масса тела"]
+    ]) {
+        stats.append(createProfileRow(code + " — " + label, "N/A"));
+    }
+    const details = createDevelopmentButton("Подробнее");
+    details.className = "btn btn-secondary btn-block";
+    stats.append(
+        createElement("p", "card-description", "Недостаточно данных для расчёта."),
+        details
     );
 
     page.append(
-        nextWorkout,
-
+        brand,
+        createPageHeader("Кабинет атлета", greeting),
         statistics,
-
-        createEmptyState(
-            "Мой тренер",
-            "Данные пока не подключены.",
-            "user"
-        )
+        stats,
+        createEmptyState("Мой тренер", "Данные пока не подключены.", "user")
     );
 
     return page;
