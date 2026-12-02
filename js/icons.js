@@ -301,7 +301,7 @@ export function createIconSymbol(name) {
 
     svg.setAttribute("stroke", "currentColor");
 
-    svg.setAttribute("stroke-width", "1");
+    svg.setAttribute("stroke-width", "2");
 
     svg.setAttribute("stroke-linecap", "round");
 
@@ -314,7 +314,7 @@ export function createIconSymbol(name) {
     svg.classList.add("px-icon-symbol");
 
     svg.style.strokeWidth =
-        "var(--icon-stroke-width, 1)";
+        "var(--icon-stroke-width, 2px)";
 
     const path = document.createElementNS(
         SVG_NS,
