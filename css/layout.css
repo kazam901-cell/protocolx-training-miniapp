@@ -1,27 +1,20 @@
-
 /* =====================================================
    PROTOCOLX TRAINING
-   Application Layout
-   Design System: MIDNIGHT VIOLET v1.1
+   AMETHYST v2.0 — BENTO
+   Responsive Application Layout
    Application: v0.4.0
-   Step: 3.4.3.2.3
+   Step: BENTO 03
    ===================================================== */
 
-
-/* GLOBAL RESET */
-
-*,
-*::before,
-*::after {
+/* 01. GLOBAL FOUNDATION */
+*, *::before, *::after {
     box-sizing: border-box;
 }
 
 html {
     width: 100%;
     min-height: 100%;
-
     background: var(--background);
-
     -webkit-text-size-adjust: 100%;
     text-size-adjust: 100%;
 }
@@ -30,513 +23,171 @@ body {
     width: 100%;
     min-height: 100vh;
     min-height: 100dvh;
-
     margin: 0;
     padding: 0;
-
     font-family: var(--font-family);
     font-size: var(--font-base);
     font-weight: var(--font-normal);
-
+    line-height: 1.5;
     color: var(--text-primary);
     background: var(--background);
-
-    line-height: 1.5;
-
     overflow-wrap: break-word;
 }
 
-
-/* APPLICATION CONTAINER */
-
+/* 02. APPLICATION SHELL */
 .app-shell {
     position: relative;
-
     display: flex;
     flex-direction: column;
-
     width: 100%;
     max-width: var(--app-max-width);
-
     min-height: 100vh;
     min-height: 100dvh;
-
     margin-inline: auto;
-
     padding-top: var(--safe-area-top);
-    padding-bottom: var(--safe-area-bottom);
-
     background: var(--background-gradient);
-}
-
-
-/* LOADING SCREEN */
-
-.loading-screen {
-    display: flex;
-    flex-direction: column;
-
-    align-items: center;
-    justify-content: center;
-
-    flex: 1;
-
-    width: 100%;
-
-    padding: var(--space-xl)
-             var(--space-md);
-
-    text-align: center;
-}
-
-.loading-screen[hidden] {
-    display: none;
-}
-
-
-/* APPLICATION CONTENT */
-
-.app-content {
-    display: flex;
-    flex-direction: column;
-
-    flex: 1;
-
-    width: 100%;
-    min-width: 0;
-
-    padding: var(--space-md);
-
-    gap: var(--space-md);
-}
-
-
-/* PAGE STRUCTURE */
-
-.page-header {
-    display: flex;
-
-    align-items: center;
-    justify-content: space-between;
-
-    gap: var(--space-md);
-}
-
-.page-content {
-    display: flex;
-    flex-direction: column;
-
-    flex: 1;
-
-    min-width: 0;
-
-    gap: var(--space-md);
-}
-
-
-/* FLEX UTILITIES */
-
-.stack {
-    display: flex;
-    flex-direction: column;
-
-    gap: var(--space-md);
-}
-
-.row {
-    display: flex;
-
-    align-items: center;
-
-    gap: var(--space-sm);
-}
-
-
-/* GRID SYSTEM */
-
-.grid {
-    display: grid;
-
-    gap: var(--space-md);
-}
-
-.grid-2 {
-    display: grid;
-
-    grid-template-columns:
-        repeat(2, minmax(0, 1fr));
-
-    gap: var(--space-md);
-}
-
-
-/* BOTTOM NAVIGATION */
-
-.bottom-navigation {
-    position: sticky;
-    bottom: 0;
-
-    display: grid;
-
-    grid-template-columns:
-        repeat(4, minmax(0, 1fr));
-
-    align-items: center;
-
-    width: 100%;
-
-    margin-top: auto;
-
-    padding: var(--space-sm);
-
-    padding-bottom: max(
-        var(--space-sm),
-        var(--safe-area-bottom)
-    );
-
-    gap: var(--space-xs);
-
-    z-index: 20;
-}
-
-
-/* RESPONSIVE MEDIA */
-
-img,
-svg,
-video {
-    max-width: 100%;
-}
-
-img,
-video {
-    height: auto;
-}
-
-button,
-input,
-select,
-textarea {
-    font: inherit;
-}
-
-
-/* SMALL MOBILE DEVICES */
-
-@media (max-width: 360px) {
-
-    .app-content {
-        padding: var(--space-sm);
-        gap: var(--space-sm);
-    }
-
-    .grid-2 {
-        gap: var(--space-sm);
-    }
-
-    .loading-screen {
-        padding-inline: var(--space-sm);
-    }
-}
-
-
-/* TABLETS AND DESKTOP */
-
-@media (min-width: 601px) {
-
-    .app-content {
-        padding: var(--space-lg);
-    }
-
-    .app-shell {
-        border-inline:
-            1px solid var(--border-color);
-    }
-}
-
-
-/* ==================================================
-   PROTOCOLX TRAINING
-   AMETHYST v2.0
-   Responsive Layout Update
-   ================================================== */
-
-
-/* ==============================================
-   01. APPLICATION FOUNDATION
-   ============================================== */
-
-html {
-    width: 100%;
-    min-height: 100%;
-
-    background: var(--background);
-
-    -webkit-text-size-adjust: 100%;
-}
-
-body {
-    width: 100%;
-    min-height: 100vh;
-    min-height: 100dvh;
-
-    margin: 0;
-
-    background: var(--background);
-
-    color: var(--text-primary);
-
-    font-family: var(--font-family);
-}
-
-
-/* ==============================================
-   02. APPLICATION SHELL
-   ============================================== */
-
-.app-shell {
-    position: relative;
-
-    display: flex;
-    flex-direction: column;
-
-    width: 100%;
-    max-width: var(--app-max-width);
-
-    min-height: 100vh;
-    min-height: 100dvh;
-
-    margin-inline: auto;
-
-    padding-top: var(--safe-area-top);
-
-    background: var(--background-gradient);
-    background-repeat: no-repeat;
-
     isolation: isolate;
 }
 
-
-/* ==============================================
-   03. APPLICATION HEADER
-   ============================================== */
-
+/* 03. HEADER AND CONTENT */
 .app-header {
     display: flex;
     align-items: center;
     justify-content: space-between;
-
     flex-shrink: 0;
-
+    min-width: 0;
     gap: var(--space-md);
-
-    padding: var(--space-lg)
-             var(--space-md)
-             var(--space-md);
-
-    border-bottom:
-        1px solid var(--border-subtle);
+    padding: var(--space-lg) var(--space-md) var(--space-md);
+    border-bottom: 1px solid var(--border-subtle);
 }
-
-
-/* ==============================================
-   04. MAIN CONTENT
-   ============================================== */
 
 .app-content {
     display: flex;
     flex-direction: column;
-
     flex: 1 1 auto;
-
+    width: 100%;
     min-width: 0;
-
-    gap: var(--space-md);
-
     padding: var(--space-md);
+    gap: var(--bento-gap);
 }
 
 .page-content {
     display: flex;
     flex-direction: column;
-
+    flex: 1 1 auto;
     width: 100%;
     min-width: 0;
-
-    gap: var(--space-md);
+    gap: var(--bento-gap);
 }
 
 .page-header {
     display: flex;
     align-items: center;
     justify-content: space-between;
-
     min-width: 0;
-
     gap: var(--space-sm);
 }
 
+.page-header > * {
+    min-width: 0;
+}
 
-/* ==============================================
-   05. RESPONSIVE GRID
-   ============================================== */
-
-.grid {
+/* 04. BENTO GRID AND FLEX UTILITIES */
+.grid, .grid-2, .bento-grid {
     display: grid;
-
     min-width: 0;
+    gap: var(--bento-gap);
+}
 
+.grid-2, .bento-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+
+.grid > *, .grid-2 > *, .bento-grid > * {
+    min-width: 0;
+}
+
+.bento-grid > .bento-span-2,
+.bento-grid > .forecast-card {
+    grid-column: 1 / -1;
+}
+
+.stack, .row {
+    display: flex;
+    min-width: 0;
     gap: var(--space-sm);
 }
-
-.grid-2 {
-    display: grid;
-
-    grid-template-columns:
-        repeat(2, minmax(0, 1fr));
-
-    min-width: 0;
-
-    gap: var(--space-sm);
-}
-
-.grid-2 > * {
-    min-width: 0;
-}
-
-
-/* ==============================================
-   06. VERTICAL AND HORIZONTAL LAYOUT
-   ============================================== */
 
 .stack {
-    display: flex;
     flex-direction: column;
-
-    min-width: 0;
-
-    gap: var(--space-sm);
 }
 
 .row {
-    display: flex;
     align-items: center;
-
-    min-width: 0;
-
-    gap: var(--space-sm);
 }
 
-
-/* ==============================================
-   07. ANALYTICS LAYOUT
-   ============================================== */
-
+/* 05. ANALYTICS AND FORECAST */
 .analytics-section {
     display: flex;
     flex-direction: column;
-
     width: 100%;
     min-width: 0;
-
-    gap: var(--space-md);
+    gap: var(--bento-gap);
 }
 
 .chart-container {
     position: relative;
-
     width: 100%;
     min-width: 0;
-
-    overflow: hidden;
-
+    padding: var(--space-sm);
+    overflow: visible;
     border-radius: var(--card-radius);
-
     background: var(--chart-background);
 }
 
 .chart-container svg,
 .chart-container canvas {
     display: block;
-
+    width: 100%;
     max-width: 100%;
 }
 
-
-/* ==============================================
-   08. BOTTOM NAVIGATION
-   ============================================== */
-
-.bottom-navigation {
-    position: sticky;
-
-    bottom: 0;
-
-    z-index: 20;
-
-    display: grid;
-
-    grid-template-columns:
-        repeat(4, minmax(0, 1fr));
-
-    flex-shrink: 0;
-
-    width: 100%;
-
-    margin-top: auto;
-
-    gap: var(--space-xs);
-
-    padding:
-        var(--space-sm)
-        var(--space-sm)
-        calc(
-            var(--space-sm) +
-            var(--safe-area-bottom)
-        );
-
-    background: var(--navigation-background);
-
-    border-top:
-        1px solid var(--border-subtle);
-
-    -webkit-backdrop-filter:
-        blur(var(--glass-blur));
-
-    backdrop-filter:
-        blur(var(--glass-blur));
+.chart-container svg {
+    height: auto;
+    overflow: visible;
 }
 
+/* 06. BOTTOM NAVIGATION
+   Bottom safe area is owned by navigation, not shell.
+   Visual styling is owned by components.css. */
+.bottom-navigation {
+    position: sticky;
+    bottom: 0;
+    z-index: 20;
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    align-items: center;
+    flex-shrink: 0;
+    width: 100%;
+    margin-top: auto;
+    gap: var(--space-xs);
+    padding: var(--space-sm);
+    padding-bottom: calc(var(--space-sm) + var(--safe-area-bottom));
+}
 
-/* ==============================================
-   09. LOADING SCREEN
-   ============================================== */
-
+/* 07. LOADING SCREEN */
 .loading-screen {
     display: flex;
     flex-direction: column;
-
     align-items: center;
     justify-content: center;
-
     flex: 1 1 auto;
-
     width: 100%;
-
-    min-height: calc(
-        100vh -
-        var(--safe-area-top) -
-        var(--safe-area-bottom)
-    );
-
-    min-height: calc(
-        100dvh -
-        var(--safe-area-top) -
-        var(--safe-area-bottom)
-    );
-
+    min-width: 0;
+    min-height: calc(100vh - var(--safe-area-top));
+    min-height: calc(100dvh - var(--safe-area-top));
     padding: var(--space-lg);
-
+    padding-bottom: calc(var(--space-lg) + var(--safe-area-bottom));
     text-align: center;
 }
 
@@ -544,68 +195,58 @@ body {
     display: none;
 }
 
+/* 08. RESPONSIVE MEDIA */
+img, svg, video {
+    max-width: 100%;
+}
 
-/* ==============================================
-   10. COMPACT MOBILE SCREENS
-   ============================================== */
+img, video {
+    height: auto;
+}
 
+button, input, select, textarea {
+    font: inherit;
+}
+
+/* 09. COMPACT MOBILE SCREENS */
 @media (max-width: 360px) {
-
-    .app-header {
+    .app-header, .app-content {
         padding-inline: 12px;
     }
 
-    .app-content {
-        padding: 12px;
+    .app-content, .page-content,
+    .grid, .grid-2, .bento-grid {
+        gap: var(--space-sm);
     }
 
-    .grid-2 {
-        gap: 8px;
+    .loading-screen {
+        padding-inline: var(--space-sm);
     }
 
     .bottom-navigation {
         gap: 2px;
-
         padding-inline: 4px;
     }
-
 }
 
-
-/* ==============================================
-   11. TABLETS AND DESKTOP PREVIEW
-   ============================================== */
-
+/* 10. TABLETS AND DESKTOP */
 @media (min-width: 601px) {
-
     .app-shell {
-        border-inline:
-            1px solid var(--border-subtle);
+        border-inline: 1px solid var(--border-subtle);
     }
 
-    .app-header {
+    .app-header, .app-content {
         padding-inline: var(--space-lg);
     }
-
-    .app-content {
-        padding: var(--space-lg);
-    }
-
 }
 
-
-/* ==============================================
-   12. ACCESSIBILITY
-   ============================================== */
-
+/* 11. ACCESSIBILITY */
 @media (prefers-reduced-motion: reduce) {
-
     .app-shell {
         scroll-behavior: auto;
     }
-
 }
 
-/* ==================================================
-   END — AMETHYST v2.0 LAYOUT UPDATE
-   ================================================== */
+/* =====================================================
+   END — AMETHYST v2.0 BENTO RESPONSIVE LAYOUT
+   ===================================================== */
