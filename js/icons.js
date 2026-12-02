@@ -2,7 +2,7 @@
 /* ==================================================
    PROTOCOLX TRAINING
    ICON ENGINE v1.0
-   AMETHYST — NEON GLASS
+   AMETHYST v2.0
    ================================================== */
 
 const SVG_NS = "http://www.w3.org/2000/svg";
@@ -334,7 +334,7 @@ export function createIconSymbol(name) {
 
 
 /* ==============================================
-   06. NEON GLASS ICON CONTAINER
+   06. AMETHYST ICON CONTAINER
    ============================================== */
 
 export function createIcon(name, options = {}) {
