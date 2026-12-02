@@ -253,3 +253,89 @@
     }
 
 }
+
+
+
+/* ==================================================
+   PROTOCOLX TRAINING
+   AMETHYST v2.0 — UNIFIED DESIGN STANDARD
+   ================================================== */
+
+:root {
+
+    /* GLOBAL NEON SETTINGS */
+
+    --neon-glow-color: #CF70FF;
+
+    --neon-glow-light: #E9BAFF;
+
+    --neon-glow-intensity: 0.45;
+
+    --neon-glow-blur: 5px;
+
+    --neon-radius: 15px;
+
+
+    /* UNIFIED TYPOGRAPHY */
+
+    --button-font-weight: 400;
+
+    --button-letter-spacing: 0.5px;
+
+
+    /* CARD SETTINGS */
+
+    --card-radius: var(--neon-radius);
+
+    --card-border-width: 0.7px;
+
+
+    /* BUTTON SETTINGS */
+
+    --button-radius: var(--neon-radius);
+
+    --button-border-width: 0.5px;
+
+
+    /* ICON SETTINGS */
+
+    --icon-radius: var(--neon-radius);
+
+    --icon-size: 48px;
+
+    --icon-symbol-size: 24px;
+
+    --icon-stroke-width: 1;
+
+    --icon-border-width: 0.6px;
+
+
+    /* ICON STATES */
+
+    --icon-active-color: #E9BAFF;
+
+    --icon-inactive-color: #9684B0;
+
+    --icon-active-background: #21152C;
+
+    --icon-inactive-background: #141019;
+
+
+    /* UNIFIED GLOW GRADIENT */
+
+    --neon-glass-border:
+        linear-gradient(
+            45deg,
+            var(--neon-glow-light) 0%,
+            var(--neon-glow-color) 8%,
+            rgba(207, 112, 255, 0.12) 38%,
+            rgba(207, 112, 255, 0.12) 62%,
+            var(--neon-glow-color) 92%,
+            var(--neon-glow-light) 100%
+        );
+
+}
+
+/* ==================================================
+   END — UNIFIED DESIGN STANDARD
+   ================================================== */
