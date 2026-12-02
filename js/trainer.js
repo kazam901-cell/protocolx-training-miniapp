@@ -218,63 +218,61 @@ function createProfileRow(label, value) {
 
 function renderTrainerHome(user) {
 
-    const page = createElement(
-        "section",
-        "page-content"
-    );
+    const page = createElement("section", "page-content");
 
-    const name =
-        user.first_name.trim();
+    const brand = createElement("div", "brand");
+    const logo = createElement("img", "brand-logo");
+    logo.src = new URL(
+        "../assets/images/protocolx-logo-glow.svg",
+        import.meta.url
+    ).href;
+    logo.alt = "ProtocolX Training";
+    logo.width = 1123;
+    logo.height = 255;
+    brand.append(logo);
 
+    const name = user.first_name.trim();
     const greeting = name
         ? `Добро пожаловать, ${name}!`
         : "Добро пожаловать!";
 
-    page.append(
-        createPageHeader(
-            greeting,
-            "Личный кабинет тренера"
-        )
+    const statistics = createElement("div", "bento-grid");
+    const athletes = createElement(
+        "article", "card card-accent stack bento-span-2"
+    );
+    const heading = createElement("div", "page-header");
+    heading.append(
+        createElement("h2", "card-title", "Мои атлеты"),
+        createIcon("users")
+    );
+    athletes.append(
+        heading,
+        createElement("div", "stat-value", "—"),
+        createElement("p", "card-description", "Активные атлеты: —"),
+        createDevelopmentButton("Пригласить атлета")
     );
 
-    const statistics = createElement(
-        "div",
-        "grid-2"
-    );
+    const exercises = createStatCard("Мои упражнения", "exercises");
+    const shortcut = createDevelopmentButton("Открыть упражнения");
+    shortcut.className = "btn btn-secondary btn-block";
+    exercises.append(shortcut);
 
     statistics.append(
-        createStatCard(
-            "Атлеты",
-            "users"
-        ),
-
-        createStatCard(
-            "Активные атлеты",
-            "user"
-        ),
-
-        createStatCard(
-            "Программы",
-            "programs"
-        ),
-
-        createStatCard(
-            "Тренировки",
-            "training"
-        )
+        athletes,
+        createStatCard("Программы", "programs"),
+        createStatCard("Тренировки", "training"),
+        exercises,
+        createStatCard("Активность", "activity")
     );
 
     page.append(
+        brand,
+        createPageHeader("Кабинет тренера", greeting),
         statistics,
-
-        createDevelopmentButton(
-            "Пригласить атлета"
-        ),
-
         createEmptyState(
             "Последняя активность",
             "Данные пока не подключены.",
-            "training"
+            "calendar"
         )
     );
 
