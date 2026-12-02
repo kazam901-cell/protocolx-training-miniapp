@@ -7,6 +7,16 @@
    Step: BENTO 01
    ===================================================== */
 
+/* BENTO 05 — local Tektur variable font (SIL OFL 1.1) */
+@font-face {
+    font-family: "Tektur";
+    src: url("../assets/fonts/tektur/Tektur.ttf") format("truetype");
+    font-style: normal;
+    font-weight: 400 900;
+    font-stretch: 75% 100%;
+    font-display: swap;
+}
+
 :root {
 
     /* ==============================================
