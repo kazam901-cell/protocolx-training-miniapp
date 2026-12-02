@@ -2,7 +2,7 @@
 /* =====================================================
    PROTOCOLX TRAINING
    Trainer Dashboard Module
-   Design System: MIDNIGHT VIOLET v1.1
+   Design System: AMETHYST v2.0
    Application: v0.4.0
    Step: 3.4.3.2.9
    ===================================================== */
