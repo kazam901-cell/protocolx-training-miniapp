@@ -214,6 +214,32 @@ function createProfileRow(label, value) {
 }
 
 
+/* TRAINER IDENTITY — CORAL RED 06.2 */
+function createTrainerIdentity() {
+    const card = createElement("section", "card stack trainer-identity");
+    const row = createElement("div", "identity-row");
+    const avatar = createElement("div", "identity-avatar");
+    avatar.setAttribute("aria-hidden", "true");
+    const content = createElement("div", "identity-details");
+    content.append(
+        createElement("h2", "identity-label", "МОЙ ТРЕНЕР"),
+        createElement("p", "identity-name", "—"),
+        createElement("p", "identity-status", "Данные не подключены")
+    );
+    const icon = createElement("span", "icon-box");
+    icon.setAttribute("aria-hidden", "true");
+    const symbol = createElement("img");
+    symbol.src = new URL("../assets/icons/torii.svg", import.meta.url).href;
+    symbol.alt = "";
+    symbol.width = 24;
+    symbol.height = 24;
+    icon.append(symbol);
+    row.append(avatar, content, icon);
+    card.append(row, createDevelopmentButton("Связаться с тренером"));
+    return card;
+}
+
+
 /* ATHLETE HOME PAGE */
 
 function renderAthleteHome(user) {
@@ -273,9 +299,9 @@ function renderAthleteHome(user) {
     page.append(
         brand,
         createPageHeader("Кабинет атлета", greeting),
+        createTrainerIdentity(),
         statistics,
-        stats,
-        createEmptyState("Мой тренер", "Данные пока не подключены.", "user")
+        stats
     );
 
     return page;
