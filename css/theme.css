@@ -1,9 +1,11 @@
 
-/* ==================================================
+/* =====================================================
    PROTOCOLX TRAINING
-   AMETHYST v2.0
+   AMETHYST v2.0 — BENTO
    Central Design System
-   ================================================== */
+   Application: v0.4.0
+   Step: BENTO 01
+   ===================================================== */
 
 :root {
 
@@ -13,16 +15,18 @@
 
     --background: #09070D;
 
-    --surface: #21152C;
-    --surface-secondary: #291A33;
+    --surface: #211F27;
+    --surface-secondary: #29252F;
+    --surface-dark: #19171E;
 
     --primary: #CF70FF;
-    --accent: #CF70FF;
+    --accent: var(--primary);
     --glow: #E9BAFF;
 
     --violet-deep: #613879;
     --violet-dark: #382044;
     --violet-light: #E1A1FF;
+
 
     /* ==============================================
        02. TEXT COLORS
@@ -33,27 +37,34 @@
     --text-muted: #9684B0;
     --text-on-primary: #160C1D;
 
+
     /* ==============================================
        03. BRAND LOGO
        ============================================== */
 
-    --brand-text-color: #FFFFFF;
+    --brand-text-color: var(--text-primary);
     --brand-x-color: var(--primary);
     --brand-subtitle-color: var(--primary);
 
     --brand-title-line-height: 1;
     --brand-subtitle-line-height: 1;
+
     --brand-subtitle-size: 11px;
     --brand-subtitle-spacing: 3px;
     --brand-gap: 2px;
+
 
     /* ==============================================
        04. BORDERS
        ============================================== */
 
-    --border-color: rgba(207, 112, 255, 0.14);
+    --border-color: rgba(255, 255, 255, 0.08);
+    --border-subtle: var(--border-color);
     --border-active: var(--primary);
-    --border-subtle: rgba(255, 255, 255, 0.08);
+
+    --border-accent:
+        rgba(207, 112, 255, 0.12);
+
 
     /* ==============================================
        05. FUNCTIONAL STATUS COLORS
@@ -64,82 +75,109 @@
     --error: #EF4444;
     --info: #60A5FA;
 
+
     /* ==============================================
-       06. BACKGROUND AURA
+       06. BACKGROUND
+       Matte surface — no background aura
        ============================================== */
 
     --background-gradient:
-        radial-gradient(
-            ellipse at 108% 8%,
-            rgba(155, 64, 203, 0.48) 0%,
-            transparent 48%
-        ),
-        radial-gradient(
-            ellipse at 110% 52%,
-            rgba(207, 112, 255, 0.25) 0%,
-            transparent 42%
-        ),
-        radial-gradient(
-            ellipse at 95% 85%,
-            rgba(97, 56, 121, 0.22) 0%,
-            transparent 38%
-        ),
         var(--background);
 
+
     /* ==============================================
-       07. GLASS SURFACES
+       07. BENTO SURFACES
        ============================================== */
 
-    --glass-background: rgba(33, 21, 44, 0.65);
+    --bento-surface: var(--surface);
 
-    --glass-blur: 16px;
+    --bento-surface-secondary:
+        var(--surface-secondary);
 
-    --card-gradient:
+    --bento-surface-dark:
+        var(--surface-dark);
+
+    --bento-border:
+        var(--border-color);
+
+    --bento-card-gradient:
         linear-gradient(
-            100deg,
-            rgba(97, 56, 121, 0.85) 0%,
-            rgba(56, 32, 68, 0.75) 45%,
-            rgba(23, 18, 29, 0.70) 100%
+            145deg,
+            var(--surface-secondary) 0%,
+            var(--surface-dark) 100%
         );
 
-    --card-highlight: var(--primary);
-    --card-highlight-width: 3px;
+    --bento-accent-gradient:
+        linear-gradient(
+            145deg,
+            var(--violet-deep) 0%,
+            var(--violet-dark) 55%,
+            #21152C 100%
+        );
 
-    --card-highlight-glow:
-        0 0 12px rgba(207, 112, 255, 0.65);
+    --bento-padding: 16px;
+    --bento-gap: 12px;
+
 
     /* ==============================================
-       08. BUTTONS
+       08. CENTRAL COMPONENT GEOMETRY
+       ============================================== */
+
+    --component-radius: 15px;
+
+    --bento-radius:
+        var(--component-radius);
+
+    --card-radius:
+        var(--component-radius);
+
+    --button-radius:
+        var(--component-radius);
+
+    --icon-radius:
+        var(--component-radius);
+
+    --navigation-radius:
+        var(--component-radius);
+
+    --card-border-width: 0.7px;
+    --button-border-width: 0.5px;
+    --icon-border-width: 0.6px;
+
+
+    /* ==============================================
+       09. BUTTONS
        ============================================== */
 
     --button-gradient:
-        linear-gradient(
-            115deg,
-            #E1A1FF 0%,
-            #CF70FF 55%,
-            #B14DE5 100%
-        );
+        var(--primary);
 
     --button-secondary-background:
-        rgba(207, 112, 255, 0.08);
+        var(--surface);
 
+    --button-min-height: 48px;
     --button-icon-gap: 8px;
 
-    --button-radius: 12px;
-    --button-min-height: 48px;
+    --button-font-weight: 400;
+    --button-letter-spacing: 0.5px;
+
 
     /* ==============================================
-       09. PERFORMANCE FORECAST
+       10. PERFORMANCE FORECAST
+       Independent chart styling
        ============================================== */
 
-    --chart-background: rgba(9, 7, 13, 0.65);
+    --chart-background: #09070D;
 
     --chart-history: #CF70FF;
     --chart-forecast: #E9BAFF;
     --chart-alternative: #9651BE;
 
-    --chart-band: rgba(207, 112, 255, 0.15);
-    --chart-grid: rgba(255, 255, 255, 0.06);
+    --chart-band:
+        rgba(207, 112, 255, 0.15);
+
+    --chart-grid:
+        rgba(255, 255, 255, 0.06);
 
     --chart-axis: #9684B0;
     --chart-marker: #E9BAFF;
@@ -148,10 +186,26 @@
     --chart-forecast-width: 2.5px;
     --chart-alternative-width: 1px;
 
-    --chart-glow-strength: 0;
+    --chart-line-style: none;
+
+    /* Independent chart glow: 100% */
+
+    --chart-glow-strength: 1;
+
+    --chart-history-glow-radius: 4px;
+    --chart-forecast-glow-radius: 5px;
+
+    --chart-alternative-opacity: 0.6;
+
+    --chart-today-color:
+        var(--text-secondary);
+
+    --chart-today-opacity: 0.3;
+
 
     /* ==============================================
-       10. TYPOGRAPHY
+       11. TYPOGRAPHY
+       Tektur prepared for future local integration
        ============================================== */
 
     --font-family:
@@ -161,6 +215,14 @@
         Roboto,
         Arial,
         sans-serif;
+
+    --font-heading:
+        "Tektur",
+        var(--font-family);
+
+    --font-brand:
+        "Tektur",
+        var(--font-family);
 
     --font-xs: 12px;
     --font-sm: 14px;
@@ -174,8 +236,12 @@
     --font-semibold: 600;
     --font-bold: 700;
 
+    --heading-font-weight: 500;
+    --stat-font-weight: 600;
+
+
     /* ==============================================
-       11. SPACING
+       12. SPACING
        ============================================== */
 
     --space-xs: 4px;
@@ -184,49 +250,113 @@
     --space-lg: 24px;
     --space-xl: 32px;
 
+    --section-gap: 24px;
+
+
     /* ==============================================
-       12. ICONS AND NAVIGATION
+       13. ICONS
        ============================================== */
 
     --icon-size: 48px;
     --icon-symbol-size: 24px;
-    --icon-radius: 12px;
 
-    --card-radius: 16px;
-    --navigation-radius: 20px;
+    --icon-stroke-width: 1;
 
-    --navigation-background: rgba(9, 7, 13, 0.85);
+    --icon-active-color:
+        var(--text-on-primary);
 
-    --nav-active-background: var(--primary);
-    --nav-active-color: var(--text-on-primary);
-    --nav-active-border: transparent;
+    --icon-inactive-color:
+        var(--text-muted);
 
-    --nav-inactive-background: var(--surface);
-    --nav-inactive-color: var(--text-secondary);
+    --icon-active-background:
+        var(--primary);
+
+    --icon-inactive-background:
+        var(--surface);
+
 
     /* ==============================================
-       13. SHADOWS AND GLOW
+       14. NAVIGATION
        ============================================== */
 
-    --shadow-card:
-        0 8px 24px rgba(0, 0, 0, 0.25);
+    --navigation-background:
+        var(--surface-dark);
 
-    --shadow-accent:
-        0 0 20px rgba(207, 112, 255, 0.25);
+    --nav-active-background:
+        var(--primary);
 
-    --shadow-button:
-        0 4px 20px rgba(207, 112, 255, 0.18);
+    --nav-active-color:
+        var(--text-on-primary);
+
+    --nav-active-border:
+        transparent;
+
+    --nav-inactive-background:
+        transparent;
+
+    --nav-inactive-color:
+        var(--text-secondary);
+
 
     /* ==============================================
-       14. ANIMATION
+       15. GLOBAL GLOW CONTROL
+       Interface glow: 0%
+       Chart glow is controlled independently
+       ============================================== */
+
+    --neon-glow-color:
+        var(--primary);
+
+    --neon-glow-light:
+        var(--glow);
+
+    --neon-glow-intensity: 0;
+
+    --neon-glow-blur: 5px;
+
+    --shadow-card: none;
+    --shadow-accent: none;
+    --shadow-button: none;
+
+
+    /* ==============================================
+       16. LEGACY COMPATIBILITY
+       Preserve existing CSS variable contracts
+       ============================================== */
+
+    --neon-radius:
+        var(--component-radius);
+
+    --neon-glass-border:
+        var(--border-color);
+
+    --glass-background:
+        var(--surface);
+
+    --glass-blur: 0px;
+
+    --card-gradient:
+        var(--bento-card-gradient);
+
+    --card-highlight:
+        var(--primary);
+
+    --card-highlight-width: 0px;
+
+    --card-highlight-glow: none;
+
+
+    /* ==============================================
+       17. ANIMATION
        ============================================== */
 
     --transition-fast: 150ms;
     --transition-normal: 200ms;
     --transition-slow: 350ms;
 
+
     /* ==============================================
-       15. APPLICATION LAYOUT
+       18. APPLICATION LAYOUT
        ============================================== */
 
     --app-max-width: 600px;
@@ -238,104 +368,27 @@
         env(safe-area-inset-bottom, 0px);
 
     color-scheme: dark;
+
 }
 
-/* ==================================================
+
+/* =====================================================
    ACCESSIBILITY — REDUCED MOTION
-   ================================================== */
+   ===================================================== */
 
 @media (prefers-reduced-motion: reduce) {
 
     :root {
+
         --transition-fast: 0ms;
         --transition-normal: 0ms;
         --transition-slow: 0ms;
+
     }
 
 }
 
 
-
-/* ==================================================
-   PROTOCOLX TRAINING
-   AMETHYST v2.0 — UNIFIED DESIGN STANDARD
-   ================================================== */
-
-:root {
-
-    /* GLOBAL NEON SETTINGS */
-
-    --neon-glow-color: #CF70FF;
-
-    --neon-glow-light: #E9BAFF;
-
-    --neon-glow-intensity: 0;
-
-    --neon-glow-blur: 5px;
-
-    --neon-radius: 15px;
-
-
-    /* UNIFIED TYPOGRAPHY */
-
-    --button-font-weight: 400;
-
-    --button-letter-spacing: 0.5px;
-
-
-    /* CARD SETTINGS */
-
-    --card-radius: var(--neon-radius);
-
-    --card-border-width: 0.7px;
-
-
-    /* BUTTON SETTINGS */
-
-    --button-radius: var(--neon-radius);
-
-    --button-border-width: 0.5px;
-
-
-    /* ICON SETTINGS */
-
-    --icon-radius: var(--neon-radius);
-
-    --icon-size: 48px;
-
-    --icon-symbol-size: 24px;
-
-    --icon-stroke-width: 1;
-
-    --icon-border-width: 0.6px;
-
-
-    /* ICON STATES */
-
-    --icon-active-color: #E9BAFF;
-
-    --icon-inactive-color: #9684B0;
-
-    --icon-active-background: #21152C;
-
-    --icon-inactive-background: #141019;
-
-
-    /* UNIFIED GLOW GRADIENT */
-
-    --neon-glass-border:
-        linear-gradient(
-            45deg,
-            var(--neon-glow-light) 0%,
-            var(--neon-glow-color) 8%,
-            rgba(207, 112, 255, 0.12) 38%,
-            rgba(207, 112, 255, 0.12) 62%,
-            var(--neon-glow-color) 92%,
-            var(--neon-glow-light) 100%
-        );
-
-}
-
-/* ==================================================
-   END — UNIFIED DESIGN STANDARD
-   ================================================== */
+/* =====================================================
+   END — AMETHYST v2.0 BENTO DESIGN SYSTEM
+   ===================================================== */
