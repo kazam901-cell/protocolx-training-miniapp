@@ -1,55 +1,158 @@
 
-/* =====================================================
+/* ==================================================
    PROTOCOLX TRAINING
-   Design System: MIDNIGHT VIOLET v1.1
-   Application: v0.4.0
-   Step: 3.4.3.2.2
-   ===================================================== */
+   AMETHYST v2.0
+   Central Design System
+   ================================================== */
 
 :root {
 
-    /* BRAND COLORS */
+    /* ==============================================
+       01. BRAND PALETTE
+       ============================================== */
 
-    --background: #050407;
-    --surface: #13101E;
-    --surface-secondary: #211632;
+    --background: #09070D;
 
-    --primary: #7946DC;
-    --accent: #AD83FF;
+    --surface: #21152C;
+    --surface-secondary: #291A33;
+
+    --primary: #CF70FF;
+    --accent: #CF70FF;
     --glow: #E9BAFF;
-    --violet-deep: #29134F;
 
-    /* TEXT COLORS */
+    --violet-deep: #613879;
+    --violet-dark: #382044;
+    --violet-light: #E1A1FF;
+
+    /* ==============================================
+       02. TEXT COLORS
+       ============================================== */
 
     --text-primary: #FFFFFF;
     --text-secondary: #B4A7C7;
     --text-muted: #9684B0;
-    --text-on-primary: #FFFFFF;
+    --text-on-primary: #160C1D;
 
-    /* BORDERS */
+    /* ==============================================
+       03. BRAND LOGO
+       ============================================== */
 
-    --border-color: #30243F;
-    --border-active: #AD83FF;
+    --brand-text-color: #FFFFFF;
+    --brand-x-color: var(--primary);
+    --brand-subtitle-color: var(--primary);
 
-    /* SYSTEM STATUS COLORS */
+    --brand-title-line-height: 1;
+    --brand-subtitle-line-height: 1;
+    --brand-subtitle-size: 11px;
+    --brand-subtitle-spacing: 3px;
+    --brand-gap: 2px;
+
+    /* ==============================================
+       04. BORDERS
+       ============================================== */
+
+    --border-color: rgba(207, 112, 255, 0.14);
+    --border-active: var(--primary);
+    --border-subtle: rgba(255, 255, 255, 0.08);
+
+    /* ==============================================
+       05. FUNCTIONAL STATUS COLORS
+       ============================================== */
 
     --success: #22C55E;
     --warning: #F59E0B;
     --error: #EF4444;
     --info: #60A5FA;
 
-    /* BACKGROUND GRADIENT */
+    /* ==============================================
+       06. BACKGROUND AURA
+       ============================================== */
 
-    --background-gradient: linear-gradient(
-        180deg,
-        var(--background) 0%,
-        var(--background) 45%,
-        var(--violet-deep) 75%,
-        var(--primary) 92%,
-        var(--glow) 100%
-    );
+    --background-gradient:
+        radial-gradient(
+            ellipse at 108% 8%,
+            rgba(155, 64, 203, 0.48) 0%,
+            transparent 48%
+        ),
+        radial-gradient(
+            ellipse at 110% 52%,
+            rgba(207, 112, 255, 0.25) 0%,
+            transparent 42%
+        ),
+        radial-gradient(
+            ellipse at 95% 85%,
+            rgba(97, 56, 121, 0.22) 0%,
+            transparent 38%
+        ),
+        var(--background);
 
-    /* TYPOGRAPHY */
+    /* ==============================================
+       07. GLASS SURFACES
+       ============================================== */
+
+    --glass-background: rgba(33, 21, 44, 0.65);
+
+    --glass-blur: 16px;
+
+    --card-gradient:
+        linear-gradient(
+            100deg,
+            rgba(97, 56, 121, 0.85) 0%,
+            rgba(56, 32, 68, 0.75) 45%,
+            rgba(23, 18, 29, 0.70) 100%
+        );
+
+    --card-highlight: var(--primary);
+    --card-highlight-width: 3px;
+
+    --card-highlight-glow:
+        0 0 12px rgba(207, 112, 255, 0.65);
+
+    /* ==============================================
+       08. BUTTONS
+       ============================================== */
+
+    --button-gradient:
+        linear-gradient(
+            115deg,
+            #E1A1FF 0%,
+            #CF70FF 55%,
+            #B14DE5 100%
+        );
+
+    --button-secondary-background:
+        rgba(207, 112, 255, 0.08);
+
+    --button-icon-gap: 8px;
+
+    --button-radius: 12px;
+    --button-min-height: 48px;
+
+    /* ==============================================
+       09. PERFORMANCE FORECAST
+       ============================================== */
+
+    --chart-background: rgba(9, 7, 13, 0.65);
+
+    --chart-history: #CF70FF;
+    --chart-forecast: #E9BAFF;
+    --chart-alternative: #9651BE;
+
+    --chart-band: rgba(207, 112, 255, 0.15);
+    --chart-grid: rgba(255, 255, 255, 0.06);
+
+    --chart-axis: #9684B0;
+    --chart-marker: #E9BAFF;
+
+    --chart-history-width: 2.4px;
+    --chart-forecast-width: 2.5px;
+    --chart-alternative-width: 1px;
+
+    --chart-glow-strength: 1;
+
+    /* ==============================================
+       10. TYPOGRAPHY
+       ============================================== */
 
     --font-family:
         -apple-system,
@@ -71,7 +174,9 @@
     --font-semibold: 600;
     --font-bold: 700;
 
-    /* SPACING */
+    /* ==============================================
+       11. SPACING
+       ============================================== */
 
     --space-xs: 4px;
     --space-sm: 8px;
@@ -79,38 +184,50 @@
     --space-lg: 24px;
     --space-xl: 32px;
 
-    /* COMPONENT GEOMETRY */
+    /* ==============================================
+       12. ICONS AND NAVIGATION
+       ============================================== */
 
     --icon-size: 48px;
     --icon-symbol-size: 24px;
     --icon-radius: 12px;
 
-    --button-radius: 12px;
-    --button-min-height: 48px;
-
     --card-radius: 16px;
     --navigation-radius: 20px;
 
-    /* GLASS EFFECT */
+    --navigation-background: rgba(9, 7, 13, 0.85);
 
-    --glass-background: rgba(19, 16, 30, 0.85);
-    --glass-blur: 16px;
+    --nav-active-background: var(--primary);
+    --nav-active-color: var(--text-on-primary);
+    --nav-active-border: transparent;
 
-    /* SHADOWS */
+    --nav-inactive-background: var(--surface);
+    --nav-inactive-color: var(--text-secondary);
+
+    /* ==============================================
+       13. SHADOWS AND GLOW
+       ============================================== */
 
     --shadow-card:
         0 8px 24px rgba(0, 0, 0, 0.25);
 
     --shadow-accent:
-        0 0 20px rgba(121, 70, 220, 0.25);
+        0 0 20px rgba(207, 112, 255, 0.25);
 
-    /* ANIMATION */
+    --shadow-button:
+        0 4px 20px rgba(207, 112, 255, 0.18);
+
+    /* ==============================================
+       14. ANIMATION
+       ============================================== */
 
     --transition-fast: 150ms;
     --transition-normal: 200ms;
     --transition-slow: 350ms;
 
-    /* LAYOUT */
+    /* ==============================================
+       15. APPLICATION LAYOUT
+       ============================================== */
 
     --app-max-width: 600px;
 
@@ -123,12 +240,16 @@
     color-scheme: dark;
 }
 
-/* ACCESSIBILITY */
+/* ==================================================
+   ACCESSIBILITY — REDUCED MOTION
+   ================================================== */
 
 @media (prefers-reduced-motion: reduce) {
+
     :root {
         --transition-fast: 0ms;
         --transition-normal: 0ms;
         --transition-slow: 0ms;
     }
+
 }
