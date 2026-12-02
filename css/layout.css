@@ -1,9 +1,9 @@
 /* =====================================================
    PROTOCOLX TRAINING
-   AMETHYST v2.0 — BENTO
+   CORAL RED v1.0
    Responsive Application Layout
    Application: v0.4.0
-   Step: BENTO 03
+   Step: CORAL RED 04
    ===================================================== */
 
 /* 01. GLOBAL FOUNDATION */
@@ -46,6 +46,10 @@ body {
     margin-inline: auto;
     padding-top: var(--safe-area-top);
     background: var(--background-gradient);
+    /* Inverse Figma paint transform; visual parity pending browser test. */
+    background-image: url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%201%201%22%20preserveAspectRatio%3D%22none%22%3E%3Cdefs%3E%3CradialGradient%20id%3D%22g%22%20gradientUnits%3D%22userSpaceOnUse%22%20cx%3D%22.5%22%20cy%3D%22.5%22%20r%3D%22.5%22%20gradientTransform%3D%22matrix(-1.3666667310122729%20-2.8864230424751325%205.6039756807421055%20-0.4128239735817762%20-1.1635261963971912%202.8545843395924106)%22%3E%3Cstop%20offset%3D%220%22%20stop-color%3D%22%23C8383A%22%2F%3E%3Cstop%20offset%3D%220.10712841153144836%22%20stop-color%3D%22%23702829%22%2F%3E%3Cstop%20offset%3D%220.27877095341682434%22%20stop-color%3D%22%232E1B1C%22%2F%3E%3Cstop%20offset%3D%220.42307692766189575%22%20stop-color%3D%22%23281A1A%22%2F%3E%3Cstop%20offset%3D%220.5566446781158447%22%20stop-color%3D%22%23381D1E%22%2F%3E%3Cstop%20offset%3D%220.6732438206672668%22%20stop-color%3D%22%237E2A2B%22%2F%3E%3Cstop%20offset%3D%220.7964357137680054%22%20stop-color%3D%22%23171717%22%2F%3E%3Cstop%20offset%3D%221%22%20stop-color%3D%22%23241919%22%2F%3E%3C%2FradialGradient%3E%3C%2Fdefs%3E%3Crect%20width%3D%221%22%20height%3D%221%22%20fill%3D%22url(%23g)%22%2F%3E%3C%2Fsvg%3E");
+    background-size: 100% 100%;
+    background-repeat: no-repeat;
     isolation: isolate;
 }
 
@@ -53,12 +57,12 @@ body {
 .app-header {
     display: flex;
     align-items: center;
-    justify-content: space-between;
+    justify-content: center;
     flex-shrink: 0;
     min-width: 0;
     gap: var(--space-md);
-    padding: var(--space-lg) var(--space-md) var(--space-md);
-    border-bottom: 1px solid var(--border-subtle);
+    padding: var(--page-top-padding) var(--page-padding) 18px;
+    border-bottom: 0;
 }
 
 .app-content {
@@ -67,7 +71,7 @@ body {
     flex: 1 1 auto;
     width: 100%;
     min-width: 0;
-    padding: var(--space-md);
+    padding: 0 var(--page-padding) var(--page-top-padding);
     gap: var(--bento-gap);
 }
 
@@ -126,7 +130,7 @@ body {
     align-items: center;
 }
 
-/* 05. ANALYTICS AND FORECAST */
+/* 05. ANALYTICS — legacy selectors retained */
 .analytics-section {
     display: flex;
     flex-direction: column;
@@ -168,11 +172,11 @@ body {
     grid-template-columns: repeat(4, minmax(0, 1fr));
     align-items: center;
     flex-shrink: 0;
-    width: 100%;
-    margin-top: auto;
-    gap: var(--space-xs);
-    padding: var(--space-sm);
-    padding-bottom: calc(var(--space-sm) + var(--safe-area-bottom));
+    width: calc(100% - 2 * var(--page-padding));
+    margin: auto auto calc(var(--page-top-padding) + var(--safe-area-bottom));
+    min-height: var(--navigation-height);
+    gap: var(--bento-gap);
+    padding: 0 var(--page-padding);
 }
 
 /* 07. LOADING SCREEN */
@@ -232,11 +236,7 @@ button, input, select, textarea {
 /* 10. TABLETS AND DESKTOP */
 @media (min-width: 601px) {
     .app-shell {
-        border-inline: 1px solid var(--border-subtle);
-    }
-
-    .app-header, .app-content {
-        padding-inline: var(--space-lg);
+        max-width: var(--app-max-width);
     }
 }
 
@@ -248,5 +248,30 @@ button, input, select, textarea {
 }
 
 /* =====================================================
-   END — AMETHYST v2.0 BENTO RESPONSIVE LAYOUT
+   END — CORAL RED v1.0 RESPONSIVE LAYOUT
    ===================================================== */
+
+/* Shared reference geometry for subsequent page integration. */
+.app-header .brand-logo {
+    width: var(--brand-preview-width);
+    max-height: var(--brand-preview-height);
+    object-fit: contain;
+}
+.bottom-navigation .nav-item {
+    min-height: calc(var(--navigation-height) - 2 * var(--card-border-width));
+    padding: 0;
+}
+.app-content .bottom-navigation {
+    width: 100%;
+    margin: auto 0 var(--safe-area-bottom);
+}
+.identity-row {
+    display: flex;
+    align-items: flex-start;
+    gap: var(--bento-gap);
+    min-width: 0;
+}
+.identity-row > :not(.identity-avatar):not(.icon-box) {
+    flex: 1 1 auto;
+    min-width: 0;
+}
