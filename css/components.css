@@ -483,3 +483,447 @@
         transform: none;
     }
 }
+
+
+
+/* ==================================================
+   PROTOCOLX TRAINING
+   AMETHYST v2.0 — NEON GLASS
+   Unified Card and Button Design
+   ================================================== */
+
+:root {
+
+    /* NEON GLASS CARDS */
+
+    --neon-card-radius: 15px;
+    --neon-card-width: 0.7px;
+    --neon-card-intensity: 0.5;
+
+    --neon-card-background:
+        linear-gradient(
+            145deg,
+            #21152C 0%,
+            #1B0929 50%,
+            #09070D 100%
+        );
+
+    --neon-card-border:
+        linear-gradient(
+            45deg,
+            #E9BAFF 0%,
+            #CF70FF 8%,
+            rgba(207, 112, 255, 0.12) 38%,
+            rgba(207, 112, 255, 0.12) 62%,
+            #CF70FF 92%,
+            #E9BAFF 100%
+        );
+
+    /* NEON EDGE BUTTONS */
+
+    --neon-edge-color: #CF70FF;
+    --neon-edge-light: #E9BAFF;
+
+    --neon-edge-intensity: 0.5;
+    --neon-edge-radius: 15px;
+    --neon-edge-width: 0.5px;
+
+    --neon-edge-background: #09070D;
+
+    --neon-edge-gradient:
+        linear-gradient(
+            90deg,
+            #E9BAFF 0%,
+            rgba(207, 112, 255, 0.85) 45%,
+            rgba(207, 112, 255, 0.20) 80%,
+            transparent 100%
+        );
+}
+
+
+/* ==============================================
+   01. UNIFIED NEON GLASS CARDS
+   ============================================== */
+
+.card,
+.card-glass,
+.stat-card,
+.forecast-card,
+.empty-state {
+
+    position: relative;
+
+    isolation: isolate;
+
+    min-width: 0;
+
+    padding: 16px;
+
+    overflow: visible;
+
+    border:
+        var(--neon-card-width)
+        solid transparent;
+
+    border-radius:
+        var(--neon-card-radius);
+
+    background:
+
+        /* Upper-right glow */
+
+        radial-gradient(
+            ellipse at 100% 0%,
+            rgba(207, 112, 255, 0.32) 0%,
+            transparent 48%
+        ) padding-box,
+
+        /* Lower-left glow */
+
+        radial-gradient(
+            ellipse at 0% 100%,
+            rgba(207, 112, 255, 0.35) 0%,
+            transparent 45%
+        ) padding-box,
+
+        /* Diagonal glass reflection */
+
+        linear-gradient(
+            135deg,
+            rgba(255, 255, 255, 0.07) 0%,
+            rgba(255, 255, 255, 0.025) 28%,
+            transparent 28.5%
+        ) padding-box,
+
+        /* Main dark glass surface */
+
+        var(--neon-card-background)
+            padding-box,
+
+        /* Gradient border */
+
+        var(--neon-card-border)
+            border-box;
+
+    box-shadow:
+        0 8px 24px rgba(0, 0, 0, 0.30),
+        -3px 4px 16px rgba(207, 112, 255, 0.09),
+        3px -4px 16px rgba(207, 112, 255, 0.09);
+
+    -webkit-backdrop-filter:
+        blur(var(--glass-blur));
+
+    backdrop-filter:
+        blur(var(--glass-blur));
+}
+
+
+/* ==============================================
+   02. CARD CORNER GLOW
+   ============================================== */
+
+.card::before,
+.card-glass::before,
+.stat-card::before,
+.forecast-card::before,
+.empty-state::before {
+
+    content: "";
+
+    position: absolute;
+
+    inset: -2px;
+
+    z-index: -1;
+
+    width: auto;
+    height: auto;
+
+    padding: 3px;
+
+    border-radius:
+        calc(var(--neon-card-radius) + 2px);
+
+    background:
+        linear-gradient(
+            45deg,
+            #CF70FF 0%,
+            transparent 30%,
+            transparent 70%,
+            #CF70FF 100%
+        );
+
+    -webkit-mask:
+        linear-gradient(#fff 0 0) content-box,
+        linear-gradient(#fff 0 0);
+
+    -webkit-mask-composite: xor;
+
+    mask:
+        linear-gradient(#fff 0 0) content-box,
+        linear-gradient(#fff 0 0);
+
+    mask-composite: exclude;
+
+    filter: blur(7px);
+
+    opacity: var(--neon-card-intensity);
+
+    box-shadow: none;
+
+    pointer-events: none;
+}
+
+
+/* ==============================================
+   03. STATISTIC CARDS
+   ============================================== */
+
+.stat-card {
+
+    display: flex;
+
+    flex-direction: column;
+
+    justify-content: space-between;
+
+    min-height: 106px;
+
+    gap: var(--space-sm);
+}
+
+.stat-value {
+
+    color: #FFFFFF;
+
+    font-size: 36px;
+
+    font-weight: var(--font-bold);
+
+    font-variant-numeric: tabular-nums;
+
+    line-height: 1.1;
+}
+
+.stat-label {
+
+    color: var(--accent);
+
+    font-size: var(--font-xs);
+
+    font-weight: var(--font-semibold);
+
+    line-height: 1.4;
+}
+
+
+/* ==============================================
+   04. NEON EDGE PRIMARY BUTTON
+   ============================================== */
+
+.btn-primary {
+
+    position: relative;
+
+    isolation: isolate;
+
+    overflow: visible;
+
+    min-height: 48px;
+
+    color: #FFFFFF;
+
+    border:
+        var(--neon-edge-width)
+        solid transparent;
+
+    border-radius:
+        var(--neon-edge-radius);
+
+    background:
+
+        linear-gradient(
+            var(--neon-edge-background),
+            var(--neon-edge-background)
+        ) padding-box,
+
+        var(--neon-edge-gradient)
+            border-box;
+
+    box-shadow: none;
+}
+
+
+/* ==============================================
+   05. BUTTON OUTER GLOW
+   ============================================== */
+
+.btn-primary::before {
+
+    content: "";
+
+    position: absolute;
+
+    inset: -4px;
+
+    z-index: -1;
+
+    padding: 5px;
+
+    border-radius:
+        calc(var(--neon-edge-radius) + 4px);
+
+    background:
+        var(--neon-edge-gradient);
+
+    -webkit-mask:
+        linear-gradient(#fff 0 0) content-box,
+        linear-gradient(#fff 0 0);
+
+    -webkit-mask-composite: xor;
+
+    mask:
+        linear-gradient(#fff 0 0) content-box,
+        linear-gradient(#fff 0 0);
+
+    mask-composite: exclude;
+
+    filter: blur(9px);
+
+    opacity:
+        calc(var(--neon-edge-intensity) * 0.65);
+
+    pointer-events: none;
+}
+
+
+/* ==============================================
+   06. BUTTON NEAR CONTOUR GLOW
+   ============================================== */
+
+.btn-primary::after {
+
+    content: "";
+
+    position: absolute;
+
+    inset: -1px;
+
+    padding: 2px;
+
+    border-radius:
+        calc(var(--neon-edge-radius) + 1px);
+
+    background:
+        var(--neon-edge-gradient);
+
+    -webkit-mask:
+        linear-gradient(#fff 0 0) content-box,
+        linear-gradient(#fff 0 0);
+
+    -webkit-mask-composite: xor;
+
+    mask:
+        linear-gradient(#fff 0 0) content-box,
+        linear-gradient(#fff 0 0);
+
+    mask-composite: exclude;
+
+    filter: blur(3px);
+
+    opacity: var(--neon-edge-intensity);
+
+    pointer-events: none;
+}
+
+
+/* ==============================================
+   07. BUTTON ICONS
+   ============================================== */
+
+.btn-primary > svg,
+.btn-primary > .btn-icon,
+.btn-primary > .icon-box {
+
+    color: var(--neon-edge-color);
+}
+
+
+/* ==============================================
+   08. BUTTON INTERACTION
+   ============================================== */
+
+.btn-primary:active:not(:disabled) {
+
+    transform: scale(0.98);
+
+    box-shadow: none;
+}
+
+.btn-primary:focus-visible {
+
+    outline: 2px solid var(--accent);
+
+    outline-offset: 4px;
+}
+
+.btn-primary:disabled {
+
+    opacity: 0.45;
+
+    cursor: not-allowed;
+
+    transform: none;
+
+    box-shadow: none;
+}
+
+.btn-primary:disabled::before,
+.btn-primary:disabled::after {
+
+    opacity: 0;
+}
+
+
+/* ==============================================
+   09. MOBILE ADAPTATION
+   ============================================== */
+
+@media (max-width: 360px) {
+
+    .card,
+    .card-glass,
+    .stat-card,
+    .forecast-card,
+    .empty-state {
+
+        padding: 14px 12px;
+    }
+
+    .stat-value {
+
+        font-size: 30px;
+    }
+}
+
+
+/* ==============================================
+   10. ACCESSIBILITY
+   ============================================== */
+
+@media (prefers-reduced-motion: reduce) {
+
+    .btn-primary {
+
+        transition: none;
+    }
+
+    .btn-primary:active:not(:disabled) {
+
+        transform: none;
+    }
+}
+
+/* ==================================================
+   END — AMETHYST v2.0 NEON GLASS
+   ================================================== */
