@@ -1017,3 +1017,37 @@
     background: var(--surface);
     color: var(--text-primary);
 }
+
+/* CORAL RED 06.2 — trainer identity card */
+.trainer-identity {
+    gap: var(--bento-gap);
+    min-height: 169px;
+    justify-content: space-between;
+}
+.trainer-identity .identity-avatar {
+    align-self: center;
+}
+.identity-details {
+    display: flex;
+    flex-direction: column;
+    gap: var(--bento-gap);
+    overflow-wrap: anywhere;
+}
+.identity-label, .identity-status {
+    font-size: 12px;
+    font-weight: 400;
+    margin: 0;
+}
+.identity-name {
+    font-size: 20px;
+    font-weight: 400;
+    margin: 0;
+}
+.identity-status {
+    color: var(--text-muted);
+}
+.trainer-identity .icon-box img {
+    display: block;
+    width: var(--icon-symbol-size);
+    height: var(--icon-symbol-size);
+}
