@@ -1,0 +1,134 @@
+
+/* =====================================================
+   PROTOCOLX TRAINING
+   Design System: MIDNIGHT VIOLET v1.1
+   Application: v0.4.0
+   Step: 3.4.3.2.2
+   ===================================================== */
+
+:root {
+
+    /* BRAND COLORS */
+
+    --background: #050407;
+    --surface: #13101E;
+    --surface-secondary: #211632;
+
+    --primary: #7946DC;
+    --accent: #AD83FF;
+    --glow: #E9BAFF;
+    --violet-deep: #29134F;
+
+    /* TEXT COLORS */
+
+    --text-primary: #FFFFFF;
+    --text-secondary: #B4A7C7;
+    --text-muted: #9684B0;
+    --text-on-primary: #FFFFFF;
+
+    /* BORDERS */
+
+    --border-color: #30243F;
+    --border-active: #AD83FF;
+
+    /* SYSTEM STATUS COLORS */
+
+    --success: #22C55E;
+    --warning: #F59E0B;
+    --error: #EF4444;
+    --info: #60A5FA;
+
+    /* BACKGROUND GRADIENT */
+
+    --background-gradient: linear-gradient(
+        180deg,
+        var(--background) 0%,
+        var(--background) 45%,
+        var(--violet-deep) 75%,
+        var(--primary) 92%,
+        var(--glow) 100%
+    );
+
+    /* TYPOGRAPHY */
+
+    --font-family:
+        -apple-system,
+        BlinkMacSystemFont,
+        "Segoe UI",
+        Roboto,
+        Arial,
+        sans-serif;
+
+    --font-xs: 12px;
+    --font-sm: 14px;
+    --font-base: 16px;
+    --font-lg: 20px;
+    --font-xl: 24px;
+    --font-2xl: 32px;
+
+    --font-normal: 400;
+    --font-medium: 500;
+    --font-semibold: 600;
+    --font-bold: 700;
+
+    /* SPACING */
+
+    --space-xs: 4px;
+    --space-sm: 8px;
+    --space-md: 16px;
+    --space-lg: 24px;
+    --space-xl: 32px;
+
+    /* COMPONENT GEOMETRY */
+
+    --icon-size: 48px;
+    --icon-symbol-size: 24px;
+    --icon-radius: 12px;
+
+    --button-radius: 12px;
+    --button-min-height: 48px;
+
+    --card-radius: 16px;
+    --navigation-radius: 20px;
+
+    /* GLASS EFFECT */
+
+    --glass-background: rgba(19, 16, 30, 0.85);
+    --glass-blur: 16px;
+
+    /* SHADOWS */
+
+    --shadow-card:
+        0 8px 24px rgba(0, 0, 0, 0.25);
+
+    --shadow-accent:
+        0 0 20px rgba(121, 70, 220, 0.25);
+
+    /* ANIMATION */
+
+    --transition-fast: 150ms;
+    --transition-normal: 200ms;
+    --transition-slow: 350ms;
+
+    /* LAYOUT */
+
+    --app-max-width: 600px;
+
+    --safe-area-top:
+        env(safe-area-inset-top, 0px);
+
+    --safe-area-bottom:
+        env(safe-area-inset-bottom, 0px);
+
+    color-scheme: dark;
+}
+
+/* ACCESSIBILITY */
+
+@media (prefers-reduced-motion: reduce) {
+    :root {
+        --transition-fast: 0ms;
+        --transition-normal: 0ms;
+        --transition-slow: 0ms;
+    }
+}
