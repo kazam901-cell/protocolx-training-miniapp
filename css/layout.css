@@ -1,0 +1,255 @@
+
+/* =====================================================
+   PROTOCOLX TRAINING
+   Application Layout
+   Design System: MIDNIGHT VIOLET v1.1
+   Application: v0.4.0
+   Step: 3.4.3.2.3
+   ===================================================== */
+
+
+/* GLOBAL RESET */
+
+*,
+*::before,
+*::after {
+    box-sizing: border-box;
+}
+
+html {
+    width: 100%;
+    min-height: 100%;
+
+    background: var(--background);
+
+    -webkit-text-size-adjust: 100%;
+    text-size-adjust: 100%;
+}
+
+body {
+    width: 100%;
+    min-height: 100vh;
+    min-height: 100dvh;
+
+    margin: 0;
+    padding: 0;
+
+    font-family: var(--font-family);
+    font-size: var(--font-base);
+    font-weight: var(--font-normal);
+
+    color: var(--text-primary);
+    background: var(--background);
+
+    line-height: 1.5;
+
+    overflow-wrap: break-word;
+}
+
+
+/* APPLICATION CONTAINER */
+
+.app-shell {
+    position: relative;
+
+    display: flex;
+    flex-direction: column;
+
+    width: 100%;
+    max-width: var(--app-max-width);
+
+    min-height: 100vh;
+    min-height: 100dvh;
+
+    margin-inline: auto;
+
+    padding-top: var(--safe-area-top);
+    padding-bottom: var(--safe-area-bottom);
+
+    background: var(--background-gradient);
+}
+
+
+/* LOADING SCREEN */
+
+.loading-screen {
+    display: flex;
+    flex-direction: column;
+
+    align-items: center;
+    justify-content: center;
+
+    flex: 1;
+
+    width: 100%;
+
+    padding: var(--space-xl)
+             var(--space-md);
+
+    text-align: center;
+}
+
+.loading-screen[hidden] {
+    display: none;
+}
+
+
+/* APPLICATION CONTENT */
+
+.app-content {
+    display: flex;
+    flex-direction: column;
+
+    flex: 1;
+
+    width: 100%;
+    min-width: 0;
+
+    padding: var(--space-md);
+
+    gap: var(--space-md);
+}
+
+
+/* PAGE STRUCTURE */
+
+.page-header {
+    display: flex;
+
+    align-items: center;
+    justify-content: space-between;
+
+    gap: var(--space-md);
+}
+
+.page-content {
+    display: flex;
+    flex-direction: column;
+
+    flex: 1;
+
+    min-width: 0;
+
+    gap: var(--space-md);
+}
+
+
+/* FLEX UTILITIES */
+
+.stack {
+    display: flex;
+    flex-direction: column;
+
+    gap: var(--space-md);
+}
+
+.row {
+    display: flex;
+
+    align-items: center;
+
+    gap: var(--space-sm);
+}
+
+
+/* GRID SYSTEM */
+
+.grid {
+    display: grid;
+
+    gap: var(--space-md);
+}
+
+.grid-2 {
+    display: grid;
+
+    grid-template-columns:
+        repeat(2, minmax(0, 1fr));
+
+    gap: var(--space-md);
+}
+
+
+/* BOTTOM NAVIGATION */
+
+.bottom-navigation {
+    position: sticky;
+    bottom: 0;
+
+    display: grid;
+
+    grid-template-columns:
+        repeat(4, minmax(0, 1fr));
+
+    align-items: center;
+
+    width: 100%;
+
+    margin-top: auto;
+
+    padding: var(--space-sm);
+
+    padding-bottom: max(
+        var(--space-sm),
+        var(--safe-area-bottom)
+    );
+
+    gap: var(--space-xs);
+
+    z-index: 20;
+}
+
+
+/* RESPONSIVE MEDIA */
+
+img,
+svg,
+video {
+    max-width: 100%;
+}
+
+img,
+video {
+    height: auto;
+}
+
+button,
+input,
+select,
+textarea {
+    font: inherit;
+}
+
+
+/* SMALL MOBILE DEVICES */
+
+@media (max-width: 360px) {
+
+    .app-content {
+        padding: var(--space-sm);
+        gap: var(--space-sm);
+    }
+
+    .grid-2 {
+        gap: var(--space-sm);
+    }
+
+    .loading-screen {
+        padding-inline: var(--space-sm);
+    }
+}
+
+
+/* TABLETS AND DESKTOP */
+
+@media (min-width: 601px) {
+
+    .app-content {
+        padding: var(--space-lg);
+    }
+
+    .app-shell {
+        border-inline:
+            1px solid var(--border-color);
+    }
+}
