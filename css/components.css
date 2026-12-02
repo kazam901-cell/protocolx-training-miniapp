@@ -1,14 +1,16 @@
 
 /* =====================================================
    PROTOCOLX TRAINING
-   UI Components
-   Design System: MIDNIGHT VIOLET v1.1
+   AMETHYST v2.0 — BENTO
+   Unified UI Components
    Application: v0.4.0
-   Step: 3.4.3.2.4
+   Step: BENTO 02
    ===================================================== */
 
 
-/* BRAND */
+/* ==============================================
+   01. BRAND
+   ============================================== */
 
 .brand {
     text-align: center;
@@ -17,35 +19,65 @@
 .brand-title {
     margin: 0;
 
+    font-family: var(--font-brand);
+
     font-size: clamp(
         var(--font-xl),
         8vw,
         var(--font-2xl)
     );
 
-    font-weight: var(--font-bold);
+    font-weight: var(--heading-font-weight);
+
+    line-height: var(--brand-title-line-height);
+
     letter-spacing: 2px;
 
-    color: var(--text-primary);
+    color: var(--brand-text-color);
+
+    text-shadow: none;
 }
 
 .brand-accent {
-    color: var(--accent);
+    color: var(--brand-x-color);
 }
 
 .brand-subtitle {
-    margin: var(--space-sm) 0 0;
+    margin: var(--brand-gap) 0 0;
 
-    font-size: var(--font-xs);
-    font-weight: var(--font-medium);
+    font-family: var(--font-brand);
 
-    letter-spacing: 7px;
+    font-size: var(--brand-subtitle-size);
 
-    color: var(--accent);
+    font-weight: var(--font-normal);
+
+    line-height: var(--brand-subtitle-line-height);
+
+    letter-spacing: var(--brand-subtitle-spacing);
+
+    color: var(--brand-subtitle-color);
+
+    text-shadow: none;
+}
+
+.brand-logo {
+    display: block;
+
+    max-width: 100%;
+    height: auto;
+
+    margin-inline: auto;
+
+    object-fit: contain;
+
+    box-shadow: none;
+    filter: none;
 }
 
 
-/* LOADING SCREEN */
+/* ==============================================
+   02. LOADING SCREEN
+   ============================================== */
 
 .loading-text {
     margin: var(--space-xl) 0 0;
@@ -60,34 +92,163 @@
 
     font-size: var(--font-xs);
 
+    color: var(--text-muted);
+}
+
+
+/* ==============================================
+   03. MATTE CARDS
+   ============================================== */
+
+.card,
+.card-glass,
+.stat-card,
+.forecast-card,
+.empty-state {
+    position: relative;
+
+    min-width: 0;
+
+    padding: var(--bento-padding);
+
+    background: var(--bento-card-gradient);
+
+    border:
+        var(--card-border-width)
+        solid var(--bento-border);
+
+    border-radius: var(--card-radius);
+
+    box-shadow: none;
+
+    text-shadow: none;
+
+    -webkit-backdrop-filter: none;
+    backdrop-filter: none;
+}
+
+.card-accent,
+.forecast-card {
+    background: var(--bento-accent-gradient);
+
+    border-color: var(--border-accent);
+}
+
+.card-title {
+    margin: 0;
+
+    font-family: var(--font-heading);
+
+    font-size: var(--font-lg);
+
+    font-weight: var(--heading-font-weight);
+
+    line-height: 1.35;
+
+    color: var(--text-primary);
+}
+
+.card-description {
+    margin: var(--space-sm) 0 0;
+
+    font-size: var(--font-sm);
+
+    font-weight: var(--font-normal);
+
+    line-height: 1.5;
+
     color: var(--text-secondary);
 }
 
 
-/* BUTTONS */
+/* ==============================================
+   04. STATISTIC CARDS
+   ============================================== */
+
+.stat-card {
+    display: flex;
+
+    flex-direction: column;
+
+    align-items: flex-start;
+
+    justify-content: space-between;
+
+    min-height: 128px;
+
+    gap: var(--space-sm);
+}
+
+.stat-value {
+    font-family: var(--font-heading);
+
+    font-size: var(--font-2xl);
+
+    font-weight: var(--stat-font-weight);
+
+    line-height: 1.15;
+
+    font-variant-numeric: tabular-nums;
+
+    color: var(--text-primary);
+
+    text-shadow: none;
+}
+
+.stat-label {
+    font-size: 13px;
+
+    font-weight: var(--font-normal);
+
+    line-height: 1.4;
+
+    color: var(--text-secondary);
+}
+
+
+/* ==============================================
+   05. BUTTON FOUNDATION
+   ============================================== */
 
 .btn {
+    position: relative;
+
     display: inline-flex;
 
     align-items: center;
     justify-content: center;
 
-    gap: var(--space-sm);
+    gap: var(--button-icon-gap);
+
+    min-width: 0;
 
     min-height: var(--button-min-height);
 
-    padding: var(--space-sm)
-             var(--space-md);
+    padding: 12px var(--space-md);
 
-    border: 1px solid transparent;
+    border:
+        var(--button-border-width)
+        solid transparent;
+
     border-radius: var(--button-radius);
 
     font-family: var(--font-family);
+
     font-size: var(--font-sm);
-    font-weight: var(--font-semibold);
+
+    font-weight: var(--button-font-weight);
+
+    letter-spacing: var(--button-letter-spacing);
+
+    line-height: 1.4;
 
     text-align: center;
+
     text-decoration: none;
+
+    box-shadow: none;
+
+    text-shadow: none;
 
     cursor: pointer;
 
@@ -100,15 +261,28 @@
     -webkit-tap-highlight-color: transparent;
 }
 
+.btn > span,
+.btn > strong,
+.btn > b {
+    font-weight: inherit;
+}
+
+
+/* ==============================================
+   06. BUTTON VARIANTS
+   ============================================== */
+
 .btn-primary {
     background: var(--primary);
+
     color: var(--text-on-primary);
 
-    box-shadow: var(--shadow-accent);
+    border-color: transparent;
 }
 
 .btn-secondary {
-    background: var(--surface-secondary);
+    background: var(--button-secondary-background);
+
     color: var(--text-primary);
 
     border-color: var(--border-color);
@@ -116,7 +290,8 @@
 
 .btn-outline {
     background: transparent;
-    color: var(--accent);
+
+    color: var(--primary);
 
     border-color: var(--border-active);
 }
@@ -125,100 +300,91 @@
     width: 100%;
 }
 
-.btn:active:not(:disabled) {
+
+/* ==============================================
+   07. BUTTON INTERACTION
+   ============================================== */
+
+.btn:active:not(:disabled),
+.icon-button:active:not(:disabled) {
     transform: scale(0.98);
 }
 
-.btn:disabled {
+.btn:disabled,
+.icon-button:disabled {
     opacity: 0.45;
+
     cursor: not-allowed;
+
+    transform: none;
+
+    box-shadow: none;
 }
 
 
-/* ACCESSIBLE FOCUS */
+/* ==============================================
+   08. INLINE BUTTON ICONS
+   ============================================== */
 
-.btn:focus-visible,
-.nav-item:focus-visible,
-.icon-button:focus-visible {
-    outline: 2px solid var(--accent);
-    outline-offset: 3px;
+.btn-icon,
+.btn > .icon-box {
+    display: inline-flex;
+
+    align-items: center;
+    justify-content: center;
+
+    flex-shrink: 0;
+
+    width: 20px;
+    height: 20px;
+
+    padding: 0;
+
+    background: transparent;
+
+    border: 0;
+
+    border-radius: 0;
+
+    color: inherit;
+
+    box-shadow: none;
+
+    filter: none;
+}
+
+.btn > svg,
+.btn-icon svg,
+.btn > .icon-box svg {
+    width: 20px;
+    height: 20px;
+
+    flex-shrink: 0;
+
+    color: inherit;
+
+    fill: none;
+
+    stroke: currentColor;
+
+    stroke-width: var(--icon-stroke-width);
+
+    stroke-linecap: round;
+
+    stroke-linejoin: round;
+
+    filter: none;
 }
 
 
-/* CARDS */
-
-.card {
-    min-width: 0;
-
-    padding: var(--space-md);
-
-    background: var(--surface);
-
-    border: 1px solid var(--border-color);
-    border-radius: var(--card-radius);
-
-    box-shadow: var(--shadow-card);
-}
-
-.card-glass {
-    background: var(--glass-background);
-
-    -webkit-backdrop-filter:
-        blur(var(--glass-blur));
-
-    backdrop-filter:
-        blur(var(--glass-blur));
-}
-
-.card-title {
-    margin: 0;
-
-    font-size: var(--font-lg);
-    font-weight: var(--font-semibold);
-
-    color: var(--text-primary);
-}
-
-.card-description {
-    margin: var(--space-sm) 0 0;
-
-    font-size: var(--font-sm);
-
-    color: var(--text-secondary);
-}
-
-
-/* STATISTICS */
-
-.stat-card {
-    display: flex;
-    flex-direction: column;
-
-    gap: var(--space-sm);
-}
-
-.stat-value {
-    font-size: var(--font-2xl);
-    font-weight: var(--font-bold);
-
-    line-height: 1.2;
-
-    font-variant-numeric: tabular-nums;
-
-    color: var(--text-primary);
-}
-
-.stat-label {
-    font-size: var(--font-xs);
-
-    color: var(--text-secondary);
-}
-
-
-/* ROUNDED SQUARE ICONS */
+/* ==============================================
+   09. ROUNDED SQUARE ICONS
+   ============================================== */
 
 .icon-box,
 .icon-button {
+    position: relative;
+
     display: inline-flex;
 
     align-items: center;
@@ -231,17 +397,21 @@
 
     padding: 0;
 
-    background: var(--surface-secondary);
-    color: var(--accent);
+    background: var(--icon-inactive-background);
 
-    border: 1px solid var(--border-color);
+    color: var(--primary);
+
+    border:
+        var(--icon-border-width)
+        solid var(--border-color);
+
     border-radius: var(--icon-radius);
-}
 
-.icon-box svg,
-.icon-button svg {
-    width: var(--icon-symbol-size);
-    height: var(--icon-symbol-size);
+    box-shadow: none;
+
+    text-shadow: none;
+
+    filter: none;
 }
 
 .icon-button {
@@ -249,32 +419,85 @@
 
     transition:
         background var(--transition-normal),
-        border-color var(--transition-normal);
+        color var(--transition-normal),
+        border-color var(--transition-normal),
+        opacity var(--transition-normal),
+        transform var(--transition-fast);
+
+    -webkit-tap-highlight-color: transparent;
 }
 
-.icon-button:disabled {
-    opacity: 0.45;
-    cursor: not-allowed;
+
+/* ==============================================
+   10. SVG ICON SYMBOLS
+   Compatible with js/icons.js
+   ============================================== */
+
+.px-icon-symbol,
+.icon-box svg,
+.icon-button svg,
+.nav-item svg {
+    display: block;
+
+    width: var(--icon-symbol-size);
+
+    height: var(--icon-symbol-size);
+
+    flex-shrink: 0;
+
+    fill: none;
+
+    stroke: currentColor;
+
+    stroke-width: var(--icon-stroke-width);
+
+    stroke-linecap: round;
+
+    stroke-linejoin: round;
+
+    filter: none;
 }
 
 
-/* BOTTOM NAVIGATION */
+/* ==============================================
+   11. ACTIVE ICON STATES
+   ============================================== */
+
+.icon-box.active,
+.icon-button.active,
+.icon-button[aria-pressed="true"] {
+    background: var(--icon-active-background);
+
+    color: var(--icon-active-color);
+
+    border-color: transparent;
+
+    box-shadow: none;
+}
+
+
+/* ==============================================
+   12. BOTTOM NAVIGATION
+   ============================================== */
 
 .bottom-navigation {
-    background: var(--glass-background);
+    background: var(--navigation-background);
 
-    border: 1px solid var(--border-color);
+    border:
+        var(--card-border-width)
+        solid var(--border-color);
+
     border-radius: var(--navigation-radius);
 
-    -webkit-backdrop-filter:
-        blur(var(--glass-blur));
+    box-shadow: none;
 
-    backdrop-filter:
-        blur(var(--glass-blur));
+    -webkit-backdrop-filter: none;
+    backdrop-filter: none;
 }
 
 .nav-item {
     display: flex;
+
     flex-direction: column;
 
     align-items: center;
@@ -283,6 +506,7 @@
     gap: var(--space-xs);
 
     min-width: 0;
+
     min-height: var(--button-min-height);
 
     padding: var(--space-xs);
@@ -290,14 +514,22 @@
     background: transparent;
 
     border: 0;
+
     border-radius: var(--icon-radius);
 
-    color: var(--text-secondary);
+    color: var(--nav-inactive-color);
 
     font-size: var(--font-xs);
 
+    font-weight: var(--font-normal);
+
     text-align: center;
+
     text-decoration: none;
+
+    box-shadow: none;
+
+    text-shadow: none;
 
     cursor: pointer;
 
@@ -308,32 +540,58 @@
 }
 
 .nav-item .icon-box {
+    background: var(--nav-inactive-background);
+
+    color: var(--icon-inactive-color);
+
+    border-color: transparent;
+
     transition:
         background var(--transition-normal),
         color var(--transition-normal),
         border-color var(--transition-normal);
 }
 
+
+/* ==============================================
+   13. ACTIVE NAVIGATION STATES
+   Legacy and current state compatibility
+   ============================================== */
+
+.nav-item.active,
 .nav-item.is-active,
 .nav-item[aria-current="page"] {
-    color: var(--text-primary);
-    font-weight: var(--font-semibold);
+    color: var(--primary);
+
+    font-weight: var(--font-normal);
+
+    background: transparent;
+
+    border-color: transparent;
+
+    box-shadow: none;
 }
 
+.nav-item.active .icon-box,
 .nav-item.is-active .icon-box,
 .nav-item[aria-current="page"] .icon-box {
-    background: var(--primary);
+    background: var(--nav-active-background);
 
-    color: var(--text-on-primary);
+    color: var(--nav-active-color);
 
-    border-color: var(--border-active);
+    border-color: var(--nav-active-border);
+
+    box-shadow: none;
 }
 
 
-/* PROGRESS BAR */
+/* ==============================================
+   14. PROGRESS BAR
+   ============================================== */
 
 .progress-track {
     width: 100%;
+
     height: 8px;
 
     overflow: hidden;
@@ -345,19 +603,25 @@
 
 .progress-fill {
     width: 0;
+
     max-width: 100%;
+
     height: 100%;
 
-    background: var(--accent);
+    background: var(--primary);
 
     border-radius: inherit;
+
+    box-shadow: none;
 
     transition:
         width var(--transition-slow);
 }
 
 
-/* STATUS LABELS */
+/* ==============================================
+   15. FUNCTIONAL STATUS LABELS
+   ============================================== */
 
 .status-label {
     display: inline-flex;
@@ -367,6 +631,7 @@
     gap: var(--space-xs);
 
     font-size: var(--font-xs);
+
     font-weight: var(--font-medium);
 }
 
@@ -387,10 +652,13 @@
 }
 
 
-/* LOADING INDICATOR */
+/* ==============================================
+   16. LOADING INDICATOR
+   ============================================== */
 
 .loading-indicator {
     width: 120px;
+
     height: 4px;
 
     margin: var(--space-lg) auto 0;
@@ -408,15 +676,18 @@
     display: block;
 
     width: 40%;
+
     height: 100%;
 
-    background: var(--accent);
+    background: var(--primary);
 
     border-radius: inherit;
 
     animation:
-        protocolx-loading 1.4s
-        ease-in-out infinite;
+        protocolx-loading
+        1.4s
+        ease-in-out
+        infinite;
 }
 
 @keyframes protocolx-loading {
@@ -430,11 +701,14 @@
 }
 
 
-/* EMPTY STATES */
+/* ==============================================
+   17. EMPTY STATES
+   ============================================== */
 
 .empty-state {
-    padding: var(--space-xl)
-             var(--space-md);
+    padding:
+        var(--space-xl)
+        var(--space-md);
 
     text-align: center;
 
@@ -444,17 +718,221 @@
 .empty-state-title {
     margin: 0 0 var(--space-sm);
 
+    font-family: var(--font-heading);
+
     font-size: var(--font-lg);
-    font-weight: var(--font-semibold);
+
+    font-weight: var(--heading-font-weight);
 
     color: var(--text-primary);
 }
 
 
-/* TEXT UTILITIES */
+/* ==============================================
+   18. PERFORMANCE FORECAST CARD
+   ============================================== */
+
+.forecast-card {
+    padding: 20px var(--space-md);
+
+    box-shadow: none;
+
+    text-shadow: none;
+}
+
+.forecast-title {
+    margin: 0;
+
+    font-family: var(--font-heading);
+
+    font-size: var(--font-sm);
+
+    font-weight: var(--heading-font-weight);
+
+    color: var(--text-primary);
+}
+
+.forecast-value {
+    font-family: var(--font-heading);
+
+    font-size: var(--font-2xl);
+
+    font-weight: var(--stat-font-weight);
+
+    font-variant-numeric: tabular-nums;
+
+    color: var(--text-primary);
+
+    text-shadow: none;
+}
+
+.forecast-description {
+    font-size: var(--font-xs);
+
+    color: var(--text-secondary);
+}
+
+.forecast-card svg,
+.forecast-card svg * {
+    filter: none;
+
+    text-shadow: none;
+}
+
+
+/* ==============================================
+   19. FORECAST HISTORY
+   Solid line — independent glow
+   ============================================== */
+
+.forecast-card .forecast-history {
+    fill: none;
+
+    stroke: var(--chart-history);
+
+    stroke-width: var(--chart-history-width);
+
+    stroke-dasharray: var(--chart-line-style);
+
+    stroke-linecap: round;
+
+    stroke-linejoin: round;
+
+    filter: drop-shadow(
+        0
+        0
+        calc(
+            var(--chart-history-glow-radius)
+            * var(--chart-glow-strength)
+        )
+        var(--chart-history)
+    );
+}
+
+
+/* ==============================================
+   20. SELECTED FORECAST
+   Solid line — independent glow
+   ============================================== */
+
+.forecast-card .forecast-primary {
+    fill: none;
+
+    stroke: var(--chart-forecast);
+
+    stroke-width: var(--chart-forecast-width);
+
+    stroke-dasharray: var(--chart-line-style);
+
+    stroke-linecap: round;
+
+    stroke-linejoin: round;
+
+    filter: drop-shadow(
+        0
+        0
+        calc(
+            var(--chart-forecast-glow-radius)
+            * var(--chart-glow-strength)
+        )
+        var(--chart-forecast)
+    );
+}
+
+
+/* ==============================================
+   21. ALTERNATIVE FORECAST SCENARIOS
+   Solid lines — no glow
+   ============================================== */
+
+.forecast-card .forecast-alternative {
+    fill: none;
+
+    stroke: var(--chart-alternative);
+
+    stroke-width: var(--chart-alternative-width);
+
+    stroke-dasharray: var(--chart-line-style);
+
+    stroke-linecap: round;
+
+    stroke-linejoin: round;
+
+    opacity: var(--chart-alternative-opacity);
+
+    filter: none;
+}
+
+
+/* ==============================================
+   22. FORECAST RANGE
+   ============================================== */
+
+.forecast-card .forecast-band {
+    fill: var(--chart-band);
+
+    stroke: none;
+
+    filter: none;
+}
+
+
+/* ==============================================
+   23. FORECAST GRID AND AXIS
+   ============================================== */
+
+.forecast-card .forecast-grid {
+    stroke: var(--chart-grid);
+
+    stroke-width: 0.7px;
+
+    stroke-dasharray: none;
+
+    filter: none;
+}
+
+.forecast-card .forecast-axis {
+    fill: var(--chart-axis);
+
+    font-family: var(--font-family);
+
+    font-size: 10px;
+
+    filter: none;
+}
+
+
+/* ==============================================
+   24. TODAY BOUNDARY AND MARKERS
+   ============================================== */
+
+.forecast-card .forecast-today {
+    stroke: var(--chart-today-color);
+
+    stroke-width: 0.7px;
+
+    stroke-dasharray: none;
+
+    opacity: var(--chart-today-opacity);
+
+    filter: none;
+}
+
+.forecast-card .forecast-marker {
+    fill: var(--chart-marker);
+
+    stroke-dasharray: none;
+
+    filter: none;
+}
+
+
+/* ==============================================
+   25. TEXT UTILITIES
+   ============================================== */
 
 .text-accent {
-    color: var(--accent);
+    color: var(--primary);
 }
 
 .text-muted {
@@ -470,423 +948,21 @@
 }
 
 
-/* ACCESSIBILITY */
-
-@media (prefers-reduced-motion: reduce) {
-
-    .loading-indicator::after {
-        animation: none;
-        transform: none;
-    }
-
-    .btn:active:not(:disabled) {
-        transform: none;
-    }
-}
-
-
-
-/* ==================================================
-   PROTOCOLX TRAINING
-   AMETHYST v2.0 — NEON GLASS
-   Unified Card and Button Design
-   ================================================== */
-
-:root {
-
-    /* NEON GLASS CARDS */
-
-    --neon-card-radius: 15px;
-    --neon-card-width: 0.7px;
-    --neon-card-intensity: 0.5;
-
-    --neon-card-background:
-        linear-gradient(
-            145deg,
-            #21152C 0%,
-            #1B0929 50%,
-            #09070D 100%
-        );
-
-    --neon-card-border:
-        linear-gradient(
-            45deg,
-            #E9BAFF 0%,
-            #CF70FF 8%,
-            rgba(207, 112, 255, 0.12) 38%,
-            rgba(207, 112, 255, 0.12) 62%,
-            #CF70FF 92%,
-            #E9BAFF 100%
-        );
-
-    /* NEON EDGE BUTTONS */
-
-    --neon-edge-color: #CF70FF;
-    --neon-edge-light: #E9BAFF;
-
-    --neon-edge-intensity: 0.5;
-    --neon-edge-radius: 15px;
-    --neon-edge-width: 0.5px;
-
-    --neon-edge-background: #09070D;
-
-    --neon-edge-gradient:
-        linear-gradient(
-            90deg,
-            #E9BAFF 0%,
-            rgba(207, 112, 255, 0.85) 45%,
-            rgba(207, 112, 255, 0.20) 80%,
-            transparent 100%
-        );
-}
-
-
 /* ==============================================
-   01. UNIFIED NEON GLASS CARDS
+   26. ACCESSIBLE KEYBOARD FOCUS
    ============================================== */
 
-.card,
-.card-glass,
-.stat-card,
-.forecast-card,
-.empty-state {
-
-    position: relative;
-
-    isolation: isolate;
-
-    min-width: 0;
-
-    padding: 16px;
-
-    overflow: visible;
-
-    border:
-        var(--neon-card-width)
-        solid transparent;
-
-    border-radius:
-        var(--neon-card-radius);
-
-    background:
-
-        /* Upper-right glow */
-
-        radial-gradient(
-            ellipse at 100% 0%,
-            rgba(207, 112, 255, 0.32) 0%,
-            transparent 48%
-        ) padding-box,
-
-        /* Lower-left glow */
-
-        radial-gradient(
-            ellipse at 0% 100%,
-            rgba(207, 112, 255, 0.35) 0%,
-            transparent 45%
-        ) padding-box,
-
-        /* Diagonal glass reflection */
-
-        linear-gradient(
-            135deg,
-            rgba(255, 255, 255, 0.07) 0%,
-            rgba(255, 255, 255, 0.025) 28%,
-            transparent 28.5%
-        ) padding-box,
-
-        /* Main dark glass surface */
-
-        var(--neon-card-background)
-            padding-box,
-
-        /* Gradient border */
-
-        var(--neon-card-border)
-            border-box;
-
-    box-shadow:
-        0 8px 24px rgba(0, 0, 0, 0.30),
-        -3px 4px 16px rgba(207, 112, 255, 0.09),
-        3px -4px 16px rgba(207, 112, 255, 0.09);
-
-    -webkit-backdrop-filter:
-        blur(var(--glass-blur));
-
-    backdrop-filter:
-        blur(var(--glass-blur));
-}
-
-
-/* ==============================================
-   02. CARD CORNER GLOW
-   ============================================== */
-
-.card::before,
-.card-glass::before,
-.stat-card::before,
-.forecast-card::before,
-.empty-state::before {
-
-    content: "";
-
-    position: absolute;
-
-    inset: -2px;
-
-    z-index: -1;
-
-    width: auto;
-    height: auto;
-
-    padding: 3px;
-
-    border-radius:
-        calc(var(--neon-card-radius) + 2px);
-
-    background:
-        linear-gradient(
-            45deg,
-            #CF70FF 0%,
-            transparent 30%,
-            transparent 70%,
-            #CF70FF 100%
-        );
-
-    -webkit-mask:
-        linear-gradient(#fff 0 0) content-box,
-        linear-gradient(#fff 0 0);
-
-    -webkit-mask-composite: xor;
-
-    mask:
-        linear-gradient(#fff 0 0) content-box,
-        linear-gradient(#fff 0 0);
-
-    mask-composite: exclude;
-
-    filter: blur(7px);
-
-    opacity: var(--neon-card-intensity);
-
-    box-shadow: none;
-
-    pointer-events: none;
-}
-
-
-/* ==============================================
-   03. STATISTIC CARDS
-   ============================================== */
-
-.stat-card {
-
-    display: flex;
-
-    flex-direction: column;
-
-    justify-content: space-between;
-
-    min-height: 106px;
-
-    gap: var(--space-sm);
-}
-
-.stat-value {
-
-    color: #FFFFFF;
-
-    font-size: 36px;
-
-    font-weight: var(--font-bold);
-
-    font-variant-numeric: tabular-nums;
-
-    line-height: 1.1;
-}
-
-.stat-label {
-
-    color: var(--accent);
-
-    font-size: var(--font-xs);
-
-    font-weight: var(--font-semibold);
-
-    line-height: 1.4;
-}
-
-
-/* ==============================================
-   04. NEON EDGE PRIMARY BUTTON
-   ============================================== */
-
-.btn-primary {
-
-    position: relative;
-
-    isolation: isolate;
-
-    overflow: visible;
-
-    min-height: 48px;
-
-    color: #FFFFFF;
-
-    border:
-        var(--neon-edge-width)
-        solid transparent;
-
-    border-radius:
-        var(--neon-edge-radius);
-
-    background:
-
-        linear-gradient(
-            var(--neon-edge-background),
-            var(--neon-edge-background)
-        ) padding-box,
-
-        var(--neon-edge-gradient)
-            border-box;
-
-    box-shadow: none;
-}
-
-
-/* ==============================================
-   05. BUTTON OUTER GLOW
-   ============================================== */
-
-.btn-primary::before {
-
-    content: "";
-
-    position: absolute;
-
-    inset: -4px;
-
-    z-index: -1;
-
-    padding: 5px;
-
-    border-radius:
-        calc(var(--neon-edge-radius) + 4px);
-
-    background:
-        var(--neon-edge-gradient);
-
-    -webkit-mask:
-        linear-gradient(#fff 0 0) content-box,
-        linear-gradient(#fff 0 0);
-
-    -webkit-mask-composite: xor;
-
-    mask:
-        linear-gradient(#fff 0 0) content-box,
-        linear-gradient(#fff 0 0);
-
-    mask-composite: exclude;
-
-    filter: blur(9px);
-
-    opacity:
-        calc(var(--neon-edge-intensity) * 0.65);
-
-    pointer-events: none;
-}
-
-
-/* ==============================================
-   06. BUTTON NEAR CONTOUR GLOW
-   ============================================== */
-
-.btn-primary::after {
-
-    content: "";
-
-    position: absolute;
-
-    inset: -1px;
-
-    padding: 2px;
-
-    border-radius:
-        calc(var(--neon-edge-radius) + 1px);
-
-    background:
-        var(--neon-edge-gradient);
-
-    -webkit-mask:
-        linear-gradient(#fff 0 0) content-box,
-        linear-gradient(#fff 0 0);
-
-    -webkit-mask-composite: xor;
-
-    mask:
-        linear-gradient(#fff 0 0) content-box,
-        linear-gradient(#fff 0 0);
-
-    mask-composite: exclude;
-
-    filter: blur(3px);
-
-    opacity: var(--neon-edge-intensity);
-
-    pointer-events: none;
-}
-
-
-/* ==============================================
-   07. BUTTON ICONS
-   ============================================== */
-
-.btn-primary > svg,
-.btn-primary > .btn-icon,
-.btn-primary > .icon-box {
-
-    color: var(--neon-edge-color);
-}
-
-
-/* ==============================================
-   08. BUTTON INTERACTION
-   ============================================== */
-
-.btn-primary:active:not(:disabled) {
-
-    transform: scale(0.98);
-
-    box-shadow: none;
-}
-
-.btn-primary:focus-visible {
-
-    outline: 2px solid var(--accent);
+.btn:focus-visible,
+.icon-button:focus-visible,
+.nav-item:focus-visible {
+    outline: 2px solid var(--primary);
 
     outline-offset: 4px;
 }
 
-.btn-primary:disabled {
-
-    opacity: 0.45;
-
-    cursor: not-allowed;
-
-    transform: none;
-
-    box-shadow: none;
-}
-
-.btn-primary:disabled::before,
-.btn-primary:disabled::after {
-
-    opacity: 0;
-}
-
 
 /* ==============================================
-   09. MOBILE ADAPTATION
+   27. COMPACT MOBILE SCREENS
    ============================================== */
 
 @media (max-width: 360px) {
@@ -896,507 +972,63 @@
     .stat-card,
     .forecast-card,
     .empty-state {
-
         padding: 14px 12px;
     }
 
-    .stat-value {
-
-        font-size: 30px;
-    }
-}
-
-
-/* ==============================================
-   10. ACCESSIBILITY
-   ============================================== */
-
-@media (prefers-reduced-motion: reduce) {
-
-    .btn-primary {
-
-        transition: none;
+    .stat-card {
+        min-height: 116px;
     }
 
-    .btn-primary:active:not(:disabled) {
-
-        transform: none;
+    .stat-value,
+    .forecast-value {
+        font-size: 28px;
     }
-}
 
-/* ==================================================
-   END — AMETHYST v2.0 NEON GLASS
-   ================================================== */
-
-
-
-/* ==================================================
-   PROTOCOLX TRAINING
-   AMETHYST v2.0 — UNIFIED COMPONENTS
-   Central Design Parameters Integration
-   ================================================== */
-
-
-/* ==============================================
-   01. CENTRAL PARAMETER CONNECTION
-   ============================================== */
-
-:root {
-
-    --neon-card-radius: var(--neon-radius);
-    --neon-card-width: var(--card-border-width);
-    --neon-card-intensity: var(--neon-glow-intensity);
-
-    --neon-card-border: var(--neon-glass-border);
-
-    --neon-edge-color: var(--neon-glow-color);
-    --neon-edge-light: var(--neon-glow-light);
-
-    --neon-edge-intensity: var(--neon-glow-intensity);
-    --neon-edge-radius: var(--neon-radius);
-    --neon-edge-width: var(--button-border-width);
-
-}
-
-
-/* ==============================================
-   02. UNIFIED CARD GEOMETRY
-   ============================================== */
-
-.card,
-.card-glass,
-.stat-card,
-.forecast-card,
-.empty-state {
-
-    border-radius: var(--neon-radius);
-
-    border-width: var(--card-border-width);
-
-    box-shadow:
-        0 8px 24px rgba(0, 0, 0, 0.30);
-
-}
-
-
-/* ==============================================
-   03. UNIFIED BUTTON TYPOGRAPHY
-   ============================================== */
-
-.btn,
-.btn-primary,
-.btn-secondary,
-.btn-outline {
-
-    font-weight: var(--button-font-weight);
-
-    letter-spacing: var(--button-letter-spacing);
-
-    border-radius: var(--neon-radius);
-
-    border-width: var(--button-border-width);
-
-}
-
-.btn > span,
-.btn > strong,
-.btn > b {
-
-    font-weight: inherit;
-
-}
-
-
-/* ==============================================
-   04. SECONDARY BUTTON DESIGN
-   ============================================== */
-
-.btn-secondary,
-.btn-outline {
-
-    position: relative;
-
-    isolation: isolate;
-
-    overflow: visible;
-
-    color: var(--text-primary);
-
-    border: var(--button-border-width)
-            solid transparent;
-
-    background:
-
-        linear-gradient(
-            var(--neon-edge-background),
-            var(--neon-edge-background)
-        ) padding-box,
-
-        var(--neon-edge-gradient)
-            border-box;
-
-    box-shadow: none;
-
-}
-
-
-/* ==============================================
-   05. UNIFIED NEON GLASS ICONS
-   ============================================== */
-
-.icon-box,
-.icon-button,
-.nav-item .icon-box {
-
-    position: relative;
-
-    isolation: isolate;
-
-    display: inline-flex;
-
-    align-items: center;
-    justify-content: center;
-
-    flex-shrink: 0;
-
-    width: var(--icon-size);
-    height: var(--icon-size);
-
-    padding: 0;
-
-    border: var(--icon-border-width)
-            solid transparent;
-
-    border-radius: var(--neon-radius);
-
-    background:
-
-        linear-gradient(
-            135deg,
-            rgba(255, 255, 255, 0.04) 0%,
-            transparent 40%
-        ) padding-box,
-
-        linear-gradient(
-            var(--icon-inactive-background),
-            var(--icon-inactive-background)
-        ) padding-box,
-
-        var(--neon-glass-border)
-            border-box;
-
-    color: var(--icon-inactive-color);
-
-    box-shadow: none;
-
-}
-
-
-/* ==============================================
-   06. ACTIVE ICON STATE
-   ============================================== */
-
-.icon-box.active,
-.icon-button.active,
-.icon-button[aria-pressed="true"],
-.nav-item.active .icon-box,
-.nav-item[aria-current="page"] .icon-box {
-
-    background:
-
-        linear-gradient(
-            135deg,
-            rgba(255, 255, 255, 0.065) 0%,
-            transparent 40%
-        ) padding-box,
-
-        linear-gradient(
-            145deg,
-            var(--violet-dark) 0%,
-            var(--icon-active-background) 45%,
-            var(--background) 100%
-        ) padding-box,
-
-        var(--neon-glass-border)
-            border-box;
-
-    color: var(--icon-active-color);
-
-    border: var(--icon-border-width)
-            solid transparent;
-
-    box-shadow: none;
-
-}
-
-
-/* ==============================================
-   07. UNIFIED SVG SYMBOLS
-   ============================================== */
-
-.icon-box svg,
-.icon-button svg,
-.nav-item svg,
-.btn > svg,
-.btn-icon svg {
-
-    fill: none;
-
-    stroke: currentColor;
-
-    stroke-width: var(--icon-stroke-width);
-
-    stroke-linecap: round;
-
-    stroke-linejoin: round;
-
-}
-
-.icon-box svg,
-.icon-button svg {
-
-    width: var(--icon-symbol-size);
-
-    height: var(--icon-symbol-size);
-
-}
-
-
-/* ==============================================
-   08. ONE GLOW ENGINE
-   ============================================== */
-
-.card::before,
-.card-glass::before,
-.stat-card::before,
-.forecast-card::before,
-.empty-state::before,
-.btn-primary::before,
-.btn-secondary::before,
-.btn-outline::before,
-.icon-box::before,
-.icon-button::before {
-
-    content: "";
-
-    position: absolute;
-
-    inset: -2px;
-
-    z-index: -1;
-
-    width: auto;
-    height: auto;
-
-    padding: 3px;
-
-    border-radius:
-        calc(var(--neon-radius) + 2px);
-
-    background: var(--neon-glass-border);
-
-    -webkit-mask:
-        linear-gradient(#fff 0 0) content-box,
-        linear-gradient(#fff 0 0);
-
-    -webkit-mask-composite: xor;
-
-    mask:
-        linear-gradient(#fff 0 0) content-box,
-        linear-gradient(#fff 0 0);
-
-    mask-composite: exclude;
-
-    filter: blur(var(--neon-glow-blur));
-
-    opacity: var(--neon-glow-intensity);
-
-    box-shadow: none;
-
-    pointer-events: none;
-
-}
-
-
-/* ==============================================
-   09. BUTTON EDGE DIRECTION
-   ============================================== */
-
-.btn-primary::before,
-.btn-secondary::before,
-.btn-outline::before {
-
-    background: var(--neon-edge-gradient);
-
-}
-
-
-/* Remove the previous additional glow layer */
-
-.btn-primary::after {
-
-    content: none;
-
-}
-
-
-/* ==============================================
-   10. BUTTON INLINE ICONS
-   ============================================== */
-
-.btn > .icon-box {
-
-    width: 20px;
-    height: 20px;
-
-    padding: 0;
-
-    background: transparent;
-
-    border: 0;
-
-    border-radius: 0;
-
-    box-shadow: none;
-
-    color: var(--neon-glow-color);
-
-}
-
-.btn > .icon-box::before {
-
-    content: none;
-
-}
-
-.btn > .icon-box svg,
-.btn > svg,
-.btn-icon svg {
-
-    width: 20px;
-    height: 20px;
-
-    color: var(--neon-glow-color);
-
-}
-
-
-/* ==============================================
-   11. NAVIGATION STATES
-   ============================================== */
-
-.nav-item {
-
-    background: transparent;
-
-    border: 0;
-
-    box-shadow: none;
-
-    color: var(--icon-inactive-color);
-
-    font-weight: var(--font-normal);
-
-}
-
-.nav-item.active,
-.nav-item[aria-current="page"] {
-
-    background: transparent;
-
-    border: 0;
-
-    box-shadow: none;
-
-    color: var(--neon-glow-color);
-
-    font-weight: var(--font-normal);
-
-}
-
-
-/* ==============================================
-   12. DISABLED BUTTON STATES
-   ============================================== */
-
-.btn:disabled,
-.icon-button:disabled {
-
-    opacity: 0.45;
-
-    cursor: not-allowed;
-
-    transform: none;
-
-}
-
-.btn-primary:disabled::before,
-.btn-secondary:disabled::before,
-.btn-outline:disabled::before,
-.icon-button:disabled::before {
-
-    opacity: 0;
-
-}
-
-
-/* ==============================================
-   13. ACCESSIBILITY
-   ============================================== */
-
-.btn:focus-visible,
-.icon-button:focus-visible,
-.nav-item:focus-visible {
-
-    outline: 2px solid var(--accent);
-
-    outline-offset: 4px;
-
-}
-
-
-/* ==============================================
-   14. COMPACT MOBILE SCREENS
-   ============================================== */
-
-@media (max-width: 360px) {
+    .stat-label {
+        font-size: var(--font-xs);
+    }
 
     .nav-item .icon-box {
-
         width: 42px;
+
         height: 42px;
+    }
 
-        border-radius: var(--neon-radius);
-
+    .nav-item {
+        font-size: 11px;
     }
 
 }
 
 
 /* ==============================================
-   15. REDUCED MOTION
+   28. REDUCED MOTION
    ============================================== */
 
 @media (prefers-reduced-motion: reduce) {
 
     .btn,
     .icon-button,
-    .nav-item {
-
+    .nav-item,
+    .nav-item .icon-box,
+    .progress-fill {
         transition: none;
-
     }
 
     .btn:active:not(:disabled),
     .icon-button:active:not(:disabled) {
+        transform: none;
+    }
+
+    .loading-indicator::after {
+        animation: none;
 
         transform: none;
-
     }
 
 }
 
-/* ==================================================
-   END — AMETHYST UNIFIED COMPONENTS
-   ================================================== */
 
+/* =====================================================
+   END — AMETHYST v2.0 BENTO UI COMPONENTS
+   ===================================================== */
