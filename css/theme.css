@@ -250,7 +250,7 @@
     --icon-size: 48px;
     --icon-symbol-size: 24px;
 
-    --icon-stroke-width: 1;
+    --icon-stroke-width: 2px;
 
     --icon-active-color:
         var(--text-on-primary);
