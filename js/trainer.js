@@ -310,10 +310,8 @@ function renderTrainerAthletes() {
     const controls = createElement("div", "bento-grid");
     const search = createDevelopmentButton("Поиск");
     search.className = "btn btn-secondary btn-block";
-    search.prepend(createIcon("search"));
     const filter = createDevelopmentButton("Статус");
     filter.className = "btn btn-secondary btn-block";
-    filter.prepend(createIcon("filter"));
     controls.append(search, filter);
     directory.append(controls);
 
