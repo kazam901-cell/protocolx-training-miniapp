@@ -1,10 +1,10 @@
 
 /* =====================================================
    PROTOCOLX TRAINING
-   AMETHYST v2.0 — BENTO
+   CORAL RED v1.0
    Unified UI Components
    Application: v0.4.0
-   Step: BENTO 02
+   Step: CORAL RED 03
    ===================================================== */
 
 
@@ -174,7 +174,7 @@
 
     justify-content: space-between;
 
-    min-height: 128px;
+    min-height: var(--stat-card-height);
 
     gap: var(--space-sm);
 }
@@ -196,7 +196,7 @@
 }
 
 .stat-label {
-    font-size: 13px;
+    font-size: var(--font-sm);
 
     font-weight: var(--font-normal);
 
@@ -322,60 +322,15 @@
 }
 
 
-/* ==============================================
-   08. INLINE BUTTON ICONS
-   ============================================== */
-
-.btn-icon,
-.btn > .icon-box {
-    display: inline-flex;
-
-    align-items: center;
-    justify-content: center;
-
-    flex-shrink: 0;
-
-    width: 20px;
-    height: 20px;
-
-    padding: 0;
-
-    background: transparent;
-
-    border: 0;
-
-    border-radius: 0;
-
-    color: inherit;
-
-    box-shadow: none;
-
-    filter: none;
-}
-
+/* 08. TEXT ONLY BUTTONS — navigation is separate. */
 .btn > svg,
-.btn-icon svg,
-.btn > .icon-box svg {
-    width: 20px;
-    height: 20px;
-
-    flex-shrink: 0;
-
-    color: inherit;
-
-    fill: none;
-
-    stroke: currentColor;
-
-    stroke-width: var(--icon-stroke-width);
-
-    stroke-linecap: round;
-
-    stroke-linejoin: round;
-
-    filter: none;
+.btn .btn-icon,
+.btn .icon-box {
+    display: none;
 }
-
+.btn {
+    gap: 0;
+}
 
 /* ==============================================
    09. ROUNDED SQUARE ICONS
@@ -397,9 +352,9 @@
 
     padding: 0;
 
-    background: var(--icon-inactive-background);
+    background: var(--primary);
 
-    color: var(--primary);
+    color: var(--surface);
 
     border:
         var(--icon-border-width)
@@ -449,7 +404,7 @@
 
     stroke: currentColor;
 
-    stroke-width: var(--icon-stroke-width);
+    stroke-width: 2px;
 
     stroke-linecap: round;
 
@@ -466,9 +421,9 @@
 .icon-box.active,
 .icon-button.active,
 .icon-button[aria-pressed="true"] {
-    background: var(--icon-active-background);
+    background: var(--primary);
 
-    color: var(--icon-active-color);
+    color: var(--surface);
 
     border-color: transparent;
 
@@ -507,7 +462,7 @@
 
     min-width: 0;
 
-    min-height: var(--button-min-height);
+    min-height: var(--navigation-height);
 
     padding: var(--space-xs);
 
@@ -561,7 +516,7 @@
 .nav-item.active,
 .nav-item.is-active,
 .nav-item[aria-current="page"] {
-    color: var(--primary);
+    color: var(--nav-active-color);
 
     font-weight: var(--font-normal);
 
@@ -976,7 +931,7 @@
     }
 
     .stat-card {
-        min-height: 116px;
+        min-height: var(--stat-card-height);
     }
 
     .stat-value,
@@ -1030,5 +985,35 @@
 
 
 /* =====================================================
-   END — AMETHYST v2.0 BENTO UI COMPONENTS
+   END — CORAL RED v1.0 UI COMPONENTS
    ===================================================== */
+
+/* CORAL RED identity and text navigation foundations. */
+.identity-avatar {
+    display: block;
+    width: var(--trainer-avatar-size);
+    height: var(--trainer-avatar-size);
+    flex-shrink: 0;
+    border-radius: 50%;
+    border: 1px solid var(--primary);
+    background: var(--text-muted);
+    object-fit: cover;
+}
+.nav-item .icon-box,
+.nav-item > svg {
+    display: none;
+}
+.icon-box .px-icon-symbol,
+.icon-button .px-icon-symbol {
+    stroke-width: 2px !important;
+}
+.card-accent .card-title,
+.card-accent .card-description,
+.card-accent .stat-value,
+.card-accent .stat-label {
+    color: var(--text-on-primary);
+}
+.card-accent .btn-primary {
+    background: var(--surface);
+    color: var(--text-primary);
+}
