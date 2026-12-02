@@ -404,7 +404,7 @@
 
     stroke: currentColor;
 
-    stroke-width: 2px;
+    stroke-width: var(--icon-stroke-width);
 
     stroke-linecap: round;
 
@@ -1005,7 +1005,7 @@
 }
 .icon-box .px-icon-symbol,
 .icon-button .px-icon-symbol {
-    stroke-width: 2px !important;
+    stroke-width: var(--icon-stroke-width) !important;
 }
 .card-accent .card-title,
 .card-accent .card-description,
