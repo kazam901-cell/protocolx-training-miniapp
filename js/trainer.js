@@ -22,6 +22,8 @@ import {
     canAccessRoute
 } from "./router.js";
 
+import { createIcon } from "./icons.js";
+
 
 /* TRAINER ACCESS */
 
@@ -54,90 +56,6 @@ function createElement(
     }
 
     return element;
-}
-
-
-/* ICON CONFIGURATION */
-
-const ICON_PATHS = Object.freeze({
-
-    users: [
-        "M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2",
-        "M22 21v-2a4 4 0 0 0-3-3.87",
-        "M16 3.13a4 4 0 0 1 0 7.75",
-        "M13 7a4 4 0 1 1-8 0 4 4 0 0 1 8 0"
-    ],
-
-    user: [
-        "M20 21v-2a7 7 0 0 0-7-7h-2a7 7 0 0 0-7 7v2",
-        "M16 6a4 4 0 1 1-8 0 4 4 0 0 1 8 0"
-    ],
-
-    programs: [
-        "M9 5H6a2 2 0 0 0-2 2v13a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7a2 2 0 0 0-2-2h-3",
-        "M9 3h6v4H9z",
-        "M8 12h8",
-        "M8 16h8"
-    ],
-
-    training: [
-        "M6 4v16",
-        "M3 8v8",
-        "M18 4v16",
-        "M21 8v8",
-        "M6 12h12"
-    ]
-});
-
-
-function createIcon(name) {
-
-    const wrapper = createElement(
-        "span",
-        "icon-box"
-    );
-
-    const namespace =
-        "http://www.w3.org/2000/svg";
-
-    const svg =
-        document.createElementNS(
-            namespace,
-            "svg"
-        );
-
-    svg.setAttribute(
-        "viewBox",
-        "0 0 24 24"
-    );
-
-    svg.setAttribute("fill", "none");
-    svg.setAttribute("stroke", "currentColor");
-    svg.setAttribute("stroke-width", "1.8");
-    svg.setAttribute("stroke-linecap", "round");
-    svg.setAttribute("stroke-linejoin", "round");
-    svg.setAttribute("aria-hidden", "true");
-    svg.setAttribute("focusable", "false");
-
-    const paths =
-        ICON_PATHS[name] || ICON_PATHS.user;
-
-    for (const data of paths) {
-
-        const path =
-            document.createElementNS(
-                namespace,
-                "path"
-            );
-
-        path.setAttribute("d", data);
-
-        svg.append(path);
-    }
-
-    wrapper.append(svg);
-
-    return wrapper;
 }
 
 
