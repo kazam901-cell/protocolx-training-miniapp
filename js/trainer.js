@@ -335,26 +335,54 @@ function renderTrainerAthletes() {
 
 function renderTrainerPrograms() {
 
-    const page = createElement(
-        "section",
-        "page-content"
+    const page = createElement("section", "page-content");
+
+    const programs = createElement("section", "card card-accent stack");
+    programs.append(
+        createIcon("programs"),
+        createElement("h2", "card-title", "Мои программы"),
+        createElement("div", "stat-value", "—"),
+        createElement("p", "card-description",
+            "Данные программ пока не подключены. Редактор: Quick Mode по умолчанию, Advanced Mode по запросу."),
+        createDevelopmentButton("Создать программу")
+    );
+
+    const exercises = createElement("section", "card stack");
+    exercises.append(
+        createIcon("exercises"),
+        createElement("h2", "card-title", "Мои упражнения"),
+        createElement("div", "stat-value", "—"),
+        createElement("p", "card-description",
+            "Персональная библиотека тренера. Данные пока не подключены."),
+        createDevelopmentButton("Создать упражнение")
+    );
+
+    const variant = createDevelopmentButton("Создать вариант упражнения");
+    variant.className = "btn btn-secondary btn-block";
+    const controls = createElement("div", "bento-grid");
+    const search = createDevelopmentButton("Поиск");
+    search.className = "btn btn-secondary btn-block";
+    const archive = createDevelopmentButton("Архив");
+    archive.className = "btn btn-secondary btn-block";
+    controls.append(search, archive);
+    exercises.append(variant, controls);
+
+    const catalog = createElement("section", "card stack");
+    const openCatalog = createDevelopmentButton("Открыть справочник");
+    openCatalog.className = "btn btn-secondary btn-block";
+    catalog.append(
+        createIcon("anatomy"),
+        createElement("h2", "card-title", "Общий справочник"),
+        createElement("p", "card-description",
+            "Упражнения, анатомия и техника выполнения. Справочник пока не подключён."),
+        openCatalog
     );
 
     page.append(
-        createPageHeader(
-            "Мои программы",
-            "Управление тренировочным процессом"
-        ),
-
-        createEmptyState(
-            "Тренировочные программы",
-            "Модуль программ в разработке.",
-            "programs"
-        ),
-
-        createDevelopmentButton(
-            "Создать программу"
-        )
+        createPageHeader("Программы", "Управление тренировочным процессом"),
+        programs,
+        exercises,
+        catalog
     );
 
     return page;
