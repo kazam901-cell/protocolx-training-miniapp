@@ -393,65 +393,47 @@ function renderTrainerPrograms() {
 
 function renderTrainerProfile(user) {
 
-    const page = createElement(
-        "section",
-        "page-content"
-    );
+    const page = createElement("section", "page-content");
 
-    const fullName = [
-        user.first_name,
-        user.last_name
-    ]
+    const fullName = [user.first_name, user.last_name]
+        .map(value => value.trim())
         .filter(Boolean)
-        .join(" ")
-        .trim();
+        .join(" ");
 
-    const profileCard = createElement(
-        "article",
-        "card stack"
-    );
-
+    const profileCard = createElement("article", "card card-accent stack");
     profileCard.append(
         createIcon("user"),
+        createElement("h2", "card-title", fullName || "Аккаунт тренера"),
+        createProfileRow("Роль", "Тренер"),
+        createProfileRow("Статус", user.status === "active" ? "Активен" : "Недоступен"),
+        createProfileRow("Telegram", user.username.trim() ? "@" + user.username.trim() : "Не указан")
+    );
 
-        createElement(
-            "h2",
-            "card-title",
-            fullName || "Аккаунт тренера"
-        ),
+    const privacy = createElement("section", "card stack");
+    privacy.append(
+        createIcon("security"),
+        createElement("h2", "card-title", "Конфиденциальность"),
+        createElement("p", "card-description",
+            "Доступ к данным атлетов предусмотрен только при активной связи с тренером. Серверная проверка доступа обязательна."),
+        createElement("p", "card-description",
+            "Управление персональными данными пока не подключено."),
+        createDevelopmentButton("Управление данными")
+    );
 
-        createProfileRow(
-            "Роль",
-            "Тренер"
-        ),
-
-        createProfileRow(
-            "Статус",
-            user.status === "active"
-                ? "Активен"
-                : "Недоступен"
-        ),
-
-        createProfileRow(
-            "Telegram",
-            user.username
-                ? `@${user.username}`
-                : "Не указан"
-        ),
-
-        createProfileRow(
-            "Версия приложения",
-            "v0.4.0"
-        )
+    const application = createElement("section", "card stack");
+    application.append(
+        createIcon("settings"),
+        createElement("h2", "card-title", "О приложении"),
+        createProfileRow("Приложение", "ProtocolX Training"),
+        createProfileRow("Версия", "v0.4.0"),
+        createProfileRow("Состояние", "В разработке")
     );
 
     page.append(
-        createPageHeader(
-            "Мой профиль",
-            "Информация об аккаунте"
-        ),
-
-        profileCard
+        createPageHeader("Мой профиль", "Информация об аккаунте"),
+        profileCard,
+        privacy,
+        application
     );
 
     return page;
