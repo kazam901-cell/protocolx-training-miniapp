@@ -148,7 +148,7 @@
     --chart-forecast-width: 2.5px;
     --chart-alternative-width: 1px;
 
-    --chart-glow-strength: 1;
+    --chart-glow-strength: 0;
 
     /* ==============================================
        10. TYPOGRAPHY
@@ -269,7 +269,7 @@
 
     --neon-glow-light: #E9BAFF;
 
-    --neon-glow-intensity: 0.45;
+    --neon-glow-intensity: 0;
 
     --neon-glow-blur: 5px;
 
