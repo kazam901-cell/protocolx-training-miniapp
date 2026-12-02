@@ -253,3 +253,359 @@ textarea {
             1px solid var(--border-color);
     }
 }
+
+
+/* ==================================================
+   PROTOCOLX TRAINING
+   AMETHYST v2.0
+   Responsive Layout Update
+   ================================================== */
+
+
+/* ==============================================
+   01. APPLICATION FOUNDATION
+   ============================================== */
+
+html {
+    width: 100%;
+    min-height: 100%;
+
+    background: var(--background);
+
+    -webkit-text-size-adjust: 100%;
+}
+
+body {
+    width: 100%;
+    min-height: 100vh;
+    min-height: 100dvh;
+
+    margin: 0;
+
+    background: var(--background);
+
+    color: var(--text-primary);
+
+    font-family: var(--font-family);
+}
+
+
+/* ==============================================
+   02. APPLICATION SHELL
+   ============================================== */
+
+.app-shell {
+    position: relative;
+
+    display: flex;
+    flex-direction: column;
+
+    width: 100%;
+    max-width: var(--app-max-width);
+
+    min-height: 100vh;
+    min-height: 100dvh;
+
+    margin-inline: auto;
+
+    padding-top: var(--safe-area-top);
+
+    background: var(--background-gradient);
+    background-repeat: no-repeat;
+
+    isolation: isolate;
+}
+
+
+/* ==============================================
+   03. APPLICATION HEADER
+   ============================================== */
+
+.app-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+
+    flex-shrink: 0;
+
+    gap: var(--space-md);
+
+    padding: var(--space-lg)
+             var(--space-md)
+             var(--space-md);
+
+    border-bottom:
+        1px solid var(--border-subtle);
+}
+
+
+/* ==============================================
+   04. MAIN CONTENT
+   ============================================== */
+
+.app-content {
+    display: flex;
+    flex-direction: column;
+
+    flex: 1 1 auto;
+
+    min-width: 0;
+
+    gap: var(--space-md);
+
+    padding: var(--space-md);
+}
+
+.page-content {
+    display: flex;
+    flex-direction: column;
+
+    width: 100%;
+    min-width: 0;
+
+    gap: var(--space-md);
+}
+
+.page-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+
+    min-width: 0;
+
+    gap: var(--space-sm);
+}
+
+
+/* ==============================================
+   05. RESPONSIVE GRID
+   ============================================== */
+
+.grid {
+    display: grid;
+
+    min-width: 0;
+
+    gap: var(--space-sm);
+}
+
+.grid-2 {
+    display: grid;
+
+    grid-template-columns:
+        repeat(2, minmax(0, 1fr));
+
+    min-width: 0;
+
+    gap: var(--space-sm);
+}
+
+.grid-2 > * {
+    min-width: 0;
+}
+
+
+/* ==============================================
+   06. VERTICAL AND HORIZONTAL LAYOUT
+   ============================================== */
+
+.stack {
+    display: flex;
+    flex-direction: column;
+
+    min-width: 0;
+
+    gap: var(--space-sm);
+}
+
+.row {
+    display: flex;
+    align-items: center;
+
+    min-width: 0;
+
+    gap: var(--space-sm);
+}
+
+
+/* ==============================================
+   07. ANALYTICS LAYOUT
+   ============================================== */
+
+.analytics-section {
+    display: flex;
+    flex-direction: column;
+
+    width: 100%;
+    min-width: 0;
+
+    gap: var(--space-md);
+}
+
+.chart-container {
+    position: relative;
+
+    width: 100%;
+    min-width: 0;
+
+    overflow: hidden;
+
+    border-radius: var(--card-radius);
+
+    background: var(--chart-background);
+}
+
+.chart-container svg,
+.chart-container canvas {
+    display: block;
+
+    max-width: 100%;
+}
+
+
+/* ==============================================
+   08. BOTTOM NAVIGATION
+   ============================================== */
+
+.bottom-navigation {
+    position: sticky;
+
+    bottom: 0;
+
+    z-index: 20;
+
+    display: grid;
+
+    grid-template-columns:
+        repeat(4, minmax(0, 1fr));
+
+    flex-shrink: 0;
+
+    width: 100%;
+
+    margin-top: auto;
+
+    gap: var(--space-xs);
+
+    padding:
+        var(--space-sm)
+        var(--space-sm)
+        calc(
+            var(--space-sm) +
+            var(--safe-area-bottom)
+        );
+
+    background: var(--navigation-background);
+
+    border-top:
+        1px solid var(--border-subtle);
+
+    -webkit-backdrop-filter:
+        blur(var(--glass-blur));
+
+    backdrop-filter:
+        blur(var(--glass-blur));
+}
+
+
+/* ==============================================
+   09. LOADING SCREEN
+   ============================================== */
+
+.loading-screen {
+    display: flex;
+    flex-direction: column;
+
+    align-items: center;
+    justify-content: center;
+
+    flex: 1 1 auto;
+
+    width: 100%;
+
+    min-height: calc(
+        100vh -
+        var(--safe-area-top) -
+        var(--safe-area-bottom)
+    );
+
+    min-height: calc(
+        100dvh -
+        var(--safe-area-top) -
+        var(--safe-area-bottom)
+    );
+
+    padding: var(--space-lg);
+
+    text-align: center;
+}
+
+.loading-screen[hidden] {
+    display: none;
+}
+
+
+/* ==============================================
+   10. COMPACT MOBILE SCREENS
+   ============================================== */
+
+@media (max-width: 360px) {
+
+    .app-header {
+        padding-inline: 12px;
+    }
+
+    .app-content {
+        padding: 12px;
+    }
+
+    .grid-2 {
+        gap: 8px;
+    }
+
+    .bottom-navigation {
+        gap: 2px;
+
+        padding-inline: 4px;
+    }
+
+}
+
+
+/* ==============================================
+   11. TABLETS AND DESKTOP PREVIEW
+   ============================================== */
+
+@media (min-width: 601px) {
+
+    .app-shell {
+        border-inline:
+            1px solid var(--border-subtle);
+    }
+
+    .app-header {
+        padding-inline: var(--space-lg);
+    }
+
+    .app-content {
+        padding: var(--space-lg);
+    }
+
+}
+
+
+/* ==============================================
+   12. ACCESSIBILITY
+   ============================================== */
+
+@media (prefers-reduced-motion: reduce) {
+
+    .app-shell {
+        scroll-behavior: auto;
+    }
+
+}
+
+/* ==================================================
+   END — AMETHYST v2.0 LAYOUT UPDATE
+   ================================================== */
