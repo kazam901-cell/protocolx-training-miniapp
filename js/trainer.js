@@ -284,25 +284,48 @@ function renderTrainerHome(user) {
 
 function renderTrainerAthletes() {
 
-    const page = createElement(
-        "section",
-        "page-content"
+    const page = createElement("section", "page-content");
+
+    const summary = createElement("div", "bento-grid");
+    summary.append(
+        createStatCard("Все атлеты", "users"),
+        createStatCard("Активные атлеты", "activity")
     );
 
+    const invite = createElement("section", "card card-accent stack");
+    invite.append(
+        createElement("h2", "card-title", "Приглашение атлета"),
+        createElement("p", "card-description",
+            "Приглашения будут доступны после подключения сервиса."),
+        createDevelopmentButton("Пригласить атлета")
+    );
+
+    const directory = createElement("section", "card stack");
+    directory.append(
+        createElement("h2", "card-title", "Список атлетов"),
+        createElement("p", "card-description",
+            "Поиск и фильтрация станут доступны после загрузки данных.")
+    );
+
+    const controls = createElement("div", "bento-grid");
+    const search = createDevelopmentButton("Поиск");
+    search.className = "btn btn-secondary btn-block";
+    search.prepend(createIcon("search"));
+    const filter = createDevelopmentButton("Статус");
+    filter.className = "btn btn-secondary btn-block";
+    filter.prepend(createIcon("filter"));
+    controls.append(search, filter);
+    directory.append(controls);
+
     page.append(
-        createPageHeader(
-            "Мои атлеты",
-            "Управление подопечными"
-        ),
-
+        createPageHeader("Мои атлеты", "Управление подопечными"),
+        summary,
+        invite,
+        directory,
         createEmptyState(
-            "Список атлетов",
-            "Ожидается подключение базы данных.",
+            "Данные недоступны",
+            "Список атлетов пока не подключён. Количество подопечных неизвестно.",
             "users"
-        ),
-
-        createDevelopmentButton(
-            "Пригласить атлета"
         )
     );
 
