@@ -1,10 +1,10 @@
 
 /* =====================================================
    PROTOCOLX TRAINING
-   AMETHYST v2.0 — BENTO
+   CORAL RED v1.0 — FIGMA Основа
    Central Design System
    Application: v0.4.0
-   Step: BENTO 01
+   Step: CORAL RED 02
    ===================================================== */
 
 /* BENTO 05 — local Tektur variable font (SIL OFL 1.1) */
@@ -23,29 +23,29 @@
        01. BRAND PALETTE
        ============================================== */
 
-    --background: #09070D;
+    --background: #171717;
 
-    --surface: #211F27;
-    --surface-secondary: #29252F;
-    --surface-dark: #19171E;
+    --surface: #252424;
+    --surface-secondary: var(--surface);
+    --surface-dark: var(--surface);
 
-    --primary: #CF70FF;
+    --primary: #C8383A;
     --accent: var(--primary);
-    --glow: #E9BAFF;
+    --glow: var(--primary);
 
-    --violet-deep: #613879;
-    --violet-dark: #382044;
-    --violet-light: #E1A1FF;
+    --violet-deep: #702829;
+    --violet-dark: #281A1A;
+    --violet-light: var(--primary);
 
 
     /* ==============================================
        02. TEXT COLORS
        ============================================== */
 
-    --text-primary: #FFFFFF;
-    --text-secondary: #B4A7C7;
-    --text-muted: #9684B0;
-    --text-on-primary: #160C1D;
+    --text-primary: #EBEBEB;
+    --text-secondary: #B5B5B5;
+    --text-muted: #929292;
+    --text-on-primary: var(--surface);
 
 
     /* ==============================================
@@ -68,12 +68,11 @@
        04. BORDERS
        ============================================== */
 
-    --border-color: rgba(255, 255, 255, 0.08);
+    --border-color: var(--primary);
     --border-subtle: var(--border-color);
     --border-active: var(--primary);
 
-    --border-accent:
-        rgba(207, 112, 255, 0.12);
+    --border-accent: var(--primary);
 
 
     /* ==============================================
@@ -88,11 +87,10 @@
 
     /* ==============================================
        06. BACKGROUND
-       Matte surface — no background aura
+       Figma 35:601 — radial background
        ============================================== */
 
-    --background-gradient:
-        var(--background);
+    --background-gradient: radial-gradient(ellipse at 85% 0%, #C8383A 0%, #702829 10.712841%, #2E1B1C 27.877095%, #281A1A 42.307693%, #381D1E 55.664468%, #7E2A2B 67.324382%, #171717 79.643571%, #241919 100%);
 
 
     /* ==============================================
@@ -110,20 +108,9 @@
     --bento-border:
         var(--border-color);
 
-    --bento-card-gradient:
-        linear-gradient(
-            145deg,
-            var(--surface-secondary) 0%,
-            var(--surface-dark) 100%
-        );
+    --bento-card-gradient: var(--surface);
 
-    --bento-accent-gradient:
-        linear-gradient(
-            145deg,
-            var(--violet-deep) 0%,
-            var(--violet-dark) 55%,
-            #21152C 100%
-        );
+    --bento-accent-gradient: var(--primary);
 
     --bento-padding: 16px;
     --bento-gap: 12px;
@@ -150,9 +137,9 @@
     --navigation-radius:
         var(--component-radius);
 
-    --card-border-width: 0.7px;
-    --button-border-width: 0.5px;
-    --icon-border-width: 0.6px;
+    --card-border-width: 1px;
+    --button-border-width: 1px;
+    --icon-border-width: 1px;
 
 
     /* ==============================================
@@ -169,28 +156,27 @@
     --button-icon-gap: 8px;
 
     --button-font-weight: 400;
-    --button-letter-spacing: 0.5px;
+    --button-letter-spacing: 0px;
 
 
     /* ==============================================
-       10. PERFORMANCE FORECAST
+       10. PERFORMANCE HISTORY — legacy forecast tokens retained for compatibility
        Independent chart styling
        ============================================== */
 
-    --chart-background: #09070D;
+    --chart-background: var(--background);
 
-    --chart-history: #CF70FF;
-    --chart-forecast: #E9BAFF;
-    --chart-alternative: #9651BE;
+    --chart-history: var(--primary);
+    --chart-forecast: var(--primary);
+    --chart-alternative: var(--text-muted);
 
-    --chart-band:
-        rgba(207, 112, 255, 0.15);
+    --chart-band: rgba(200, 56, 58, 0.15);
 
     --chart-grid:
         rgba(255, 255, 255, 0.06);
 
-    --chart-axis: #9684B0;
-    --chart-marker: #E9BAFF;
+    --chart-axis: var(--text-muted);
+    --chart-marker: var(--primary);
 
     --chart-history-width: 2.4px;
     --chart-forecast-width: 2.5px;
@@ -215,16 +201,10 @@
 
     /* ==============================================
        11. TYPOGRAPHY
-       Tektur prepared for future local integration
+       Local Tektur; Roboto preferred, local Roboto integration pending
        ============================================== */
 
-    --font-family:
-        -apple-system,
-        BlinkMacSystemFont,
-        "Segoe UI",
-        Roboto,
-        Arial,
-        sans-serif;
+    --font-family: Roboto, -apple-system, BlinkMacSystemFont, "Segoe UI", Arial, sans-serif;
 
     --font-heading:
         "Tektur",
@@ -247,7 +227,7 @@
     --font-bold: 700;
 
     --heading-font-weight: 500;
-    --stat-font-weight: 600;
+    --stat-font-weight: 500;
 
 
     /* ==============================================
@@ -260,7 +240,7 @@
     --space-lg: 24px;
     --space-xl: 32px;
 
-    --section-gap: 24px;
+    --section-gap: 12px;
 
 
     /* ==============================================
@@ -289,14 +269,11 @@
        14. NAVIGATION
        ============================================== */
 
-    --navigation-background:
-        var(--surface-dark);
+    --navigation-background: var(--primary);
 
-    --nav-active-background:
-        var(--primary);
+    --nav-active-background: transparent;
 
-    --nav-active-color:
-        var(--text-on-primary);
+    --nav-active-color: var(--text-primary);
 
     --nav-active-border:
         transparent;
@@ -304,8 +281,7 @@
     --nav-inactive-background:
         transparent;
 
-    --nav-inactive-color:
-        var(--text-secondary);
+    --nav-inactive-color: var(--text-on-primary);
 
 
     /* ==============================================
@@ -377,6 +353,18 @@
     --safe-area-bottom:
         env(safe-area-inset-bottom, 0px);
 
+    /* Figma reference geometry; consumed by subsequent component/layout steps. */
+    --reference-width: 390px;
+    --page-padding: 16px;
+    --page-top-padding: 24px;
+    --stat-card-height: 100px;
+    --trainer-avatar-size: 64px;
+    --navigation-height: 46px;
+    --brand-preview-width: 187px;
+    --brand-preview-height: 40px;
+    /* Original Figma gradient transform, preserved for exact SVG conversion. */
+    --figma-gradient-matrix: -0.0246614646, -0.3347728252, 0.9269430041, 0.1724304408, -0.0816425532, 0.4336828887;
+    /* CSS radial gradient above is provisional until visual parity testing. */
     color-scheme: dark;
 
 }
@@ -400,5 +388,5 @@
 
 
 /* =====================================================
-   END — AMETHYST v2.0 BENTO DESIGN SYSTEM
+   END — CORAL RED v1.0 DESIGN SYSTEM
    ===================================================== */
