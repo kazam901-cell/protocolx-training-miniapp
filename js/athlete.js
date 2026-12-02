@@ -2,7 +2,7 @@
 /* =====================================================
    PROTOCOLX TRAINING
    Athlete Dashboard Module
-   Design System: MIDNIGHT VIOLET v1.1
+   Design System: AMETHYST v2.0
    Application: v0.4.0
    Step: 3.4.3.2.10
    ===================================================== */
@@ -21,6 +21,8 @@ import {
     ATHLETE_ROUTES,
     canAccessRoute
 } from "./router.js";
+
+import { createIcon } from "./icons.js";
 
 
 /* ATHLETE ACCESS */
@@ -54,110 +56,6 @@ function createElement(
     }
 
     return element;
-}
-
-
-/* ICON CONFIGURATION */
-
-const ICON_PATHS = Object.freeze({
-
-    user: [
-        "M20 21v-2a7 7 0 0 0-7-7h-2a7 7 0 0 0-7 7v2",
-        "M16 6a4 4 0 1 1-8 0 4 4 0 0 1 8 0"
-    ],
-
-    training: [
-        "M6 4v16",
-        "M3 8v8",
-        "M18 4v16",
-        "M21 8v8",
-        "M6 12h12"
-    ],
-
-    programs: [
-        "M9 5H6a2 2 0 0 0-2 2v13a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7a2 2 0 0 0-2-2h-3",
-        "M9 3h6v4H9z",
-        "M8 12h8",
-        "M8 16h8"
-    ],
-
-    progress: [
-        "M3 3v18h18",
-        "M7 15l4-4 4 3 6-7"
-    ],
-
-    calendar: [
-        "M5 5h14a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V7a2 2 0 0 1 2-2z",
-        "M16 3v4",
-        "M8 3v4",
-        "M3 10h18"
-    ],
-
-    trophy: [
-        "M8 3h8v6a4 4 0 0 1-8 0z",
-        "M8 5H4v2a4 4 0 0 0 4 4",
-        "M16 5h4v2a4 4 0 0 1-4 4",
-        "M12 13v5",
-        "M8 21h8",
-        "M9 18h6v3H9z"
-    ],
-
-    weight: [
-        "M5 3h14a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2z",
-        "M7 10a5 5 0 0 1 10 0",
-        "M12 10l2-3"
-    ]
-});
-
-
-function createIcon(name) {
-
-    const wrapper = createElement(
-        "span",
-        "icon-box"
-    );
-
-    const namespace =
-        "http://www.w3.org/2000/svg";
-
-    const svg =
-        document.createElementNS(
-            namespace,
-            "svg"
-        );
-
-    svg.setAttribute(
-        "viewBox",
-        "0 0 24 24"
-    );
-
-    svg.setAttribute("fill", "none");
-    svg.setAttribute("stroke", "currentColor");
-    svg.setAttribute("stroke-width", "1.8");
-    svg.setAttribute("stroke-linecap", "round");
-    svg.setAttribute("stroke-linejoin", "round");
-    svg.setAttribute("aria-hidden", "true");
-    svg.setAttribute("focusable", "false");
-
-    const paths =
-        ICON_PATHS[name] || ICON_PATHS.user;
-
-    for (const data of paths) {
-
-        const path =
-            document.createElementNS(
-                namespace,
-                "path"
-            );
-
-        path.setAttribute("d", data);
-
-        svg.append(path);
-    }
-
-    wrapper.append(svg);
-
-    return wrapper;
 }
 
 
@@ -387,7 +285,7 @@ function renderAthleteHome(user) {
 
         createStatCard(
             "Личные рекорды",
-            "trophy"
+            "records"
         )
     );
 
@@ -467,7 +365,7 @@ function renderAthleteProgress() {
     statistics.append(
         createStatCard(
             "Масса тела",
-            "weight"
+            "bodyweight"
         ),
 
         createStatCard(
@@ -482,7 +380,7 @@ function renderAthleteProgress() {
 
         createStatCard(
             "Личные рекорды",
-            "trophy"
+            "records"
         )
     );
 
