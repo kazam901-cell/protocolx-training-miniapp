@@ -1,7 +1,7 @@
 
 /* =====================================================
    PROTOCOLX TRAINING
-   CORAL RED v1.0 — FIGMA UI KIT 73:201
+   CORAL RED v1.0 — FIGMA UI KIT 2 140:1280
    Central Design System
    Application: v0.4.0
    Step: UI KIT 01
@@ -406,6 +406,19 @@
     --logo-hover-easing: ease-out;
     --workout-prototype-default-height: 184px;
     --workout-prototype-hover-height: 195px;
+    /* UI Kit 2: solid intersect layers, not radial gradients.
+       Figma layer blur radius is source metadata, not a CSS blur equivalence. */
+    --hover-vector-color: var(--primary);
+    --hover-vector-blur: 100px;
+    --metric-hover-vector-x: 9px;
+    --metric-hover-vector-width: 164px;
+    --identity-hover-vector-x: 148.9942169189453px;
+    --identity-hover-vector-width: 209.0057830810547px;
+    --workout-hover-vector-x: var(--identity-hover-vector-x);
+    --workout-hover-vector-width: var(--identity-hover-vector-width);
+    --workout-hover-overlay-opacity: 0.2;
+    --brand-katana-hover-color: #FFFFFF;
+    /* Legacy radial token below remains active until component migration. */
     /* UI KIT 04.2 — Figma 116:823 radial paint, inverse gradient transform. */
     --metric-hover-duration: 400ms;
     --metric-hover-easing: ease-out;
