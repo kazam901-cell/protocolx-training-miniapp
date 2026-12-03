@@ -247,8 +247,7 @@ function renderAthleteHome(user) {
     logo.height = 40;
     brand.append(logo);
 
-    const name = user.first_name.trim();
-    const greeting = name ? `Добро пожаловать, ${name}!` : "Добро пожаловать!";
+    const greeting = "Добро пожаловать!";
 
     const statistics = createElement("div", "bento-grid");
     const nextWorkout = createElement("section", "card card-accent stack bento-span-2 athlete-next-workout");
@@ -263,37 +262,18 @@ function renderAthleteHome(user) {
         createDevelopmentButton("Начать тренировку")
     );
     statistics.append(
-        nextWorkout,
         createStatCard("Тренировки", null),
         createStatCard("За неделю", null),
         createStatCard("Масса тела", null),
         createStatCard("Личные рекорды", null)
     );
 
-    const stats = createElement("section", "card stack");
-    stats.append(createElement("h2", "card-title", "ATHLETE STATS"));
-    for (const [code, label] of [
-        ["STR", "Сила"],
-        ["END", "Мышечная выносливость"],
-        ["MUS", "Мышечное развитие"],
-        ["DSC", "Дисциплина"],
-        ["BW", "Масса тела"]
-    ]) {
-        stats.append(createProfileRow(code + " — " + label, "N/A"));
-    }
-    const details = createDevelopmentButton("Подробнее");
-    details.className = "btn btn-secondary btn-block";
-    stats.append(
-        createElement("p", "card-description", "Недостаточно данных для расчёта."),
-        details
-    );
-
     page.append(
         brand,
         createPageHeader("КАБИНЕТ АТЛЕТА", greeting),
         createTrainerIdentity(),
-        statistics,
-        stats
+        nextWorkout,
+        statistics
     );
 
     return page;
@@ -379,8 +359,27 @@ function renderAthleteProgress() {
         )
     );
 
+    const stats = createElement("section", "card stack");
+    stats.append(createElement("h2", "card-title", "ATHLETE STATS"));
+    for (const [code, label] of [
+        ["STR", "Сила"],
+        ["END", "Мышечная выносливость"],
+        ["MUS", "Мышечное развитие"],
+        ["DSC", "Дисциплина"],
+        ["BW", "Масса тела"]
+    ]) {
+        stats.append(createProfileRow(code + " — " + label, "N/A"));
+    }
+    const details = createDevelopmentButton("Подробнее");
+    details.className = "btn btn-secondary btn-block";
+    stats.append(
+        createElement("p", "card-description", "Недостаточно данных для расчёта."),
+        details
+    );
+
     page.append(
         statistics,
+        stats,
 
         createEmptyState(
             "Динамика результатов",
