@@ -1008,12 +1008,13 @@
 /* CORAL RED identity and text navigation foundations. */
 .identity-avatar {
     display: block;
-    width: var(--trainer-avatar-size);
-    height: var(--trainer-avatar-size);
+    box-sizing: border-box;
+    width: var(--identity-avatar-size);
+    height: var(--identity-avatar-size);
     flex-shrink: 0;
-    border-radius: var(--card-radius);
-    border: 0;
-    background: #D9D9D9;
+    border-radius: var(--identity-avatar-radius);
+    border: var(--identity-avatar-border-width) solid var(--identity-avatar-border);
+    background: var(--identity-avatar-background);
     object-fit: cover;
 }
 .nav-item .icon-box,
@@ -1072,7 +1073,7 @@
     object-fit: contain;
 }
 .athlete-home > .brand { margin-bottom: 6px; }
-.athlete-home > .page-header h1 { font-size: 24px; font-weight: 500; }
+.athlete-home > .page-header h1 { font-family: Tektur, var(--font-family); font-size: 24px; font-weight: 500; }
 .athlete-home > .page-header .card-description { font-size: 14px; }
 .athlete-next-workout { min-height: 195px; justify-content: space-between; }
 .athlete-next-workout .card-title { font-size: 16px; }
@@ -1128,7 +1129,7 @@
     background: var(--primary);
 }
 .athlete-next-workout .card-title {
-    font-family: var(--font-brand);
+    font-family: Tektur, var(--font-family);
     font-size: var(--card-workout-title-size);
     font-weight: 500;
     line-height: 21px;
@@ -1148,7 +1149,7 @@
 }
 .ui-metric .stat-value,
 .athlete-next-workout .stat-value {
-    font-family: var(--font-brand);
+    font-family: Tektur, var(--font-family);
     font-size: var(--card-value-size);
     font-weight: 500;
     line-height: 42px;
