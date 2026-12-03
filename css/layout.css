@@ -216,7 +216,7 @@ button, input, select, textarea {
 /* 09. COMPACT MOBILE SCREENS */
 @media (max-width: 360px) {
     .app-header, .app-content {
-        padding-inline: 12px;
+        padding-inline: var(--page-padding);
     }
 
     .app-content, .page-content,
@@ -230,7 +230,7 @@ button, input, select, textarea {
 
     .bottom-navigation {
         gap: 2px;
-        padding-inline: 4px;
+        padding-inline: var(--page-padding);
     }
 }
 
