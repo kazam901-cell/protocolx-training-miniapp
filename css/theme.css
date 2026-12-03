@@ -403,6 +403,10 @@
     --identity-bonsai-width: 25px;
     --identity-bonsai-height: 25px;
     --navigation-height: 46px;
+    --navigation-label-size: 12px;
+    --navigation-label-height: 14px;
+    --navigation-item-reference-width: 46px;
+    --navigation-hover-color: var(--text-primary);
     --brand-preview-width: 193px;
     --brand-preview-height: 44px;
     --brand-compact-width: 53px;
