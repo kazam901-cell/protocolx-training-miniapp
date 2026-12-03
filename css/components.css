@@ -1213,3 +1213,24 @@
     .bottom-navigation .nav-item:hover { color: var(--navigation-hover-color); }
 }
 .bottom-navigation .nav-item:focus-visible { outline-color: var(--text-primary); outline-offset: -2px; }
+
+/* UI KIT 04.2 — Card 3 only; no layout shift or touch hover. */
+.card.stat-card.ui-metric {
+    isolation: isolate;
+    transition: border-color var(--metric-hover-duration) var(--metric-hover-easing);
+}
+.card.stat-card.ui-metric::before {
+    content: "";
+    position: absolute;
+    inset: calc(-1 * var(--card-border-width));
+    border-radius: inherit;
+    background: var(--metric-hover-gradient) center / 100% 100% no-repeat;
+    opacity: 0;
+    pointer-events: none;
+    z-index: -1;
+    transition: opacity var(--metric-hover-duration) var(--metric-hover-easing);
+}
+@media (hover: hover) and (pointer: fine) {
+    .card.stat-card.ui-metric:hover { border-color: transparent; }
+    .card.stat-card.ui-metric:hover::before { opacity: 1; }
+}
