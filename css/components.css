@@ -1079,3 +1079,82 @@
 .athlete-home .stat-value { font-size: 32px; }
 .athlete-home .stat-card { min-height: var(--stat-card-height); }
 .athlete-home .stat-label { font-size: 12px; }
+
+/* UI KIT 03 — card geometry; identity hover intentionally deferred. */
+.card.trainer-identity {
+    box-sizing: border-box;
+    min-height: var(--identity-card-reference-height);
+    padding: var(--bento-padding);
+    gap: var(--bento-gap);
+    background: var(--surface);
+    border: var(--card-border-width) solid var(--primary);
+}
+.trainer-identity .identity-row { align-items: center; }
+.trainer-identity .identity-details {
+    position: relative;
+    flex: 1 1 auto;
+    min-width: 0;
+    gap: 0;
+    font-family: var(--identity-font-family);
+}
+.trainer-identity .identity-label {
+    min-height: 24px;
+    padding-right: 29px;
+    font-size: var(--identity-label-size);
+    line-height: 12px;
+}
+.trainer-identity .identity-name {
+    font-size: var(--identity-name-size);
+    line-height: 14px;
+}
+.trainer-identity .identity-status {
+    font-size: var(--identity-status-size);
+    line-height: 12px;
+}
+.trainer-identity .identity-symbol {
+    position: absolute;
+    top: 0;
+    right: 0;
+    width: var(--identity-bonsai-width);
+    height: var(--identity-bonsai-height);
+    object-fit: contain;
+}
+.card.athlete-next-workout {
+    box-sizing: border-box;
+    min-height: var(--workout-card-reference-height);
+    padding: var(--bento-padding);
+    border: 0;
+    gap: var(--bento-gap);
+    background: var(--primary);
+}
+.athlete-next-workout .card-title {
+    font-family: var(--font-brand);
+    font-size: var(--card-workout-title-size);
+    font-weight: 500;
+    line-height: 21px;
+}
+.athlete-next-workout .card-description {
+    margin: 0;
+    font-size: var(--card-metric-label-size);
+    line-height: 16px;
+}
+.card.stat-card.ui-metric {
+    box-sizing: border-box;
+    min-height: var(--stat-card-height);
+    padding: var(--bento-padding);
+    gap: 8px;
+    background: var(--surface);
+    border: var(--card-border-width) solid var(--primary);
+}
+.ui-metric .stat-value,
+.athlete-next-workout .stat-value {
+    font-family: var(--font-brand);
+    font-size: var(--card-value-size);
+    font-weight: 500;
+    line-height: 42px;
+}
+.ui-metric .stat-label {
+    font-size: var(--card-metric-label-size);
+    line-height: 16px;
+    color: var(--text-secondary);
+}
