@@ -294,6 +294,6 @@ button, input, select, textarea {
     padding: 0;
 }
 @media (max-width: 360px) {
-    .bottom-navigation { padding-inline: 8px; }
+    .bottom-navigation { padding-inline: var(--page-padding); }
     .bottom-navigation .nav-item { min-width: 0; }
 }
