@@ -1,3 +1,9 @@
+import { authenticate, resetAuthState, getCurrentRole } from "./auth.js";
+import { isApiConfigured, verifyTelegramAuth } from "./api.js";
+import { initializeRouter, navigate, getNavigationItems, resetRouter } from "./router.js";
+import { renderTrainerPage } from "./trainer.js";
+import { renderAthletePage } from "./athlete.js";
+
 
 /* =====================================================
    PROTOCOLX TRAINING
@@ -200,9 +206,47 @@ function showInitializationError() {
 }
 
 
+function clearRoute() {
+    resetRouter();
+    resetAuthState();
+    appState.authenticated = false;
+    appState.role = null;
+    appState.status = "error";
+    const root = document.getElementById("app");
+    if (root) {
+        const message = document.createElement("p");
+        message.textContent = "Раздел недоступен. Откройте приложение повторно.";
+        root.replaceChildren(message);
+    }
+}
+
+function renderRoute(config) {
+    const role = getCurrentRole();
+    if (!role || config.role !== role) throw new Error("Access denied");
+    const root = document.getElementById("app");
+    const content = document.createElement("div");
+    content.className = "app-content";
+    content.append(role === "trainer" ? renderTrainerPage(config.route) : renderAthletePage(config.route));
+    const nav = document.createElement("nav");
+    nav.className = "bottom-navigation";
+    nav.setAttribute("aria-label", "Основная навигация");
+    for (const item of getNavigationItems()) {
+        const button = document.createElement("button");
+        button.type = "button";
+        button.className = "nav-item";
+        button.textContent = item.title;
+        if (item.active) button.setAttribute("aria-current", "page");
+        button.addEventListener("click", () => {
+            if (navigate(item.route).status !== "ready") clearRoute();
+        });
+        nav.append(button);
+    }
+    root.replaceChildren(content, nav);
+}
+
 /* APPLICATION INITIALIZATION */
 
-function initializeApp() {
+async function initializeApp() {
 
     if (appState.initialized) {
         return;
@@ -246,7 +290,22 @@ function initializeApp() {
             appState.environment
         );
 
-        showDevelopmentStatus();
+        if (appState.environment === "telegram" && isApiConfigured()) {
+            const auth = await authenticate(verifyTelegramAuth);
+            if (!auth.authenticated) {
+                removeLoadingIndicator();
+                setLoadingText("Не удалось подтвердить доступ.");
+                appState.status = "denied";
+                return;
+            }
+            appState.authenticated = true;
+            appState.role = getCurrentRole();
+            const result = initializeRouter(renderRoute);
+            if (result.status !== "ready") throw new Error("Route initialization failed");
+            appState.status = "ready";
+        } else {
+            showDevelopmentStatus();
+        }
 
         appState.initialized = true;
 
@@ -256,7 +315,8 @@ function initializeApp() {
 
     } catch {
 
-        showInitializationError();
+        if (appState.authenticated) clearRoute();
+        else showInitializationError();
     }
 }
 
