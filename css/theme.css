@@ -388,6 +388,10 @@
     --card-workout-title-size: 16px;
     --card-hover-duration: 300ms;
     --card-hover-easing: ease-out;
+    /* UI KIT 04.2 — Figma 116:823 radial paint, inverse gradient transform. */
+    --metric-hover-duration: 400ms;
+    --metric-hover-easing: ease-out;
+    --metric-hover-gradient: url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%201%201%22%20preserveAspectRatio%3D%22none%22%3E%3Cdefs%3E%3CradialGradient%20id%3D%22g%22%20gradientUnits%3D%22userSpaceOnUse%22%20cx%3D%220.5%22%20cy%3D%220.5%22%20r%3D%220.5%22%20gradientTransform%3D%22matrix(-2.1256984319928387%20-2.506328978673969%206.8638635143916975%20-4.86156978611698%20-1.3858423453154451%204.683949344485219)%22%3E%3Cstop%20offset%3D%220.1299360990524292%22%20stop-color%3D%22rgb(11.639965325593948%25%2C9.508149325847626%25%2C9.537757933139801%25)%22%2F%3E%3Cstop%20offset%3D%221%22%20stop-color%3D%22rgb(49.29942786693573%25%2C16.529405117034912%25%2C16.984544694423676%25)%22%2F%3E%3C%2FradialGradient%3E%3C%2Fdefs%3E%3Crect%20width%3D%221%22%20height%3D%221%22%20fill%3D%22url(%23g)%22%2F%3E%3C%2Fsvg%3E");
     --identity-avatar-size: 64px;
     --identity-avatar-radius: var(--component-radius);
     --identity-avatar-background: var(--text-muted);
@@ -431,6 +435,7 @@
         --transition-fast: 0ms;
         --transition-normal: 0ms;
         --transition-slow: 0ms;
+        --metric-hover-duration: 0ms;
 
     }
 
