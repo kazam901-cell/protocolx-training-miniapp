@@ -1194,3 +1194,22 @@
 .athlete-home .ui-metric .stat-label {
     font-size: var(--card-metric-label-size);
 }
+
+/* UI KIT 03.3 — Figma 96:263 / 96:256. */
+.bottom-navigation { border: 0; background: var(--navigation-background); }
+.bottom-navigation .nav-item {
+    font-family: var(--button-font-family);
+    font-size: var(--navigation-label-size);
+    line-height: var(--navigation-label-height);
+    font-weight: 400;
+    border-radius: 0;
+    background: transparent;
+    white-space: nowrap;
+    gap: 0;
+}
+.bottom-navigation .nav-item svg,
+.bottom-navigation .nav-item .icon-box { display: none; }
+@media (hover: hover) {
+    .bottom-navigation .nav-item:hover { color: var(--navigation-hover-color); }
+}
+.bottom-navigation .nav-item:focus-visible { outline-color: var(--text-primary); outline-offset: -2px; }
