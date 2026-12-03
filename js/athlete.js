@@ -2,7 +2,7 @@
 /* =====================================================
    PROTOCOLX TRAINING
    Athlete Dashboard Module
-   Design System: AMETHYST v2.0
+   Design System: CORAL RED v1.0
    Application: v0.4.0
    Step: 3.4.3.2.10
    ===================================================== */
@@ -115,7 +115,7 @@ function createStatCard(
     );
 
     card.append(
-        createIcon(iconName),
+        ...(iconName ? [createIcon(iconName)] : []),
 
         createElement(
             "div",
@@ -244,38 +244,37 @@ function createTrainerIdentity() {
 
 function renderAthleteHome(user) {
 
-    const page = createElement("section", "page-content");
+    const page = createElement("section", "page-content athlete-home");
 
     const brand = createElement("div", "brand");
     const logo = createElement("img", "brand-logo");
-    logo.src = new URL("../assets/images/protocolx-logo-glow.svg", import.meta.url).href;
+    logo.src = new URL("../assets/images/protocolx-logo-coral-full.svg", import.meta.url).href;
     logo.alt = "ProtocolX Training";
-    logo.width = 1123;
-    logo.height = 255;
+    logo.width = 187;
+    logo.height = 40;
     brand.append(logo);
 
     const name = user.first_name.trim();
     const greeting = name ? `Добро пожаловать, ${name}!` : "Добро пожаловать!";
 
     const statistics = createElement("div", "bento-grid");
-    const nextWorkout = createElement("section", "card card-accent stack bento-span-2");
+    const nextWorkout = createElement("section", "card card-accent stack bento-span-2 athlete-next-workout");
     const heading = createElement("div", "page-header");
     heading.append(
-        createElement("h2", "card-title", "Следующая тренировка"),
-        createIcon("training")
+        createElement("h2", "card-title", "Следующая тренировка")
     );
     nextWorkout.append(
         heading,
         createElement("div", "stat-value", "—"),
-        createElement("p", "card-description", "Данные программы пока не подключены."),
+        createElement("p", "card-description", "Данные программы не подключены"),
         createDevelopmentButton("Начать тренировку")
     );
     statistics.append(
         nextWorkout,
-        createStatCard("Тренировки", "training"),
-        createStatCard("За неделю", "calendar"),
-        createStatCard("Масса тела", "bodyweight"),
-        createStatCard("Личные рекорды", "records")
+        createStatCard("Тренировки", null),
+        createStatCard("За неделю", null),
+        createStatCard("Масса тела", null),
+        createStatCard("Личные рекорды", null)
     );
 
     const stats = createElement("section", "card stack");
@@ -298,7 +297,7 @@ function renderAthleteHome(user) {
 
     page.append(
         brand,
-        createPageHeader("Кабинет атлета", greeting),
+        createPageHeader("КАБИНЕТ АТЛЕТА", greeting),
         createTrainerIdentity(),
         statistics,
         stats
