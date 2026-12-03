@@ -111,12 +111,10 @@ function createStatCard(
 
     const card = createElement(
         "article",
-        "card stat-card"
+        "card stat-card ui-metric"
     );
 
     card.append(
-        createIcon(iconName),
-
         createElement(
             "div",
             "stat-value",
@@ -214,6 +212,26 @@ function createProfileRow(label, value) {
 }
 
 
+function createAthletesIdentity() {
+    const card = createElement("section", "card stack trainer-identity bento-span-2");
+    const row = createElement("div", "identity-row");
+    const avatar = createElement("div", "identity-avatar");
+    avatar.setAttribute("aria-hidden", "true");
+    const content = createElement("div", "identity-details");
+    const symbol = createElement("img", "identity-symbol");
+    symbol.src = new URL("../assets/icons/bonsai.svg", import.meta.url).href;
+    symbol.alt = "";
+    content.append(
+        createElement("h2", "identity-label", "МОИ АТЛЕТЫ"),
+        symbol,
+        createElement("p", "identity-name", "—"),
+        createElement("p", "identity-status", "Данные не подключены")
+    );
+    row.append(avatar, content);
+    card.append(row, createDevelopmentButton("Мои атлеты"));
+    return card;
+}
+
 /* TRAINER HOME PAGE */
 
 function renderTrainerHome(user) {
@@ -237,32 +255,21 @@ function renderTrainerHome(user) {
         : "Добро пожаловать!";
 
     const statistics = createElement("div", "bento-grid");
-    const athletes = createElement(
-        "article", "card card-accent stack bento-span-2"
-    );
-    const heading = createElement("div", "page-header");
-    heading.append(
-        createElement("h2", "card-title", "Мои атлеты"),
-        createIcon("users")
-    );
-    athletes.append(
-        heading,
-        createElement("div", "stat-value", "—"),
-        createElement("p", "card-description", "Активные атлеты: —"),
-        createDevelopmentButton("Пригласить атлета")
-    );
+    const athletes = createAthletesIdentity();
 
     const exercises = createStatCard("Мои упражнения", "exercises");
     const shortcut = createDevelopmentButton("Открыть упражнения");
     shortcut.className = "btn btn-secondary btn-block";
-    exercises.append(shortcut);
+    const exerciseActions = createElement("section", "card stack bento-span-2");
+    exerciseActions.append(shortcut);
 
     statistics.append(
         athletes,
         createStatCard("Программы", "programs"),
         createStatCard("Тренировки", "training"),
         exercises,
-        createStatCard("Активность", "activity")
+        createStatCard("Активность", "activity"),
+        exerciseActions
     );
 
     page.append(
