@@ -381,6 +381,13 @@
     /* UI Kit 73:300 — identity card variants */
     --identity-card-reference-width: 358px;
     --identity-card-reference-height: 158px;
+    --workout-card-reference-height: 195px;
+    --stat-card-reference-width: 173px;
+    --card-value-size: 32px;
+    --card-metric-label-size: 14px;
+    --card-workout-title-size: 16px;
+    --card-hover-duration: 300ms;
+    --card-hover-easing: ease-out;
     --identity-avatar-size: 64px;
     --identity-avatar-radius: var(--component-radius);
     --identity-avatar-background: var(--text-muted);
@@ -391,8 +398,8 @@
     --identity-label-size: 12px;
     --identity-name-size: 20px;
     --identity-status-size: 12px;
-    --identity-torii-width: 23px;
-    --identity-torii-height: 20px;
+    --identity-torii-width: 25px;
+    --identity-torii-height: 25px;
     --identity-bonsai-width: 25px;
     --identity-bonsai-height: 25px;
     --navigation-height: 46px;
