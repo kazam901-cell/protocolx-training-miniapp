@@ -276,3 +276,24 @@ button, input, select, textarea {
     flex: 1 1 auto;
     min-width: 0;
 }
+
+/* UI KIT 03.3 — adaptive navigation, reference 358 × 46. */
+.bottom-navigation {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 0;
+    padding: 0 var(--page-padding);
+    min-height: var(--navigation-height);
+    box-sizing: border-box;
+}
+.bottom-navigation .nav-item {
+    flex: 0 1 auto;
+    min-width: var(--navigation-item-reference-width);
+    min-height: var(--navigation-height);
+    padding: 0;
+}
+@media (max-width: 360px) {
+    .bottom-navigation { padding-inline: 8px; }
+    .bottom-navigation .nav-item { min-width: 0; }
+}
