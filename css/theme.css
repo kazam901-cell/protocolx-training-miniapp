@@ -161,7 +161,7 @@
     /* UI Kit 73:202 / 73:211 — exact variant tokens */
     --button-font-family: var(--font-family);
     --button-font-size: 14px;
-    --button-type-1-reference-width: 324px;
+    --button-type-1-reference-width: 326px;
     --button-type-1-background: var(--primary);
     --button-type-1-color: var(--surface);
     --button-type-1-hover-background: var(--text-primary);
@@ -171,7 +171,7 @@
     --button-type-2-reference-width: 326px;
     --button-type-2-background: var(--surface);
     --button-type-2-color: var(--text-primary);
-    --button-type-2-hover-background: transparent;
+    --button-type-2-hover-background: var(--text-primary);
     --button-type-2-hover-color: var(--text-primary);
     --button-type-2-hover-border: var(--primary);
     --button-type-2-disabled-background: #4A4A4A;
@@ -391,14 +391,21 @@
     --trainer-avatar-size: 64px;
     /* UI Kit 73:300 — identity card variants */
     --identity-card-reference-width: 358px;
-    --identity-card-reference-height: 158px;
+    --identity-card-reference-height: 156px;
     --workout-card-reference-height: 195px;
     --stat-card-reference-width: 173px;
     --card-value-size: 32px;
     --card-metric-label-size: 14px;
     --card-workout-title-size: 16px;
-    --card-hover-duration: 300ms;
+    --card-hover-duration: 400ms;
     --card-hover-easing: ease-out;
+    /* UI Kit 2 (140:1280): prototype durations and measured geometry. */
+    --button-hover-duration: 400ms;
+    --button-hover-easing: ease-out;
+    --logo-hover-duration: 400ms;
+    --logo-hover-easing: ease-out;
+    --workout-prototype-default-height: 184px;
+    --workout-prototype-hover-height: 195px;
     /* UI KIT 04.2 — Figma 116:823 radial paint, inverse gradient transform. */
     --metric-hover-duration: 400ms;
     --metric-hover-easing: ease-out;
@@ -447,6 +454,9 @@
         --transition-normal: 0ms;
         --transition-slow: 0ms;
         --metric-hover-duration: 0ms;
+        --card-hover-duration: 0ms;
+        --button-hover-duration: 0ms;
+        --logo-hover-duration: 0ms;
 
     }
 
