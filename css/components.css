@@ -1051,3 +1051,18 @@
     width: var(--icon-symbol-size);
     height: var(--icon-symbol-size);
 }
+
+/* CORAL RED 06.3 — athlete home reference */
+.athlete-home > .brand .brand-logo {
+    width: var(--brand-preview-width);
+    height: var(--brand-preview-height);
+    object-fit: contain;
+}
+.athlete-home > .brand { margin-bottom: 6px; }
+.athlete-home > .page-header h1 { font-size: 24px; font-weight: 500; }
+.athlete-home > .page-header .card-description { font-size: 14px; }
+.athlete-next-workout { min-height: 195px; justify-content: space-between; }
+.athlete-next-workout .card-title { font-size: 16px; }
+.athlete-home .stat-value { font-size: 32px; }
+.athlete-home .stat-card { min-height: var(--stat-card-height); }
+.athlete-home .stat-label { font-size: 12px; }
