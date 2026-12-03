@@ -273,15 +273,13 @@
    ============================================== */
 
 .btn-primary {
-    background: var(--primary);
-
-    color: var(--text-on-primary);
-
-    border-color: transparent;
+    background: var(--surface);
+    color: var(--text-primary);
+    border-color: var(--border-active);
 }
 
 .btn-secondary {
-    background: var(--button-secondary-background);
+    background: var(--surface);
 
     color: var(--text-primary);
 
@@ -289,9 +287,8 @@
 }
 
 .btn-outline {
-    background: transparent;
-
-    color: var(--primary);
+    background: var(--surface);
+    color: var(--text-primary);
 
     border-color: var(--border-active);
 }
@@ -994,9 +991,9 @@
     width: var(--trainer-avatar-size);
     height: var(--trainer-avatar-size);
     flex-shrink: 0;
-    border-radius: 50%;
-    border: 1px solid var(--primary);
-    background: var(--text-muted);
+    border-radius: var(--card-radius);
+    border: 0;
+    background: #D9D9D9;
     object-fit: cover;
 }
 .nav-item .icon-box,
