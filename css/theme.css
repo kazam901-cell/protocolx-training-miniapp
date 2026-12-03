@@ -248,6 +248,17 @@
     --heading-font-weight: 500;
     --stat-font-weight: 500;
 
+    /* UI Kit 2 — 140:1280 / Typography 155:3, approved specimens. */
+    --type-letter-spacing: 0px;
+    --type-tektur-32: 500 32px/1.2 var(--font-heading);
+    --type-tektur-24: 500 24px/1.2 var(--font-heading);
+    --type-tektur-16: 500 16px/1 var(--font-heading);
+    --type-tektur-12: 400 12px/1 var(--font-heading);
+    --type-roboto-20: 400 20px/1 var(--font-family);
+    --type-roboto-14: 400 14px/1 var(--font-family);
+    --type-roboto-12: 400 12px/1 var(--font-family);
+
+
 
     /* ==============================================
        12. SPACING
