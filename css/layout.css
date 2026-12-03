@@ -221,7 +221,7 @@ button, input, select, textarea {
 
     .app-content, .page-content,
     .grid, .grid-2, .bento-grid {
-        gap: var(--space-sm);
+        gap: var(--bento-gap);
     }
 
     .loading-screen {
