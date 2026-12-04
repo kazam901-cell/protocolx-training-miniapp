@@ -259,7 +259,7 @@ function renderTrainerHome(user) {
 
     const exercises = createStatCard("Мои упражнения", "exercises");
     const shortcut = createDevelopmentButton("Открыть упражнения");
-    shortcut.className = "btn btn-secondary btn-block";
+    shortcut.className = "btn btn-primary btn-block";
     const exerciseActions = createElement("section", "card stack bento-span-2");
     exerciseActions.append(shortcut);
 
@@ -316,9 +316,9 @@ function renderTrainerAthletes() {
 
     const controls = createElement("div", "bento-grid");
     const search = createDevelopmentButton("Поиск");
-    search.className = "btn btn-secondary btn-block";
+    search.className = "btn btn-primary btn-block";
     const filter = createDevelopmentButton("Статус");
-    filter.className = "btn btn-secondary btn-block";
+    filter.className = "btn btn-primary btn-block";
     controls.append(search, filter);
     directory.append(controls);
 
@@ -365,18 +365,18 @@ function renderTrainerPrograms() {
     );
 
     const variant = createDevelopmentButton("Создать вариант упражнения");
-    variant.className = "btn btn-secondary btn-block";
+    variant.className = "btn btn-primary btn-block";
     const controls = createElement("div", "bento-grid");
     const search = createDevelopmentButton("Поиск");
-    search.className = "btn btn-secondary btn-block";
+    search.className = "btn btn-primary btn-block";
     const archive = createDevelopmentButton("Архив");
-    archive.className = "btn btn-secondary btn-block";
+    archive.className = "btn btn-primary btn-block";
     controls.append(search, archive);
     exercises.append(variant, controls);
 
     const catalog = createElement("section", "card stack");
     const openCatalog = createDevelopmentButton("Открыть справочник");
-    openCatalog.className = "btn btn-secondary btn-block";
+    openCatalog.className = "btn btn-primary btn-block";
     catalog.append(
         createIcon("anatomy"),
         createElement("h2", "card-title", "Общий справочник"),
