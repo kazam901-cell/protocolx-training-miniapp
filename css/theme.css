@@ -162,16 +162,13 @@
     --button-gradient:
         var(--primary);
 
-    --button-secondary-background:
-        var(--surface);
-
     --button-min-height: 48px;
     --button-icon-gap: 8px;
 
     --button-font-weight: 400;
     --button-letter-spacing: 0px;
 
-    /* UI Kit 73:202 / 73:211 — exact variant tokens */
+    /* UI Kit 2 — primary button 1 tokens */
     --button-font-family: var(--font-family);
     --button-font-size: 14px;
     --button-type-1-reference-width: 326px;
@@ -181,14 +178,6 @@
     --button-type-1-hover-color: var(--surface);
     --button-type-1-disabled-background: #661011;
     --button-type-1-disabled-color: var(--surface);
-    --button-type-2-reference-width: 326px;
-    --button-type-2-background: var(--surface);
-    --button-type-2-color: var(--text-primary);
-    --button-type-2-hover-background: var(--text-primary);
-    --button-type-2-hover-color: var(--text-primary);
-    --button-type-2-hover-border: var(--primary);
-    --button-type-2-disabled-background: #4A4A4A;
-    --button-type-2-disabled-color: var(--surface);
 
 
     /* ==============================================
