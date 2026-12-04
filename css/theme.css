@@ -422,10 +422,10 @@
        Coordinates are derived from exported path origins, pending browser parity.
        SVG filters already contain blur; do not apply a second CSS blur. */
     --identity-hover-svg: url("../assets/images/card-1-hover-intersect.svg");
-    --identity-hover-svg-width: 309px;
-    --identity-hover-svg-height: 256px;
+    --identity-hover-svg-width: 329px;
+    --identity-hover-svg-height: 276px;
     --identity-hover-svg-left: calc(var(--identity-hover-vector-x) - 100px);
-    --identity-hover-svg-top: 0px;
+    --identity-hover-svg-top: -100px;
     --metric-hover-svg: url("../assets/images/card-3-hover-intersect.svg");
     --metric-hover-svg-width: 213px;
     --metric-hover-svg-height: 220px;
@@ -468,8 +468,18 @@
     --identity-label-size: 12px;
     --identity-name-size: 20px;
     --identity-status-size: 12px;
-    --identity-torii-width: 25px;
-    --identity-torii-height: 25px;
+    --identity-torii-width: 30px;
+    --identity-torii-height: 30px;
+    --identity-torii-right: 16px;
+    --identity-torii-top: 17px;
+    --workout-pagoda-width: 30px;
+    --workout-pagoda-height: 30px;
+    --workout-pagoda-right: 16px;
+    --workout-pagoda-top: 16px;
+    --identity-torii-default-svg: url("../assets/images/card-torii-default.svg");
+    --identity-torii-hover-svg: url("../assets/images/card-torii-hover.svg");
+    --workout-pagoda-default-svg: url("../assets/images/card-pagoda-default.svg");
+    --workout-pagoda-hover-svg: url("../assets/images/card-pagoda-hover.svg");
     --identity-bonsai-width: 25px;
     --identity-bonsai-height: 25px;
     --navigation-height: 46px;
