@@ -1,8 +1,8 @@
 # ProtocolX Training — PROJECT STATE
 
-Revision: 1.0 | 2026-12-04
+Revision: 1.1 | 2026-12-04
 Branch: main
-Status: CORAL RED component migration in progress.
+Status: CORAL RED card implementation complete at source level; integration and visual acceptance PENDING.
 
 ## 1. Stable Execution Protocol v1.0
 Approved by project owner. One small stage per turn; minimize connector calls and output; prefer one atomic commit per stage; read back after writing; after interruption inspect current state before retrying; concise reports; update this journal at checkpoints; await owner PASS before next stage. Never assume a failed message means a failed write.
@@ -20,7 +20,10 @@ Approved by project owner. One small stage per turn; minimize connector calls an
 Figma: https://www.figma.com/design/YRbauKlAIhY637Kas12fbC/Protocol-X?node-id=140-1280
 CORAL RED #C8383A; surface #252424; text #EBEBEB; secondary #B5B5B5; muted #929292. Padding 16px, gap 12px, radius 15px.
 Typography: Tektur 500 32/120%, 24/120%, 16/100%; Tektur 400 12/100%; Roboto 400 20/100%, 14/100%, 12/100%; letter spacing 0; no Auto line height.
-Cards: 1 Identity 358x156; 2 Workout 358x184; 3 Metric 173x100. Default/Hover equal outer dimensions; Smart Animate ease-out 400ms. Torii and Pagoda 30x30 in both states; right 16px, top 17px/16px respectively. Card 1 hover SVG 329x276, calculated top -100px. Card 2 hover SVG 309x184. Preserve original contours and effects; Glass browser parity unresolved.
+Cards: 1 Identity 358x156; 2 Workout 358x184; 3 Metric 173x100. Default/Hover equal outer dimensions; Smart Animate ease-out 400ms. Torii and Pagoda 30x30 in both states; right 16px, top 17px/16px respectively. Card 1 hover SVG 329x276, calculated top -100px. Card 2 hover SVG 309x184. Card 3 hover SVG 213x220, reference offset left -20px/top -100px. Preserve original contours and effects; Glass browser parity unresolved.
+
+### GLOBAL CARD GLOW ISOLATION STANDARD v1.0 (owner approved)
+All existing and future cards must clip glow strictly within their own rounded frame; no changes to adjacent components or pixels outside the frame. Preserve original SVG sizes and placement, colors, inner shadow, geometry, typography, responsiveness, Default/Hover dimensions, 400ms ease-out and Reduced Motion. Use shared card classes and do not override clipping. Source implementation: isolation: isolate; overflow: hidden on .card, .card-glass, .stat-card, .forecast-card, .empty-state; Card Accent inherits via base card. Card 1 and Card 3 overflow: visible overrides removed. This source rule is not a substitute for rendered pixel and functional verification.
 Buttons: 1 Primary 326x48, 3 Navigation; 2 removed; preserve numbering, Disabled and behavior.
 Background: Figma 210:1482, 390x835, #0D0D0D base, #C8383A Union opacity .65, Layer Blur 144, SVG stdDeviation 72. Original SVG stored; legacy gradient retained until activation.
 
@@ -32,15 +35,31 @@ PASS (owner-approved or prior reported verification):
 - Button 2 removal decision and dependency audit.
 - Prior isolated navigation and card tests (historical, not proof of current UI parity).
 Verified in this journal session: theme.css blob 8a8199fd5414bbcb3600be4fa9dccaca70376909; background SVG token present, Torii/Pagoda width 30px, identity hover SVG height 276px; no button-type-2 lines in that file.
-Button legacy cleanup: prior read reported zero legacy references across 11 known files, 8 trainer and 2 athlete primary buttons. Final functional/Disabled/navigation check interrupted. Do not repeat writes; verify read-only first.
+Button legacy cleanup: prior static check reported PASS, zero legacy references across 11 known files, 8 trainer and 2 athlete primary buttons. Full functional/Disabled/navigation acceptance remains PENDING. Do not repeat writes without checking current source.
+
+### CORAL RED card checkpoint (2026-12-04)
+All commits below concern css/components.css only; historical stages recorded from project conversation. Current source blob verified during this journal update: 1ab7cd056668727cd96e9b5246c85331f3717e44.
+
+| Stage | Commit | Recorded status |
+| --- | --- | --- |
+| Card 1 Identity implementation | 87ab019f8c48012588032577d6a06d8c3e3cc8d3 | CODE PASS |
+| Card 1 overflow fix | 8fede26936cdb80e134d62f96e0d17f396415b27 | CODE PASS; later global clipping supersedes external glow allowance |
+| Card 2 Workout implementation | 1cba55be6a4d949f6d2bab50922a9c8563a46ae0 | CODE PASS |
+| Card 3 Metric implementation | 4a02bbed0a63cb37f514b26e995cec2106c94254 | CODE PASS |
+| Global Card Glow Isolation | 7397a1e187268c39066b6bf7d1b38a5a66cedfaf | CODE PASS; global clipping implemented |
+
+- Card 1 Figma nodes 140:955 / 228:736; Card 2 140:1070 / 228:681; Card 3 140:872 / 140:875. Athlete Torii and Workout Pagoda variants connected; trainer Bonsai retained. Existing development buttons remain disabled. Card 3 legacy gradient no longer referenced by components.css; unused theme token retained for separate cleanup.
+- Global source audit and final source check recorded PASS. Seven original SVG files read from GitHub: three hover assets and four Torii/Pagoda variants. Source clipping is present; no overflow: visible remains in components.css. No claim of full rendered parity.
+- Earlier isolated tests were reported as local PASS or PARTIAL PASS at widths 320, 360, 375, 390, 414, 430px. These were synthetic fixtures, not full application integration; historical measurements are not independently revalidated here. Card 1 prior +4px overflow and Card 3 overlap motivated fixes. Recheck both against actual app. Card 2 reported fractional height +0.39px and Card 3 reported label wrapping at 320px; do not truncate text or force heights without verification.
+- Owner supplied original ZIP pinned to 7397a1e187268c39066b6bf7d1b38a5a66cedfaf. Prior recovery report recorded ZIP integrity PASS, nine matching Git blob hashes and 31/31 extracted files matching archive. These are historical reported results, not fresh measurements in this journal update.
+- Local environment recovery and browser harness recorded PARTIAL PASS: Chromium/Playwright and local HTTP server reported available, navigation reported net::ERR_BLOCKED_BY_ADMINISTRATOR; direct GitHub DNS access previously reported blocked. Do not bypass environment security policy. Original api.js reported disabled API configuration; isolated authenticate(verifyWithServer) seam identified, runtime test PENDING. No production API/DB access or deployment authorized.
+- FULL INTEGRATION and VISUAL ACCEPTANCE remain PENDING. Open checks: original app render and asset loading; rounded contour pixel mask and neighboring components; six widths plus wider screens; actual typography (local Tektur present, local Roboto absent); Figma Glass parity; text/geometry at 320px; all buttons and focus outline clipping (outline-offset 4px); Forecast chart glow clipping (legacy CSS, not approved MVP feature); touch and Reduced Motion; role/auth integration. No synthetic fixtures as substitutes for integration acceptance.
 
 ## 5. Next stages
-1. BUTTON LEGACY CLEANUP — final read-only verification of primary Default/Hover/Disabled, navigation 3, JS handlers and remaining references. Await PASS.
-2. Component implementation: migrate cards and approved SVG/brand effects; verify actual current source before edits.
-3. Background activation: decide responsive scaling and scroll behavior with owner; preserve fallback until validated.
-4. Logo/icon integration: use current Figma sources; owner catalog edits protected; verify Roboto local font availability and licenses.
-5. Trainer/athlete composition and responsive/browser validation (320–430px and wider); reduced motion, touch, pixel parity, Glass limitations.
-6. Confirm HTTPS hosting, Telegram connection, auth/API, role access, invites and trainer-athlete links, integration tests, deployment 0.4.0. These are not marked complete.
+1. BACKGROUND ACTIVATION — owner approval required; read-only audit first, decide responsive scaling and scroll behavior; preserve fallback until validated.
+2. Logo/icon integration: use current Figma sources; owner catalog edits protected; verify Roboto local font availability and licenses.
+3. Card/component and background integration in an authorized browser environment, using actual source and original assets; verify open checks listed above. Visual acceptance PENDING.
+4. Confirm HTTPS hosting, Telegram connection, auth/API, role access, invites and trainer-athlete links, integration tests, deployment 0.4.0. These are not marked complete.
 Athlete statistics: STR, END, MUS, DSC, BW; no XP/levels/forecast; actual history, VOL as separate history metric. Detailed approved specification remains authoritative.
 
 ## 6. Recovery
