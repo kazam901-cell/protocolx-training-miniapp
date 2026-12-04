@@ -431,7 +431,7 @@
     --metric-hover-svg-height: 220px;
     --metric-hover-svg-left: -20px;
     --metric-hover-svg-top: -100px;
-    --workout-hover-svg: url("../assets/images/card-4-hover-intersect.svg");
+    --workout-hover-svg: url("../assets/images/card-2-hover-intersect.svg");
     --workout-hover-svg-width: 309px;
     --workout-hover-svg-height: 195px;
     --workout-hover-svg-left: var(--identity-hover-svg-left);
