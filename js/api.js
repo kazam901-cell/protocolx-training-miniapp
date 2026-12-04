@@ -19,7 +19,9 @@ const API_CONFIG = Object.freeze({
 /* API ACTIONS */
 
 export const API_ACTIONS = Object.freeze({
-    AUTHENTICATE: "authenticate"
+    AUTHENTICATE: "authenticate",
+    SESSION_STATUS: "session_status",
+    LOGOUT: "logout"
 });
 
 
@@ -72,6 +74,9 @@ export function isApiConfigured() {
 
         return (
             url.protocol === "https:" &&
+            url.hostname === "script.google.com" &&
+            /^\/macros\/s\/[A-Za-z0-9_-]+\/exec$/.test(url.pathname) &&
+            !url.port &&
             !url.username &&
             !url.password &&
             !url.search &&
