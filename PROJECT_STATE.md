@@ -1,6 +1,6 @@
 # ProtocolX Training — PROJECT STATE
 
-Revision: 1.4 | 2026-12-04
+Revision: 1.5 | 2026-12-04
 Branch: develop/autonomous-mvp (isolated development; main preserved)
 Status: autonomous MVP development; approved design preserved; integration and visual acceptance PENDING.
 
@@ -92,3 +92,10 @@ Owner authorizes implementation without intermediate approval. Preserve main, ex
 
 ### Foundation security regression checkpoint
 Commit b217c3fe73446c7a46bf40bf6d4ea52ac926f180 adds tests/security.test.mjs only (blob 2e4cf6f3224d8dd35380b4aa417547b512d442d4). Actual offline execution in Node.js v22.16.0: 16 tests, 16 passed, 0 failed. Original archived auth.js, api.js, router.js hashes matched current development branch; local test file hash matched GitHub. Tests cover fail-closed authentication, invalid server identity, network failure, stale response/reset races, client role restrictions, logout and disabled API validation. Synthetic identities and injected verifier only; no external calls or database changes. Client tests do not establish server-side authorization or Telegram signature security. API still disabled. No runtime source fix needed for covered cases. Next: implement isolated server-side Telegram initData verification and tests, then authenticated API and schema contract; deployment remains blocked pending Apps Script access and integration acceptance. Main and approved UI untouched.
+
+### Server authentication and API checkpoint
+- 4f901722fff16f428192f202526f0a76088ef9b7: server/telegram-auth.gs (blob 412ab33c54de9c2aeaf7f4feca370050f3e973c5), Telegram HMAC-SHA256 validation, signed identity, duplicate/malformed field rejection, trusted role/status lookup, fail closed. Telegram official Mini Apps validation specification consulted. Default freshness window 900 seconds, future skew 30 seconds; session lifetime, replay protection for state-changing requests, and rate limiting remain to be designed.
+- e1d411051eb10fe32497a4c8b30127c6b645c81a: tests/telegram-auth.test.mjs (blob 62a987a79941f8893b4c0d7ca9e06ee214f8597a), actual Node.js v22.16.0 execution 23/23 PASS, 115.27 ms.
+- 0a9456a1abb93de56887dd2145e1fadd543a1832: server/api.gs (blob 8e889a24e67b1d9a72144617485aff0633af4d7f), read-only doPost/authenticate endpoint, USERS header and duplicate identity validation, Script Properties PROTOCOLX_BOT_TOKEN and PROTOCOLX_DB_ID. No hardcoded real credentials or database IDs. No database writes or automatic registration.
+- 279a73050e30819b92c7782096effe2472958fff: tests/server-api.test.mjs (blob 9ab11fa5e745fbc6f7ba81fc1fb0668fc6c5f05a), 13 offline tests. Combined new server suite actually executed: 36/36 PASS, 0 failed, 136.69 ms. All four local Git blob hashes matched remote branch readback. Apps Script Utilities and SpreadsheetApp simulated using Node crypto and in-memory rows; actual GAS runtime, doPost transport/CORS, Script Properties access, real Telegram signatures and live DB behavior not verified. Client API remains disabled. No deployment, real token use or live database access in this stage. Main, Figma and approved UI protected.
+- Next: staging-only Apps Script access, deployment configuration and transport test; independent domain schema and trainer-athlete authorization contract using approved specification. Do not treat unit tests as release acceptance. Full integration and visual acceptance PENDING.
