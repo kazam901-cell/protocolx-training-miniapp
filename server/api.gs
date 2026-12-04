@@ -48,11 +48,18 @@ function handleProtocolXAuthRequest(body, getConfig, lookup, nowSeconds) {
 }
 
 function doPost(e) {
-  const body = e && e.postData && e.postData.contents;
-  const result = handleProtocolXAuthRequest(body,()=>{
-    const props = PropertiesService.getScriptProperties();
-    return {botToken:props.getProperty('PROTOCOLX_BOT_TOKEN'),dbId:props.getProperty('PROTOCOLX_DB_ID')};
-  },lookupProtocolXUser);
-  return ContentService.createTextOutput(JSON.stringify(result))
-    .setMimeType(ContentService.MimeType.JSON);
+  let result={ok:false};
+  try {
+    const props=PropertiesService.getScriptProperties();
+    // Explicit staging opt-in; no legacy authentication bypass.
+    if(props.getProperty('PROTOCOLX_SESSION_API_ENABLED')==='true'){
+      const config={botToken:props.getProperty('PROTOCOLX_BOT_TOKEN'),sessionSecret:props.getProperty('PROTOCOLX_SESSION_SECRET')};
+      const dbId=props.getProperty('PROTOCOLX_DB_ID');
+      if(dbId && config.botToken && pxValidToken(config.sessionSecret)){
+        result=pxHandleSessionRequest(e && e.postData && e.postData.contents,config,
+          pxPropertyStore(props,LockService.getScriptLock()),id=>lookupProtocolXUser(dbId,id),Math.floor(Date.now()/1000));
+      }
+    }
+  } catch (_) { result={ok:false}; }
+  return ContentService.createTextOutput(JSON.stringify(result)).setMimeType(ContentService.MimeType.JSON);
 }
