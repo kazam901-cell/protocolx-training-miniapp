@@ -1,5 +1,6 @@
 import { authenticate, resetAuthState, getCurrentRole } from "./auth.js";
-import { isApiConfigured, verifyTelegramAuth } from "./api.js";
+import { isApiConfigured, apiRequest } from "./api.js";
+import { createSessionClient } from "./session.js";
 import { initializeRouter, navigate, getNavigationItems, resetRouter } from "./router.js";
 import { renderTrainerPage } from "./trainer.js";
 import { renderAthletePage } from "./athlete.js";
@@ -33,6 +34,25 @@ const appState = {
     status: "loading"
 };
 
+
+const sessionClient = createSessionClient(apiRequest, undefined, clearRoute);
+let sessionTimer = null;
+function stopSessionMonitor() {
+    if (sessionTimer !== null) clearInterval(sessionTimer);
+    sessionTimer = null;
+}
+function startSessionMonitor() {
+    stopSessionMonitor();
+    sessionTimer = setInterval(() => {
+        if (!sessionClient.isActive()) clearRoute();
+        else sessionClient.check().catch(() => clearRoute());
+    }, 60000);
+}
+export async function logoutApp() {
+    stopSessionMonitor();
+    try { return await sessionClient.logout(); }
+    finally { clearRoute(); }
+}
 
 /* TELEGRAM SDK */
 
@@ -207,6 +227,8 @@ function showInitializationError() {
 
 
 function clearRoute() {
+    stopSessionMonitor();
+    sessionClient.clear();
     resetRouter();
     resetAuthState();
     appState.authenticated = false;
@@ -236,8 +258,11 @@ function renderRoute(config) {
         button.className = "nav-item";
         button.textContent = item.title;
         if (item.active) button.setAttribute("aria-current", "page");
-        button.addEventListener("click", () => {
-            if (navigate(item.route).status !== "ready") clearRoute();
+        button.addEventListener("click", async () => {
+            try {
+                if (!(await sessionClient.check()).ok) return;
+                if (navigate(item.route).status !== "ready") clearRoute();
+            } catch { clearRoute(); }
         });
         nav.append(button);
     }
@@ -291,8 +316,9 @@ async function initializeApp() {
         );
 
         if (appState.environment === "telegram" && isApiConfigured()) {
-            const auth = await authenticate(verifyTelegramAuth);
+            const auth = await authenticate(sessionClient.login);
             if (!auth.authenticated) {
+                sessionClient.clear();
                 removeLoadingIndicator();
                 setLoadingText("Не удалось подтвердить доступ.");
                 appState.status = "denied";
@@ -303,6 +329,7 @@ async function initializeApp() {
             const result = initializeRouter(renderRoute);
             if (result.status !== "ready") throw new Error("Route initialization failed");
             appState.status = "ready";
+            startSessionMonitor();
         } else {
             showDevelopmentStatus();
         }
@@ -316,7 +343,7 @@ async function initializeApp() {
     } catch {
 
         if (appState.authenticated) clearRoute();
-        else showInitializationError();
+        else { sessionClient.clear(); showInitializationError(); }
     }
 }
 
