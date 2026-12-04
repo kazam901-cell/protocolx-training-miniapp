@@ -1069,36 +1069,66 @@
 .athlete-home .stat-card { min-height: var(--stat-card-height); }
 .athlete-home .stat-label { font-size: 12px; }
 
-/* UI KIT 03 — card geometry; identity hover intentionally deferred. */
+/* UI KIT 2 — Card 1 Identity (140:955 / 228:736). */
 .card.trainer-identity {
     box-sizing: border-box;
+    isolation: isolate;
     min-height: var(--identity-card-reference-height);
     padding: var(--bento-padding);
     gap: var(--bento-gap);
     background: var(--surface);
-    border: var(--card-border-width) solid var(--primary);
+    border: 0;
+    overflow: visible;
+    transition: box-shadow var(--card-hover-duration) var(--card-hover-easing);
 }
-.trainer-identity .identity-row { align-items: center; }
+.card.trainer-identity::before {
+    content: "";
+    position: absolute;
+    top: var(--identity-hover-svg-top);
+    right: calc(var(--identity-card-reference-width) - var(--identity-hover-svg-left) - var(--identity-hover-svg-width));
+    width: var(--identity-hover-svg-width);
+    height: var(--identity-hover-svg-height);
+    background: var(--identity-hover-svg) center / contain no-repeat;
+    opacity: 0;
+    pointer-events: none;
+    z-index: -1;
+    transition: opacity var(--card-hover-duration) var(--card-hover-easing);
+}
+.trainer-identity .identity-row {
+    display: flex;
+    align-items: center;
+    gap: var(--bento-gap);
+    min-width: 0;
+}
 .trainer-identity .identity-details {
     position: relative;
     flex: 1 1 auto;
     min-width: 0;
-    gap: 0;
+    gap: var(--bento-gap);
+    padding-right: calc(var(--identity-torii-width) + var(--bento-gap));
     font-family: var(--identity-font-family);
 }
 .trainer-identity .identity-label {
-    min-height: 24px;
-    padding-right: 29px;
+    min-height: 0;
+    padding-right: 0;
+    font-family: Tektur, var(--identity-font-family);
     font-size: var(--identity-label-size);
-    line-height: 12px;
+    line-height: 1;
+    color: var(--text-primary);
 }
 .trainer-identity .identity-name {
     font-size: var(--identity-name-size);
-    line-height: 14px;
+    line-height: 1;
+    text-box-trim: trim-both;
+    text-box-edge: cap alphabetic;
+    color: var(--text-primary);
 }
 .trainer-identity .identity-status {
     font-size: var(--identity-status-size);
-    line-height: 12px;
+    line-height: 1;
+}
+@supports not (text-box-trim: trim-both) {
+    .trainer-identity .identity-details { gap: calc(var(--bento-gap) - 3px); }
 }
 .trainer-identity .identity-symbol {
     position: absolute;
@@ -1108,6 +1138,34 @@
     height: var(--identity-bonsai-height);
     object-fit: contain;
 }
+/* Athlete identity uses the original Torii variants; trainer Bonsai is retained. */
+.athlete-home .trainer-identity .identity-symbol {
+    width: var(--identity-torii-width);
+    height: var(--identity-torii-height);
+    visibility: hidden;
+}
+.athlete-home .trainer-identity::after {
+    content: "";
+    position: absolute;
+    top: var(--identity-torii-top);
+    right: var(--identity-torii-right);
+    width: var(--identity-torii-width);
+    height: var(--identity-torii-height);
+    background: var(--identity-torii-default-svg) center / contain no-repeat;
+    pointer-events: none;
+}
+@media (hover: hover) and (pointer: fine) {
+    .card.trainer-identity:hover {
+        box-shadow: var(--hover-inner-shadow);
+    }
+    .card.trainer-identity:hover::before {
+        opacity: var(--hover-intersect-opacity);
+    }
+    .athlete-home .trainer-identity:hover::after {
+        background-image: var(--identity-torii-hover-svg);
+    }
+}
+
 .card.athlete-next-workout {
     box-sizing: border-box;
     min-height: var(--workout-card-reference-height);
