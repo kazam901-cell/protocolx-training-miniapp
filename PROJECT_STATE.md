@@ -1,6 +1,6 @@
 # ProtocolX Training — PROJECT STATE
 
-Revision: 1.7 | 2026-12-04
+Revision: 1.8 | 2026-12-04
 Branch: develop/autonomous-mvp (isolated development; main preserved)
 Status: autonomous MVP development; approved design preserved; integration and visual acceptance PENDING.
 
@@ -109,3 +109,8 @@ Commit b217c3fe73446c7a46bf40bf6d4ea52ac926f180 adds tests/security.test.mjs onl
 - 3ceffa27edb786cff8ca5528549ba551bb3636ef: server/session-api.gs, blob 4d7e50d5a44b882452f6f39e092f3ed24b22e920. Script Properties transaction adapter with script lock, HMAC-derived session tokens using independent externally provisioned 256-bit secret, one-time exchange by verified Telegram hash, retained revocation tombstones, bounded cleanup, authenticate/session_status/logout handler. No live credentials provisioned.
 - a10a2e4c81d3ca7eaf34c6df50b91b3105daf14c: tests/session-api.test.mjs, blob 4f035e46acca100e11ca5cc76bd66c1c40515928. Actual local Node.js v22.16.0 test run: 12 passed, 0 failed, 101.669553 ms. Both new files and two dependency files verified against Git blob hashes. PropertiesService/LockService and Utilities simulated; no real Apps Script integration. Historical test counts not rerun here.
 - PENDING: doPost wiring, client session lifecycle, actual persistent-store concurrency and quotas, secret provisioning and rotation (rotation must not reopen replay window), staging deployment, cleanup trigger, pre-auth traffic limiting, mutation idempotency, and approved relationship schema. Deterministic HMAC token is not random output; security depends on independent CSPRNG-provisioned secret and protected storage. Revoked records retained until absolute expiry. Existing authenticate endpoint and disabled client API unchanged. No main, Figma, production server or database writes.
+
+### Server/client session integration checkpoint
+- 21334f7224c8019bbf770b153cbd041104564fa7: server/api.gs doPost routes exclusively to session handler when PROTOCOLX_SESSION_API_ENABLED is true; default deny. Legacy helper retained for existing tests, not reachable via doPost.
+- f44a988ace772402b208ed24479d4036d20ed950: js/session.js memory-only session client, ordered requests, expiry, logout and invalidation. 1c0a26e1caa2aceafa118410d30315131b25b151: js/api.js allowlisted session actions and restricted Apps Script HTTPS endpoint; still disabled. 3d708f24ed856f409fef5815909af8f382f94955: js/app.js session login, navigation checks, 60s monitor, exported logoutApp and route cleanup. No new visual controls.
+- 13f9ca990732d8c76f30dfc5554a8b9d83c7083d: tests/client-session.test.mjs. Actual local Node v22.16.0 run: 20/20 passed (8 client, 12 existing server session tests), 126.64158 ms. Local hashes match remote client session/test and prior verified server dependencies. Modified doPost, api.js and app.js not exercised by this run; actual GAS, browser transport and full regression PENDING. No live credentials or deployment. Logout UI wiring pending; local logout on network failure does not guarantee server revocation. Reload requires fresh Telegram initData; secret rotation/replay, storage quotas, cleanup trigger and mutation idempotency remain pending. Next: test actual doPost with mocked GAS, full regression, inspect existing logout control and staging readiness. Historical results are not fresh measurements.
