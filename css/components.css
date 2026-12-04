@@ -271,8 +271,7 @@
    06. BUTTON VARIANTS
    ============================================== */
 
-/* UI KIT 02 — two variants; legacy classes remain compatible.
-   Explicit type classes override contextual defaults. */
+/* UI KIT 2 — primary button 1; navigation button 3 is separate. */
 .btn {
     --btn-bg: var(--button-type-1-background);
     --btn-fg: var(--button-type-1-color);
@@ -284,17 +283,6 @@
     background: var(--btn-bg);
     color: var(--btn-fg);
     border-color: transparent;
-}
-
-.card-accent .btn:not(.btn-type-1),
-.btn.btn-type-2 {
-    --btn-bg: var(--button-type-2-background);
-    --btn-fg: var(--button-type-2-color);
-    --btn-hover-bg: var(--button-type-2-hover-background);
-    --btn-hover-fg: var(--button-type-2-hover-color);
-    --btn-hover-border: var(--button-type-2-hover-border);
-    --btn-disabled-bg: var(--button-type-2-disabled-background);
-    --btn-disabled-fg: var(--button-type-2-disabled-color);
 }
 
 @media (hover: hover) {
