@@ -1,0 +1,38 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import {readFileSync} from 'node:fs';
+import {createHash} from 'node:crypto';
+import {runInNewContext} from 'node:vm';
+const ctx={};
+for(const name of ['security-policy','domain-repository'])runInNewContext(readFileSync(new URL('../server/'+name+'.gs',import.meta.url),'utf8'),ctx);
+const now=1800000000,token='a'.repeat(64),digest=s=>createHash('sha256').update(s).digest('hex'),hash=digest(token);
+const rh=['trainer_id','athlete_id','status'],ih=['token_hash','trainer_id','expires_at','status'];
+function fixture(){
+  const tables={RELATIONSHIPS:[rh,['101',201,'active'],['102','202','active']],INVITATIONS:[ih,[hash,'101',now+100,'pending']]};
+  const users=new Map([['101','trainer'],['102','trainer'],['201','athlete'],['202','athlete']].map(([id,role])=>[id,{telegram_id:id,role,status:'active'}]));
+  const book={getSheetByName(name){const rows=tables[name];return rows?{getLastRow:()=>rows.length,getLastColumn:()=>rows[0].length,getRange:(r,c,h,w)=>({getValues:()=>rows.slice(r-1,r-1+h).map(x=>x.slice(c-1,c-1+w))})}:null}};
+  const lookup=id=>users.get(id);
+  const repo=ctx.pxCreateDomainRepository(book,lookup);
+  return {tables,users,book,lookup,repo,proof:(t=token,time=now)=>ctx.pxInspectInvitationProof(t,repo,digest,time)};
+}
+test('exact active relationship normalizes numeric ID',()=>{const f=fixture();assert.equal(f.repo.findRelationship('101','201').athleteId,'201')});
+test('cross-trainer access denied',()=>{const f=fixture();assert.equal(f.repo.findRelationship('101','202'),null);assert.equal(ctx.pxCanReadAthlete({id:'101',role:'trainer'},'202',f.repo.findRelationship),false)});
+test('existing access policy accepts exact relationship',()=>{const f=fixture();assert.equal(ctx.pxCanReadAthlete({id:'101',role:'trainer'},'201',f.repo.findRelationship),true)});
+test('inactive and unknown statuses never grant access',()=>{const f=fixture();for(const status of ['inactive','future_state']){f.tables.RELATIONSHIPS[1]=['101','201',status];assert.equal(f.repo.findRelationship('101','201'),null)}});
+test('duplicate pair including mixed ID types fails closed',()=>{const f=fixture();f.tables.RELATIONSHIPS.push([101,'201','inactive']);assert.equal(f.repo.findRelationship('101','201'),null);assert.equal(f.repo.auditRelationships().ok,false)});
+test('self relationship rejected',()=>{const f=fixture();f.tables.RELATIONSHIPS.push(['101','101','active']);assert.equal(f.repo.auditRelationships().ok,false)});
+test('blocked athlete and wrong trainer role denied',()=>{const f=fixture();f.users.get('201').status='blocked';assert.equal(f.repo.findRelationship('101','201'),null);f.users.get('102').role='athlete';assert.equal(f.repo.findRelationship('102','202'),null);assert.equal(f.repo.auditRelationships().invalidActiveReferences,2)});
+test('missing user denied',()=>{const f=fixture();f.users.delete('201');assert.equal(f.repo.findRelationship('101','201'),null)});
+test('scoped listing does not leak another trainer IDs',()=>{const f=fixture();const r=f.repo.listAthleteIds({id:'101',role:'trainer'});assert.equal(r.ok,true);assert.deepEqual(Array.from(r.athleteIds),['201'])});
+test('forged actor role denied',()=>{const f=fixture();assert.equal(f.repo.listAthleteIds({id:'201',role:'trainer'}).ok,false)});
+test('missing and duplicate headers denied',()=>{const f=fixture();for(const h of [['trainer_id','athlete_id','other'],['trainer_id','athlete_id','trainer_id']]){f.tables.RELATIONSHIPS[0]=h;assert.equal(f.repo.auditRelationships().ok,false)}});
+test('missing sheet denied without creating a sheet',()=>{const f=fixture();delete f.tables.RELATIONSHIPS;assert.equal(f.repo.findRelationship('101','201'),null)});
+test('malformed row and unsafe ID rejected',()=>{const f=fixture();for(const row of [['101','201'],['101',9007199254740992,'active'],['101','0201','active']]){f.tables.RELATIONSHIPS[1]=row;assert.equal(f.repo.auditRelationships().ok,false)}});
+test('scan safeguard fails closed rather than truncating',()=>{const f=fixture();const repo=ctx.pxCreateDomainRepository(f.book,f.lookup,1);assert.equal(repo.auditRelationships().ok,false)});
+test('valid invitation proof does not mutate data',()=>{const f=fixture(),before=JSON.stringify(f.tables);assert.equal(f.proof(),true);assert.equal(f.proof(),true);assert.equal(JSON.stringify(f.tables),before)});
+test('wrong and malformed invitation token denied',()=>{const f=fixture();assert.equal(f.proof('b'.repeat(64)),false);assert.equal(f.proof('short'),false)});
+test('expiry boundary denied',()=>{const f=fixture();assert.equal(f.proof(token,now+99),true);assert.equal(f.proof(token,now+100),false)});
+test('nonpending invitation denied',()=>{const f=fixture();f.tables.INVITATIONS[1][3]='used';assert.equal(f.proof(),false)});
+test('duplicate invite hash denied',()=>{const f=fixture();f.tables.INVITATIONS.push([hash,'102',now+100,'pending']);assert.equal(f.proof(),false)});
+test('blocked trainer and storage failure deny proof',()=>{const f=fixture();f.users.get('101').status='blocked';assert.equal(f.proof(),false);assert.equal(ctx.pxInspectInvitationProof(token,{findInvitation(){throw Error('offline')}},digest,now),false)});
+test('mismatched hash in returned invitation denied',()=>{assert.equal(ctx.pxInspectInvitationProof(token,{findInvitation:()=>({tokenHash:'b'.repeat(64),status:'pending',expiresAt:now+100})},digest,now),false)});
