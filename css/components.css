@@ -1085,10 +1085,15 @@
     content: "";
     position: absolute;
     top: var(--identity-hover-svg-top);
-    right: calc(var(--identity-card-reference-width) - var(--identity-hover-svg-left) - var(--identity-hover-svg-width));
-    width: var(--identity-hover-svg-width);
+    /* Bound the paint layer to the page gutters, not the card itself.
+       Keep the original SVG size and right-aligned design position. */
+    left: calc(-1 * var(--page-padding));
+    right: calc(-1 * var(--page-padding));
     height: var(--identity-hover-svg-height);
-    background: var(--identity-hover-svg) center / contain no-repeat;
+    background-image: var(--identity-hover-svg);
+    background-repeat: no-repeat;
+    background-size: var(--identity-hover-svg-width) var(--identity-hover-svg-height);
+    background-position: right calc(var(--page-padding) + var(--identity-card-reference-width) - var(--identity-hover-svg-left) - var(--identity-hover-svg-width)) top 0px;
     opacity: 0;
     pointer-events: none;
     z-index: -1;
