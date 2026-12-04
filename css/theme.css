@@ -418,6 +418,41 @@
     --workout-hover-vector-width: var(--identity-hover-vector-width);
     --workout-hover-overlay-opacity: 0.2;
     --brand-katana-hover-color: #FFFFFF;
+    /* UI Kit 2 — 03.5: original SVG exports; reference-size placement.
+       Coordinates are derived from exported path origins, pending browser parity.
+       SVG filters already contain blur; do not apply a second CSS blur. */
+    --identity-hover-svg: url("../assets/images/card-1-hover-intersect.svg");
+    --identity-hover-svg-width: 309px;
+    --identity-hover-svg-height: 256px;
+    --identity-hover-svg-left: calc(var(--identity-hover-vector-x) - 100px);
+    --identity-hover-svg-top: 0px;
+    --metric-hover-svg: url("../assets/images/card-3-hover-intersect.svg");
+    --metric-hover-svg-width: 213px;
+    --metric-hover-svg-height: 220px;
+    --metric-hover-svg-left: -20px;
+    --metric-hover-svg-top: -100px;
+    --workout-hover-svg: url("../assets/images/card-4-hover-intersect.svg");
+    --workout-hover-svg-width: 309px;
+    --workout-hover-svg-height: 195px;
+    --workout-hover-svg-left: var(--identity-hover-svg-left);
+    --workout-hover-svg-top: 0px;
+    --hover-svg-gaussian-std-deviation: 50;
+    --hover-intersect-opacity: 1;
+    --hover-inner-shadow-color: rgba(200, 56, 58, 0.66);
+    --hover-inner-shadow-x: -8px;
+    --hover-inner-shadow-y: 1px;
+    --hover-inner-shadow-blur: 13px;
+    --hover-inner-shadow-spread: 0px;
+    --hover-inner-shadow: inset var(--hover-inner-shadow-x) var(--hover-inner-shadow-y) var(--hover-inner-shadow-blur) var(--hover-inner-shadow-spread) var(--hover-inner-shadow-color);
+    /* Figma Glass source metadata, not CSS backdrop-filter equivalents. */
+    --hover-glass-radius: 81;
+    --hover-glass-refraction: 0.63;
+    --hover-glass-depth: 38;
+    --hover-glass-light-angle: 310deg;
+    --hover-glass-light-intensity: 0.8;
+    --hover-glass-dispersion: 1;
+    --hover-glass-splay: 0;
+    --identity-hover-inner-frame-height: 324px;
     /* Legacy radial token below remains active until component migration. */
     /* UI KIT 04.2 — Figma 116:823 radial paint, inverse gradient transform. */
     --metric-hover-duration: 400ms;
