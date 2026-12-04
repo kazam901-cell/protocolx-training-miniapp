@@ -92,6 +92,19 @@
 
     --background-gradient: radial-gradient(ellipse at 85% 0%, #C8383A 0%, #702829 10.712841%, #2E1B1C 27.877095%, #281A1A 42.307693%, #381D1E 55.664468%, #7E2A2B 67.324382%, #171717 79.643571%, #241919 100%);
 
+    /* UI Kit 2 — background 210:1482, original clipped SVG.
+       Source metadata; blur and opacity are already baked into the SVG.
+       Legacy gradient remains active until layout migration. */
+    --background-svg: url("../assets/images/protocolx-background.svg");
+    --background-svg-width: 390px;
+    --background-svg-height: 835px;
+    --background-svg-base-color: #0D0D0D;
+    --background-svg-union-color: #C8383A;
+    --background-svg-union-opacity: 0.65;
+    --background-svg-layer-blur: 144px;
+    --background-svg-gaussian-std-deviation: 72;
+
+
 
     /* ==============================================
        07. BENTO SURFACES
