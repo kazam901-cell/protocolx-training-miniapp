@@ -1,6 +1,6 @@
 # ProtocolX Training — PROJECT STATE
 
-Revision: 1.5 | 2026-12-04
+Revision: 1.6 | 2026-12-04
 Branch: develop/autonomous-mvp (isolated development; main preserved)
 Status: autonomous MVP development; approved design preserved; integration and visual acceptance PENDING.
 
@@ -99,3 +99,8 @@ Commit b217c3fe73446c7a46bf40bf6d4ea52ac926f180 adds tests/security.test.mjs onl
 - 0a9456a1abb93de56887dd2145e1fadd543a1832: server/api.gs (blob 8e889a24e67b1d9a72144617485aff0633af4d7f), read-only doPost/authenticate endpoint, USERS header and duplicate identity validation, Script Properties PROTOCOLX_BOT_TOKEN and PROTOCOLX_DB_ID. No hardcoded real credentials or database IDs. No database writes or automatic registration.
 - 279a73050e30819b92c7782096effe2472958fff: tests/server-api.test.mjs (blob 9ab11fa5e745fbc6f7ba81fc1fb0668fc6c5f05a), 13 offline tests. Combined new server suite actually executed: 36/36 PASS, 0 failed, 136.69 ms. All four local Git blob hashes matched remote branch readback. Apps Script Utilities and SpreadsheetApp simulated using Node crypto and in-memory rows; actual GAS runtime, doPost transport/CORS, Script Properties access, real Telegram signatures and live DB behavior not verified. Client API remains disabled. No deployment, real token use or live database access in this stage. Main, Figma and approved UI protected.
 - Next: staging-only Apps Script access, deployment configuration and transport test; independent domain schema and trainer-athlete authorization contract using approved specification. Do not treat unit tests as release acceptance. Full integration and visual acceptance PENDING.
+
+### Session and access policy checkpoint
+- c6c117d6abde5b86a12f4df2c4d88b263c595df6: server/security-policy.gs (blob f2f2e0a1e688ca989ea45f155f4cabb8b9caeb35). Isolated server policy: 8-hour absolute session TTL, injected secure token generation and digest, revocation, per-request user status/role recheck, monotonic request sequence, 60 requests per fixed 60-second window per verified identity, athlete self-read and trainer read via exact active relationship. No write permission. Fail closed on storage exceptions.
+- 3be2e16e4ccf8f1bca879a71bdd1b0035e3e13bd: tests/security-policy.test.mjs (blob daf5f9079059e3a8c6a76321bba46c5d4a042ef7). Actual Node.js v22.16.0 execution: 19/19 PASS, 111.47609 ms. Full server suite rerun: 55/55 PASS, 122.766735 ms. All six local source/test blob hashes matched remote or previously verified remote blobs. Prior 16 client tests not rerun this stage; cumulative recorded 71 PASS.
+- Scope limitation: in-memory transaction adapter only. Secure production token generation, persistent atomic storage and cleanup, API wiring, replay prevention at initial initData exchange, request idempotency for mutations, unauthenticated traffic controls, trusted relationship lookup and actual Apps Script concurrency/transport are PENDING. Fixed windows allow boundary bursts; monotonic sequence requires ordered client dispatch. Current authenticate endpoint and disabled client API unchanged. No live database, production, Figma or main writes. Next implement staging atomic storage and session endpoint tests, then verify actual GAS runtime before enabling.
