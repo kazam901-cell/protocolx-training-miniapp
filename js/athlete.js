@@ -371,7 +371,7 @@ function renderAthleteProgress() {
         stats.append(createProfileRow(code + " — " + label, "N/A"));
     }
     const details = createDevelopmentButton("Подробнее");
-    details.className = "btn btn-secondary btn-block";
+    details.className = "btn btn-primary btn-block";
     stats.append(
         createElement("p", "card-description", "Недостаточно данных для расчёта."),
         details
