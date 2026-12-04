@@ -106,6 +106,9 @@
 .forecast-card,
 .empty-state {
     position: relative;
+    /* Global card glow isolation: clip descendant paint to the rounded frame. */
+    isolation: isolate;
+    overflow: hidden;
 
     min-width: 0;
 
@@ -1078,7 +1081,6 @@
     gap: var(--bento-gap);
     background: var(--surface);
     border: 0;
-    overflow: visible;
     transition: box-shadow var(--card-hover-duration) var(--card-hover-easing);
 }
 .card.trainer-identity::before {
@@ -1321,7 +1323,6 @@
 /* UI KIT 2 — Card 3 Metric (140:872 / 140:875). */
 .card.stat-card.ui-metric {
     isolation: isolate;
-    overflow: visible;
     transition: box-shadow var(--metric-hover-duration) var(--metric-hover-easing);
 }
 .card.stat-card.ui-metric > .stat-value {
