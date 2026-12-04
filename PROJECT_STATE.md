@@ -1,8 +1,8 @@
 # ProtocolX Training — PROJECT STATE
 
-Revision: 1.1 | 2026-12-04
+Revision: 1.2 | 2026-12-04
 Branch: main
-Status: CORAL RED card implementation complete at source level; integration and visual acceptance PENDING.
+Status: CORAL RED card and background implementation complete at source level; LOGO & ICON INTEGRATION — SOURCE AUDIT next; integration and visual acceptance PENDING.
 
 ## 1. Stable Execution Protocol v1.0
 Approved by project owner. One small stage per turn; minimize connector calls and output; prefer one atomic commit per stage; read back after writing; after interruption inspect current state before retrying; concise reports; update this journal at checkpoints; await owner PASS before next stage. Never assume a failed message means a failed write.
@@ -25,7 +25,7 @@ Cards: 1 Identity 358x156; 2 Workout 358x184; 3 Metric 173x100. Default/Hover eq
 ### GLOBAL CARD GLOW ISOLATION STANDARD v1.0 (owner approved)
 All existing and future cards must clip glow strictly within their own rounded frame; no changes to adjacent components or pixels outside the frame. Preserve original SVG sizes and placement, colors, inner shadow, geometry, typography, responsiveness, Default/Hover dimensions, 400ms ease-out and Reduced Motion. Use shared card classes and do not override clipping. Source implementation: isolation: isolate; overflow: hidden on .card, .card-glass, .stat-card, .forecast-card, .empty-state; Card Accent inherits via base card. Card 1 and Card 3 overflow: visible overrides removed. This source rule is not a substitute for rendered pixel and functional verification.
 Buttons: 1 Primary 326x48, 3 Navigation; 2 removed; preserve numbering, Disabled and behavior.
-Background: Figma 210:1482, 390x835, #0D0D0D base, #C8383A Union opacity .65, Layer Blur 144, SVG stdDeviation 72. Original SVG stored; legacy gradient retained until activation.
+Background: Figma 210:1482, 390x835, #0D0D0D base, #C8383A Union opacity .65, Layer Blur 144, SVG stdDeviation 72. Original SVG activated in .app-shell; legacy gradient token retained until final verification. Owner approved width-proportional scaling, center top positioning, normal page scrolling, no repeat, and #0D0D0D fallback.
 
 ## 4. Checkpoints
 PASS (owner-approved or prior reported verification):
@@ -55,9 +55,30 @@ All commits below concern css/components.css only; historical stages recorded fr
 - Local environment recovery and browser harness recorded PARTIAL PASS: Chromium/Playwright and local HTTP server reported available, navigation reported net::ERR_BLOCKED_BY_ADMINISTRATOR; direct GitHub DNS access previously reported blocked. Do not bypass environment security policy. Original api.js reported disabled API configuration; isolated authenticate(verifyWithServer) seam identified, runtime test PENDING. No production API/DB access or deployment authorized.
 - FULL INTEGRATION and VISUAL ACCEPTANCE remain PENDING. Open checks: original app render and asset loading; rounded contour pixel mask and neighboring components; six widths plus wider screens; actual typography (local Tektur present, local Roboto absent); Figma Glass parity; text/geometry at 320px; all buttons and focus outline clipping (outline-offset 4px); Forecast chart glow clipping (legacy CSS, not approved MVP feature); touch and Reduced Motion; role/auth integration. No synthetic fixtures as substitutes for integration acceptance.
 
+### CORAL RED background checkpoint (2026-12-04)
+- BACKGROUND ACTIVATION SOURCE AUDIT: PASS; Figma UI Kit 2 node 210:1482 read and original resource inspected. Owner approved activation settings.
+- BACKGROUND ACTIVATION IMPLEMENTATION: CODE PASS. Commit 72972fd0aa93f61902a7683059b74e1dcdabc3d6 changes css/layout.css only (blob 841c8c7b8449edbf011d4d9de200ded3d07c1b3e). Commit diff rechecked for this journal update.
+- Original asset assets/images/protocolx-background.svg (blob 7db9c2575af277723874eab3b66ab96ed3da5df3): 390x835, viewBox 0 0 390 835, matching clip path, base #0D0D0D, Union #C8383A at .65, Gaussian stdDeviation 72. No redraw or additional CSS blur.
+- Eight approved theme tokens (theme.css blob 8a8199fd5414bbcb3600be4fa9dccaca70376909):
+
+| Token | Value |
+| --- | --- |
+| --background-svg | url("../assets/images/protocolx-background.svg") |
+| --background-svg-width | 390px |
+| --background-svg-height | 835px |
+| --background-svg-base-color | #0D0D0D |
+| --background-svg-union-color | #C8383A |
+| --background-svg-union-opacity | 0.65 |
+| --background-svg-layer-blur | 144px |
+| --background-svg-gaussian-std-deviation | 72 |
+
+- Active .app-shell rules: background-color: var(--background-svg-base-color); background-image: var(--background-svg); background-size: 100% auto; background-position: center top; background-repeat: no-repeat. Default scroll attachment; image scrolls with page, content height does not stretch image; base color continues below image. Shell max width 600px; html/body outside shell retain #171717. Legacy inline SVG removed from layout; --background-gradient token retained in theme.css. Safe-area and navigation rules unchanged.
+- BACKGROUND ACTIVATION SOURCE VERIFICATION: owner-approved PASS. Prior read-only verification of five files confirmed asset/token references, source cascade, fallback, scroll settings and component source integrity (components.css 1ab7cd056668727cd96e9b5246c85331f3717e44; index.html eb78ed9e90fb37a1a971978964c2339aab29cd75). Calculated image heights for shell widths 320/360/375/390/414/430/600px: 685.13/770.77/802.88/835.00/886.38/920.64/1284.62px respectively (height = width * 835 / 390). Calculations are not browser measurements.
+- BACKGROUND BROWSER VERIFICATION and FIGMA VISUAL PARITY: PENDING. No new browser run in verification stage. Previously supplied ZIP is pinned to 7397a1e, before activation; previously reported administrative navigation restriction remains unresolved. Test actual asset loading, scaling, scroll, long pages, fallback on load failure, safe areas, cards and sticky navigation in an authorized environment. No deployment or production access authorized. Retain legacy token until final verification.
+
 ## 5. Next stages
-1. BACKGROUND ACTIVATION — owner approval required; read-only audit first, decide responsive scaling and scroll behavior; preserve fallback until validated.
-2. Logo/icon integration: use current Figma sources; owner catalog edits protected; verify Roboto local font availability and licenses.
+1. LOGO & ICON INTEGRATION — SOURCE AUDIT (read-only, await owner approval before edits): use current Figma UI Kit 2 sources; owner catalog edits protected; inventory existing original assets, usage, missing states, Roboto availability and licenses.
+2. Logo/icon implementation only after owner approves audit and scope.
 3. Card/component and background integration in an authorized browser environment, using actual source and original assets; verify open checks listed above. Visual acceptance PENDING.
 4. Confirm HTTPS hosting, Telegram connection, auth/API, role access, invites and trainer-athlete links, integration tests, deployment 0.4.0. These are not marked complete.
 Athlete statistics: STR, END, MUS, DSC, BW; no XP/levels/forecast; actual history, VOL as separate history metric. Detailed approved specification remains authoritative.
