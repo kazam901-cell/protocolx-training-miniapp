@@ -1,0 +1,21 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import {readFileSync,writeFileSync,mkdtempSync,renameSync,rmSync} from 'node:fs';
+import {tmpdir} from 'node:os';
+import {join} from 'node:path';
+import {runInNewContext} from 'node:vm';
+import {createHash} from 'node:crypto';
+const ctx={};
+for(const n of ['security-policy','domain-repository','invitation-transaction','domain-store'])runInNewContext(readFileSync(new URL('../server/'+n+'.gs',import.meta.url),'utf8'),ctx);
+const digest=s=>createHash('sha256').update(s).digest('hex');
+const token='a'.repeat(64),now=1800000000;
+const initial={version:'0.1.0-draft',environment:'synthetic-only',invitations:[{tokenHash:digest(token),trainerId:'101',expiresAt:now+100,status:'pending'}],relationships:[]};
+function fixture(t){const dir=mkdtempSync(join(tmpdir(),'px-domain-'));t.after(()=>rmSync(dir,{recursive:true,force:true}));const path=join(dir,'snapshot');writeFileSync(path,JSON.stringify(initial));let locked=false;const props={getProperty:()=>readFileSync(path,'utf8'),setProperty:(_,s)=>{writeFileSync(path+'.tmp',s);renameSync(path+'.tmp',path)}};const lock={tryLock:()=>{if(locked)return false;locked=true;return true},releaseLock:()=>{locked=false}};const lookupUser=id=>({telegram_id:id,role:id==='101'?'trainer':'athlete',status:'active'});const run=store=>ctx.pxAcceptInvitationDraft({token,now,actor:{id:'201',role:'athlete'}},{enabled:true,policy:()=>true,digest,lookupUser,store});return {props,lock,run,read:()=>JSON.parse(readFileSync(path,'utf8')),store:(enabled=true)=>ctx.pxDraftDomainStore(props,lock,enabled)};}
+test('persistent fixture commit survives new adapter and rejects replay',t=>{const f=fixture(t);assert.equal(f.run(f.store()).ok,true);assert.equal(f.read().invitations[0].status,'used');assert.equal(f.read().relationships.length,1);assert.equal(f.run(f.store()).ok,false)});
+test('disabled adapter cannot write',t=>{const f=fixture(t);assert.equal(f.run(f.store(false)).ok,false);assert.equal(f.read().relationships.length,0)});
+test('lock contention denies',t=>{const f=fixture(t);f.lock.tryLock();assert.equal(f.run(f.store()).ok,false);assert.equal(f.read().relationships.length,0)});
+test('write failure releases lock and retains original fixture',t=>{const f=fixture(t);f.props.setProperty=()=>{throw Error('quota')};assert.equal(f.run(f.store()).ok,false);assert.equal(f.read().relationships.length,0);assert.equal(f.lock.tryLock(),true)});
+test('oversize snapshot rejected',t=>{const f=fixture(t);assert.throws(()=>f.store().transact(s=>({record:{...s,padding:'x'.repeat(9000)},result:{ok:true}})));assert.equal(f.read().relationships.length,0)});
+test('production marker denied',t=>{const f=fixture(t);f.props.setProperty('',JSON.stringify({...initial,environment:'production'}));assert.equal(f.run(f.store()).ok,false)});
+test('roster only exposes minimal fields',()=>{const r=ctx.pxTrainerRoster({id:'101',role:'trainer'},{listAthleteIds:()=>({ok:true,athleteIds:['201']})},id=>({telegram_id:id,role:'athlete',status:'active',first_name:'Test',secret:'hidden'}));assert.equal(r.ok,true);assert.equal(JSON.stringify(r).includes('secret'),false)});
+test('roster rejects athlete actor and blocked record',()=>{const repo={listAthleteIds:()=>({ok:true,athleteIds:['201']})};assert.equal(ctx.pxTrainerRoster({id:'201',role:'athlete'},repo,()=>null).ok,false);assert.equal(ctx.pxTrainerRoster({id:'101',role:'trainer'},repo,id=>({telegram_id:id,role:'athlete',status:'blocked'})).ok,false)});
