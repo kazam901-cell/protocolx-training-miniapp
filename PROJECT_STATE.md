@@ -1,6 +1,6 @@
 # ProtocolX Training — PROJECT STATE
 
-Revision: 1.3 | 2026-12-04
+Revision: 1.4 | 2026-12-04
 Branch: develop/autonomous-mvp (isolated development; main preserved)
 Status: autonomous MVP development; approved design preserved; integration and visual acceptance PENDING.
 
@@ -89,3 +89,6 @@ This initial journal summarizes approved conversation decisions; it is not a ful
 
 ## 7. Autonomous development (2026-12-04)
 Owner authorizes implementation without intermediate approval. Preserve main, existing tracker, databases and deployments; no paid services or unreviewed production releases. UI Kit 2 remains authoritative. Icon catalog and engine frozen. Logo 1 SVG exports generated but byte transfer not confirmed; defer rather than substitute. Google Drive/Sheets metadata access confirmed; Apps Script deployment capability not discovered. Use an isolated branch for new code and tests, do not embed spreadsheet data, secrets or production identifiers in public source. Prior detailed specification was not retrieved in this session; do not invent schema or business rules. Prioritize testable authentication, API contracts, trainer/athlete functionality and data integrity before deployment.
+
+### Foundation security regression checkpoint
+Commit b217c3fe73446c7a46bf40bf6d4ea52ac926f180 adds tests/security.test.mjs only (blob 2e4cf6f3224d8dd35380b4aa417547b512d442d4). Actual offline execution in Node.js v22.16.0: 16 tests, 16 passed, 0 failed. Original archived auth.js, api.js, router.js hashes matched current development branch; local test file hash matched GitHub. Tests cover fail-closed authentication, invalid server identity, network failure, stale response/reset races, client role restrictions, logout and disabled API validation. Synthetic identities and injected verifier only; no external calls or database changes. Client tests do not establish server-side authorization or Telegram signature security. API still disabled. No runtime source fix needed for covered cases. Next: implement isolated server-side Telegram initData verification and tests, then authenticated API and schema contract; deployment remains blocked pending Apps Script access and integration acceptance. Main and approved UI untouched.
