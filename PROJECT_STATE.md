@@ -1,11 +1,11 @@
 # ProtocolX Training — PROJECT STATE
 
-Revision: 1.2 | 2026-12-04
-Branch: main
-Status: CORAL RED card and background implementation complete at source level; LOGO & ICON INTEGRATION — SOURCE AUDIT next; integration and visual acceptance PENDING.
+Revision: 1.3 | 2026-12-04
+Branch: develop/autonomous-mvp (isolated development; main preserved)
+Status: autonomous MVP development; approved design preserved; integration and visual acceptance PENDING.
 
 ## 1. Stable Execution Protocol v1.0
-Approved by project owner. One small stage per turn; minimize connector calls and output; prefer one atomic commit per stage; read back after writing; after interruption inspect current state before retrying; concise reports; update this journal at checkpoints; await owner PASS before next stage. Never assume a failed message means a failed write.
+Approved by project owner. One small stage per turn; minimize connector calls and output; prefer one atomic commit per stage; read back after writing; after interruption inspect current state before retrying; concise reports; update this journal at checkpoints; owner's autonomous-mode instruction supersedes mandatory intermediate approvals; retain isolated commits and readback. Never assume a failed message means a failed write.
 
 ## 2. Scope and invariants
 - Isolated Telegram Mini App MVP, target additional cost 0 RUB.
@@ -86,3 +86,6 @@ Athlete statistics: STR, END, MUS, DSC, BW; no XP/levels/forecast; actual histor
 ## 6. Recovery
 Read this file and relevant current source files in a new project chat. Treat historical PASS as recorded status, not a fresh test. If a connector write or response fails, read the target and compare before retrying. Record actual commit/blob identifiers and unresolved checks. No secrets in journal.
 This initial journal summarizes approved conversation decisions; it is not a full repository, Figma, server or database audit.
+
+## 7. Autonomous development (2026-12-04)
+Owner authorizes implementation without intermediate approval. Preserve main, existing tracker, databases and deployments; no paid services or unreviewed production releases. UI Kit 2 remains authoritative. Icon catalog and engine frozen. Logo 1 SVG exports generated but byte transfer not confirmed; defer rather than substitute. Google Drive/Sheets metadata access confirmed; Apps Script deployment capability not discovered. Use an isolated branch for new code and tests, do not embed spreadsheet data, secrets or production identifiers in public source. Prior detailed specification was not retrieved in this session; do not invent schema or business rules. Prioritize testable authentication, API contracts, trainer/athlete functionality and data integrity before deployment.
