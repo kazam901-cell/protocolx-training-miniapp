@@ -1,0 +1,32 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import {readFileSync} from 'node:fs';
+import {runInNewContext} from 'node:vm';
+import {createHash} from 'node:crypto';
+const ctx={};
+for(const n of ['security-policy','domain-repository','domain-store','trainer-api'])runInNewContext(readFileSync(new URL('../server/'+n+'.gs',import.meta.url),'utf8'),ctx);
+const now=1800000000, token='b'.repeat(64),digest=s=>createHash('sha256').update(s).digest('hex');
+function fixture(role='trainer'){
+ const tables=JSON.parse(readFileSync(new URL('./fixtures/domain.json',import.meta.url),'utf8'));
+ const users=new Map(tables.USERS.slice(1).map(r=>[r[0],Object.fromEntries(tables.USERS[0].map((k,i)=>[k,r[i]]))]));
+ const book={getSheetByName:n=>{const a=tables[n];return a?{getLastRow:()=>a.length,getLastColumn:()=>a[0].length,getRange:(r,c,h,w)=>({getValues:()=>a.slice(r-1,r-1+h).map(x=>x.slice(c-1,c-1+w))})}:null}};
+ const lookupUser=id=>users.get(id), records=new Map();
+ const store={transact(k,fn){const {record,result}=fn(records.get(k)||null);records.set(k,record);return result}};
+ const repository=ctx.pxCreateDomainRepository(book,lookupUser);
+ ctx.pxCreateSession(users.get(role==='trainer'?'101':'201'),store,digest,()=>token,now);
+ const deps={enabled:true,store,digest,lookupUser,repository};
+ const request=(payload={token,sequence:1},action='trainer_roster')=>ctx.pxHandleTrainerRoster(JSON.stringify({action,payload}),deps,now);
+ return {deps,request,tables,users,repository};
+}
+test('fixture integrity and invite proof',()=>{const f=fixture();assert.equal(f.repository.auditRelationships().ok,true);assert.equal(ctx.pxInspectInvitationProof('a'.repeat(64),f.repository,digest,now),true)});
+test('roster contains linked athlete only and minimal fields',()=>{const r=fixture().request();assert.equal(r.ok,true);assert.deepEqual(JSON.parse(JSON.stringify(r.athletes)),[{telegram_id:'201',first_name:'Synthetic athlete'}])});
+test('disabled handler denies',()=>{const f=fixture();f.deps.enabled=false;assert.equal(f.request().ok,false)});
+test('athlete session denied',()=>assert.equal(fixture('athlete').request().ok,false));
+test('forged trainer id denied',()=>assert.equal(fixture().request({token,sequence:1,trainer_id:'999'}).ok,false));
+test('invalid token denied',()=>assert.equal(fixture().request({token:'c'.repeat(64),sequence:1}).ok,false));
+test('replay denied',()=>{const f=fixture();assert.equal(f.request().ok,true);assert.equal(f.request().ok,false)});
+test('blocked trainer denied',()=>{const f=fixture();f.users.get('101').status='blocked';assert.equal(f.request().ok,false)});
+test('blocked athlete denies roster',()=>{const f=fixture();f.users.get('201').status='blocked';assert.equal(f.request().ok,false)});
+test('rate limit applied',()=>{const f=fixture();for(let i=1;i<=60;i++)assert.equal(f.request({token,sequence:i}).ok,true);assert.equal(f.request({token,sequence:61}).ok,false)});
+test('duplicate link denies roster',()=>{const f=fixture();f.tables.RELATIONSHIPS.push(['101','201','active']);assert.equal(f.request().ok,false)});
+test('unknown action and malformed body denied',()=>{const f=fixture();assert.equal(f.request({token,sequence:1},'write').ok,false);assert.equal(ctx.pxHandleTrainerRoster('{',f.deps,now).ok,false)});
