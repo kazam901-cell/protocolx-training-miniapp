@@ -1,0 +1,31 @@
+<!doctype html>
+<html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; connect-src 'none'; form-action 'none'; base-uri 'none'"><title>ProtocolX — synthetic preview</title><link rel="stylesheet" href="css/theme.css"><link rel="stylesheet" href="css/layout.css"><link rel="stylesheet" href="css/components.css"></head>
+<body><main id="app" class="app-shell"><section class="app-content"><p>ТЕСТОВЫЙ РЕЖИМ — синтетические данные, без сервера</p><div class="row"><button id="trainer" type="button">Trainer</button><button id="athlete" type="button">Athlete</button></div><p id="status" role="status">Выберите роль.</p></section><div id="screen"></div></main>
+<script type="module">
+import {authenticate,resetAuthState,getCurrentRole} from './js/auth.js';
+import {initializeRouter,navigate,getNavigationItems,resetRouter} from './js/router.js';
+import {renderTrainerPage} from './js/trainer.js';
+import {renderAthletePage} from './js/athlete.js';
+const screen=document.getElementById('screen'),status=document.getElementById('status');
+const roles=['trainer','athlete'],controls=roles.map(r=>document.getElementById(r));
+function render(config){
+ const role=getCurrentRole();if(!roles.includes(role)||config.role!==role)throw Error('Denied');
+ const content=document.createElement('div');content.className='app-content';content.append(role==='trainer'?renderTrainerPage(config.route):renderAthletePage(config.route));
+ const nav=document.createElement('nav');nav.className='bottom-navigation';nav.setAttribute('aria-label','Основная навигация');
+ for(const item of getNavigationItems()){
+  const b=document.createElement('button');b.type='button';b.className='nav-item';b.textContent=item.title;if(item.active)b.setAttribute('aria-current','page');
+  b.addEventListener('click',()=>{if(navigate(item.route).status!=='ready'){screen.replaceChildren();status.textContent='Ошибка навигации.';}});nav.append(b);
+ }
+ screen.replaceChildren(content,nav);
+}
+async function selectRole(role){
+ controls.forEach(b=>b.disabled=true);screen.replaceChildren();resetRouter();resetAuthState();
+ try{
+  window.Telegram={WebApp:{initData:'synthetic-preview-only'}};
+  const auth=await authenticate(async input=>({ok:input==='synthetic-preview-only',user:{telegram_id:role==='trainer'?'101':'201',first_name:role==='trainer'?'Тестовый тренер':'Тестовый атлет',username:'synthetic_'+role,role,status:'active'}}));
+  if(!auth.authenticated||initializeRouter(render).status!=='ready')throw Error('Preview failed');status.textContent='Тестовая роль: '+role;
+ }catch{resetRouter();resetAuthState();screen.replaceChildren();status.textContent='Ошибка тестового режима.';}
+ finally{delete window.Telegram;controls.forEach(b=>b.disabled=false);}
+}
+controls.forEach((b,i)=>b.addEventListener('click',()=>selectRole(roles[i])));
+</script></body></html>
