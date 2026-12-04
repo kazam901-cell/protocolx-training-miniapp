@@ -1171,24 +1171,77 @@
     }
 }
 
+/* UI KIT 2 — Card 2 Workout (140:1070 / 228:681). */
 .card.athlete-next-workout {
     box-sizing: border-box;
+    isolation: isolate;
+    overflow: hidden;
     min-height: var(--workout-card-reference-height);
     padding: var(--bento-padding);
     border: 0;
     gap: var(--bento-gap);
-    background: var(--primary);
+    justify-content: flex-start;
+    background: var(--surface);
+    transition: box-shadow var(--card-hover-duration) var(--card-hover-easing);
+}
+.card.athlete-next-workout::before {
+    content: "";
+    position: absolute;
+    top: var(--workout-hover-svg-top);
+    right: calc(var(--identity-card-reference-width) - var(--workout-hover-svg-left) - var(--workout-hover-svg-width));
+    width: var(--workout-hover-svg-width);
+    height: var(--workout-hover-svg-height);
+    background: var(--workout-hover-svg) center / contain no-repeat;
+    opacity: 0;
+    pointer-events: none;
+    z-index: -1;
+    transition: opacity var(--card-hover-duration) var(--card-hover-easing);
+}
+.card.athlete-next-workout::after {
+    content: "";
+    position: absolute;
+    top: var(--workout-pagoda-top);
+    right: var(--workout-pagoda-right);
+    width: var(--workout-pagoda-width);
+    height: var(--workout-pagoda-height);
+    background: var(--workout-pagoda-default-svg) center / contain no-repeat;
+    pointer-events: none;
+}
+.athlete-next-workout > .page-header {
+    padding-right: calc(var(--workout-pagoda-width) + var(--bento-gap));
 }
 .athlete-next-workout .card-title {
+    margin: 0;
     font-family: Tektur, var(--font-family);
     font-size: var(--card-workout-title-size);
     font-weight: 500;
-    line-height: 21px;
+    line-height: 1;
+    color: var(--text-primary);
 }
 .athlete-next-workout .card-description {
     margin: 0;
     font-size: var(--card-metric-label-size);
-    line-height: 16px;
+    line-height: 1;
+    color: var(--text-muted);
+}
+.card.athlete-next-workout > .stat-value {
+    line-height: 1.2;
+    color: var(--text-primary);
+}
+.card.athlete-next-workout > .btn {
+    margin-top: auto;
+    flex-shrink: 0;
+}
+@media (hover: hover) and (pointer: fine) {
+    .card.athlete-next-workout:hover {
+        box-shadow: var(--hover-inner-shadow);
+    }
+    .card.athlete-next-workout:hover::before {
+        opacity: var(--hover-intersect-opacity);
+    }
+    .card.athlete-next-workout:hover::after {
+        background-image: var(--workout-pagoda-hover-svg);
+    }
 }
 .card.stat-card.ui-metric {
     box-sizing: border-box;
