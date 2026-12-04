@@ -392,7 +392,7 @@
     /* UI Kit 73:300 — identity card variants */
     --identity-card-reference-width: 358px;
     --identity-card-reference-height: 156px;
-    --workout-card-reference-height: 195px;
+    --workout-card-reference-height: 184px;
     --stat-card-reference-width: 173px;
     --card-value-size: 32px;
     --card-metric-label-size: 14px;
@@ -405,7 +405,7 @@
     --logo-hover-duration: 400ms;
     --logo-hover-easing: ease-out;
     --workout-prototype-default-height: 184px;
-    --workout-prototype-hover-height: 195px;
+    --workout-prototype-hover-height: 184px;
     /* UI Kit 2: solid intersect layers, not radial gradients.
        Figma layer blur radius is source metadata, not a CSS blur equivalence. */
     --hover-vector-color: var(--primary);
@@ -433,7 +433,7 @@
     --metric-hover-svg-top: -100px;
     --workout-hover-svg: url("../assets/images/card-2-hover-intersect.svg");
     --workout-hover-svg-width: 309px;
-    --workout-hover-svg-height: 195px;
+    --workout-hover-svg-height: 184px;
     --workout-hover-svg-left: var(--identity-hover-svg-left);
     --workout-hover-svg-top: 0px;
     --hover-svg-gaussian-std-deviation: 50;
