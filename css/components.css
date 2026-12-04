@@ -1247,9 +1247,9 @@
     box-sizing: border-box;
     min-height: var(--stat-card-height);
     padding: var(--bento-padding);
-    gap: 8px;
+    gap: var(--bento-gap);
     background: var(--surface);
-    border: var(--card-border-width) solid var(--primary);
+    border: 0;
 }
 .ui-metric .stat-value,
 .athlete-next-workout .stat-value {
@@ -1318,23 +1318,40 @@
 }
 .bottom-navigation .nav-item:focus-visible { outline-color: var(--text-primary); outline-offset: -2px; }
 
-/* UI KIT 04.2 — Card 3 only; no layout shift or touch hover. */
+/* UI KIT 2 — Card 3 Metric (140:872 / 140:875). */
 .card.stat-card.ui-metric {
     isolation: isolate;
-    transition: border-color var(--metric-hover-duration) var(--metric-hover-easing);
+    overflow: visible;
+    transition: box-shadow var(--metric-hover-duration) var(--metric-hover-easing);
+}
+.card.stat-card.ui-metric > .stat-value {
+    line-height: 1.2;
+}
+.card.stat-card.ui-metric > .stat-label {
+    line-height: 1;
 }
 .card.stat-card.ui-metric::before {
     content: "";
     position: absolute;
-    inset: calc(-1 * var(--card-border-width));
-    border-radius: inherit;
-    background: var(--metric-hover-gradient) center / 100% 100% no-repeat;
+    top: var(--metric-hover-svg-top);
+    left: calc(-1 * var(--page-padding));
+    right: calc(-1 * var(--page-padding));
+    height: var(--metric-hover-svg-height);
+    background-image: var(--metric-hover-svg);
+    background-repeat: no-repeat;
+    background-size: var(--metric-hover-svg-width) var(--metric-hover-svg-height);
+    /* Preserve the reference right edge and avoid page overflow. */
+    background-position: right calc(var(--page-padding) + var(--stat-card-reference-width) - var(--metric-hover-svg-left) - var(--metric-hover-svg-width)) top 0px;
     opacity: 0;
     pointer-events: none;
     z-index: -1;
     transition: opacity var(--metric-hover-duration) var(--metric-hover-easing);
 }
 @media (hover: hover) and (pointer: fine) {
-    .card.stat-card.ui-metric:hover { border-color: transparent; }
-    .card.stat-card.ui-metric:hover::before { opacity: 1; }
+    .card.stat-card.ui-metric:hover {
+        box-shadow: var(--hover-inner-shadow);
+    }
+    .card.stat-card.ui-metric:hover::before {
+        opacity: var(--hover-intersect-opacity);
+    }
 }
