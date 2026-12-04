@@ -1,9 +1,9 @@
-<svg width="309" height="195" viewBox="0 0 309 195" fill="none" xmlns="http://www.w3.org/2000/svg">
+<svg width="309" height="184" viewBox="0 0 309 184" fill="none" xmlns="http://www.w3.org/2000/svg">
 <g filter="url(#filter0_f_140_1121)">
-<path d="M294.006 0C295.992 0 297.887 0.386009 299.622 1.08691L309.006 33.5059V151.271L246.355 195L170.604 185.965C323.578 157.054 187.274 49.9421 100 0H294.006Z" fill="#C8383A"/>
+<path d="M294.006 0C296 0 297.903 0.389284 299.644 1.0957L309.006 31.6162V142.737L246.355 184L170.604 175.475C323.578 148.194 187.274 47.1248 100 0H294.006Z" fill="#C8383A"/>
 </g>
 <defs>
-<filter id="filter0_f_140_1121" x="0" y="-100" width="409.006" height="395" filterUnits="userSpaceOnUse" color-interpolation-filters="sRGB">
+<filter id="filter0_f_140_1121" x="0" y="-100" width="409.006" height="384" filterUnits="userSpaceOnUse" color-interpolation-filters="sRGB">
 <feFlood flood-opacity="0" result="BackgroundImageFix"/>
 <feBlend mode="normal" in="SourceGraphic" in2="BackgroundImageFix" result="shape"/>
 <feGaussianBlur stdDeviation="50" result="effect1_foregroundBlur_140_1121"/>
