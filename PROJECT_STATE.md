@@ -1,6 +1,6 @@
 # ProtocolX Training — PROJECT STATE
 
-Revision: 1.31 | 2026-12-05
+Revision: 1.32 | 2026-12-05
 Branch: develop/autonomous-mvp (isolated development; main preserved)
 Status: functional MVP priority (owner approved); design preserved, visual synchronization non-blocking; integration and live acceptance PENDING.
 Current preview checkpoint: Chromium smoke PASS in isolated CI; visual and live acceptance still pending.
@@ -226,3 +226,8 @@ Commit b217c3fe73446c7a46bf40bf6d4ea52ac926f180 adds tests/security.test.mjs onl
 ### Both pilot roles linked — 2026-12-05
 - Added the trainer role and the active trainer–athlete relationship in one atomic update to the isolated spreadsheet. Read back both roles and their relationship. No personal identifiers are published here, and the working bot and database were not changed.
 - Pilot API and Telegram launch have not been activated. Next: publish the test screen, configure a distinct named Telegram launch without replacing the existing menu, and verify sign-in for each role.
+
+### Staging frontend published — 2026-12-05
+- Published a separate minimal HTTPS frontend with no production data, no credentials in the shipped assets, and no replacement of the working bot's menu. Public frontend assets load without authentication. URL is shared directly with the owner, not listed here.
+- Checked published HTML and scripts, an anonymous request representing the published origin, and the expected disabled-mode denial. All 11 synthetic backend tests still pass. This does not yet verify the interface inside a live Telegram client.
+- Next: owner registers a distinct named Mini App in BotFather using the prepared URL. The pilot API remains disabled until registration is confirmed; then smoke-test signed Telegram logins for both roles. No changes were made to production data, bot menu or webhook.
