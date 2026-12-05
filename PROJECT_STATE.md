@@ -1,6 +1,6 @@
 # ProtocolX Training — PROJECT STATE
 
-Revision: 1.17 | 2026-12-05
+Revision: 1.18 | 2026-12-05
 Branch: develop/autonomous-mvp (isolated development; main preserved)
 Status: functional MVP priority (owner approved); design preserved, visual synchronization non-blocking; integration and live acceptance PENDING.
 Current preview checkpoint: Chromium smoke PASS in isolated CI; visual and live acceptance still pending.
@@ -161,3 +161,8 @@ Commit b217c3fe73446c7a46bf40bf6d4ea52ac926f180 adds tests/security.test.mjs onl
 - The original workspace could not open the preview before rendering. Moved this smoke check to a standard GitHub-hosted Ubuntu runner, with Chromium and the static HTTP server on the same runner. The configuration is isolated in [ci/protocolx-preview-smoke](https://github.com/kazam901-cell/protocolx-training-miniapp/tree/ci/protocolx-preview-smoke), [workflow commit cca2c66](https://github.com/kazam901-cell/protocolx-training-miniapp/commit/cca2c662ad3fd9091ea60dbb20d01ac7617b084e), based on `932f660`. No application source changes in that branch.
 - [GitHub Actions run 47473351219](https://github.com/kazam901-cell/protocolx-training-miniapp/actions/runs/47473351219), job `145526923884`: SUCCESS. Logs confirm all eight Trainer/Athlete routes passed at both 390px and 1280px (16 route checks), plus Trainer → Athlete → Trainer role switching, styles, local assets, and Tektur loading. The browser test is now confirmed in CI; this supersedes the earlier missing browser smoke result, not visual acceptance.
 - Scope: synthetic data only. No deployment, no database, no live Telegram/API calls, and no main or Figma changes. This is a functional browser smoke check, not pixel parity, a physical iPhone test, production acceptance, or a published link for manual testing.
+
+### Codex handoff preparation — 2026-12-05
+- Added [AGENTS.md](AGENTS.md) on `develop/autonomous-mvp` ([commit dc0633b](https://github.com/kazam901-cell/protocolx-training-miniapp/commit/dc0633b7bfbbcd791d9dc5b1f1040b5b32e76177)). It points Codex to this journal, defines protected systems and test boundaries, and requires verified results to be recorded here. No application behavior changed.
+- First Codex task: run the existing program-validation suite in the prepared environment, then connect a trusted synthetic exercise catalog to the program snapshot validator if the current contract supports it. Add focused regression tests and leave unapproved assignment rules and all live integrations untouched.
+- Codex launch pending: no saved Codex environment including this repository was visible during handoff. No Codex task or browser run was started for this checkpoint.
