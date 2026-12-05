@@ -1,6 +1,6 @@
 # ProtocolX Training — PROJECT STATE
 
-Revision: 1.24 | 2026-12-05
+Revision: 1.25 | 2026-12-05
 Branch: develop/autonomous-mvp (isolated development; main preserved)
 Status: functional MVP priority (owner approved); design preserved, visual synchronization non-blocking; integration and live acceptance PENDING.
 Current preview checkpoint: Chromium smoke PASS in isolated CI; visual and live acceptance still pending.
@@ -195,3 +195,8 @@ Commit b217c3fe73446c7a46bf40bf6d4ea52ac926f180 adds tests/security.test.mjs onl
 - Project documentation identifies the existing bot as @ProtocolXTrainingBot (v0.3.0 last reported, not revalidated live). Confirmed by read-only Drive metadata that the Telegram spreadsheet has a USERS tab; the ProtocolX Test spreadsheet is a separate artifact and is not a target for staging writes. No account records examined and no bot, script or database settings changed.
 - Mini App branch still has its API endpoint unset and disabled. Authentication/session and program-related source checkpoints are present, but not accepted against a real Telegram WebView, Apps Script deployment or isolated transactional program storage.
 - ProtocolX2 browser prototype passed the synthetic first-test checks. That evidence is not a Telegram integration pass. Telegram supports named Mini Apps on a single bot, so an additional bot is not inherently required; preserve the current menu and webhook. Proposed next step: use a distinct named test launch if the owner confirms the bot and staging access, with separate storage and only test identities.
+
+### Isolated Telegram staging package prepared — 2026-12-05
+- Owner confirmed using the existing @ProtocolXTrainingBot for the future distinct named test launch. Created an isolated empty Google Sheets staging database and verified tabs USERS, RELATIONSHIPS and PILOT_STATE. Neither its ID nor credentials are published here.
+- Prepared a private Apps Script and WebView source package (default UI, configuration intentionally disabled). Internal program endpoints authorize the current session, check current trainer and active relationship, persist assignments and completed sets in isolated state, and handle identical retries without duplicate assignments. The first server trial uses preconfigured test relationships rather than real invitations.
+- Node against simulated Apps Script services: 11/11 pass, including signed synthetic session, denial for other athlete/trainer, revocation on paused relationship, and persistence between sessions. Real Apps Script runtime, CORS and Telegram still pending; nothing deployed, no changes to bot menu/webhook or operating database.
