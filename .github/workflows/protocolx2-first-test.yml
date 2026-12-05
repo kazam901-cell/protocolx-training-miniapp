@@ -1,0 +1,114 @@
+name: ProtocolX2 first test
+on:
+  push:
+    branches: [develop/protocolx2-functional]
+    paths: ['pilot-first-test.html', '.github/workflows/protocolx2-first-test.yml']
+
+permissions:
+  contents: read
+
+jobs:
+  scenario:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+      - name: Install Chromium test tooling
+        run: |
+          npm install --prefix "$RUNNER_TEMP/pilot" --no-audit --no-fund --ignore-scripts playwright@1.58.2
+          "$RUNNER_TEMP/pilot/node_modules/.bin/playwright" install --with-deps chromium
+      - name: Test invitation, assignment and completed workout
+        shell: bash
+        run: |
+          dir="$(mktemp -d)"
+          cp pilot-first-test.html "$dir/"
+          export PILOT_DIR="$dir"
+          python3 -m http.server 8765 --bind 127.0.0.1 --directory "$dir" > "$RUNNER_TEMP/pilot-http.log" 2>&1 &
+          server_pid=$!
+          trap 'kill "$server_pid" 2>/dev/null || true' EXIT
+          curl --retry 8 --retry-connrefused --retry-max-time 15 --fail --silent --show-error --output /dev/null http://127.0.0.1:8765/pilot-first-test.html
+          node <<'NODE'
+          const assert = require('node:assert/strict');
+          const { pathToFileURL } = require('node:url');
+          const { chromium } = require(process.env.RUNNER_TEMP + '/pilot/node_modules/playwright');
+          const origin = 'http://127.0.0.1:8765';
+          const routes = [
+            [390, origin + '/pilot-first-test.html', 'local HTTP'],
+            [1280, pathToFileURL(process.env.PILOT_DIR + '/pilot-first-test.html').href, 'downloaded HTML file'],
+          ];
+          (async () => {
+            const browser = await chromium.launch();
+            try {
+              for (const [width, url, label] of routes) {
+                const ctx = await browser.newContext({viewport:{width,height:900},serviceWorkers:'block'});
+                const issues = [];
+                await ctx.route('**/*', req => {
+                  const link = req.request().url();
+                  if (link === url || link === origin + '/favicon.ico') return req.continue();
+                  issues.push('Unexpected request: ' + new URL(link).origin);
+                  return req.abort();
+                });
+                const page = await ctx.newPage();
+                page.setDefaultTimeout(5000);
+                page.on('pageerror', e => issues.push(e.message));
+                const button = name => page.getByRole('button',{name,exact:true});
+                const status = () => page.getByRole('status').innerText();
+                const account = page.getByLabel('Аккаунт',{exact:true});
+                const open = async () => {await page.goto(url);await page.getByRole('heading',{name:'ProtocolX2 — первый тест'}).waitFor();};
+                await open();
+                assert.equal(await button('Создать программу').isVisible(),false);
+                await button('Создать приглашение').click();
+                const invitation = (await page.locator('#invite').innerText()).split(': ')[1];
+                assert.match(invitation,/^[A-Z0-9]{12}$/);
+                await account.selectOption('boris');
+                await page.getByLabel('Код приглашения').fill(invitation);
+                await button('Принять приглашение').click();
+                assert.equal(await status(),'Код недействителен для этого клиента.');
+                await account.selectOption('anna');
+                await page.getByLabel('Код приглашения').fill(invitation);
+                await button('Принять приглашение').click();
+                assert.equal(await status(),'Приглашение принято.');
+                assert.equal(await button('Принять приглашение').isVisible(),false);
+                await account.selectOption('coach');
+                await button('Создать программу').click();
+                await page.getByLabel('Название программы').fill('Дельты и спина');
+                assert.equal(await button('Назначить программу').isEnabled(),false);
+                await page.getByLabel('Упражнение',{exact:true}).selectOption('press');
+                await button('Добавить упражнение').click();
+                await page.getByLabel('Упражнение',{exact:true}).selectOption('row');
+                await button('Добавить упражнение').click();
+                await button('Назначить программу').click();
+                assert.equal(await status(),'Программа назначена и сохранена.');
+                await page.reload();
+                await account.selectOption('anna');
+                assert.equal(await page.locator('#client-program').innerText(),'Дельты и спина');
+                assert.deepEqual(await page.locator('#assigned li').allTextContents(),['Жим гантелей сидя','Тяга гантели в наклоне']);
+                await account.selectOption('boris');
+                assert.equal(await page.locator('#client-program').innerText(),'Программы пока нет.');
+                assert.equal(await page.locator('#assigned li').count(),0);
+                await account.selectOption('anna');
+                await page.getByLabel('Жим гантелей сидя — повторения, 1',{exact:true}).fill('10');
+                await page.getByLabel('Тяга гантели в наклоне — повторения, 2',{exact:true}).fill('12');
+                await button('Завершить тренировку').click();
+                assert.equal(await status(),'Тренировка завершена и сохранена.');
+                assert.equal(await button('Завершить тренировку').isVisible(),false);
+                await page.reload();
+                assert.match(await page.locator('#coach-workout').innerText(),/Жим гантелей сидя × 10, Тяга гантели в наклоне × 12/);
+                await account.selectOption('boris');
+                assert.equal(await page.locator('#client-workout').innerText(),'Завершённой тренировки пока нет.');
+                assert.deepEqual(issues,[]);
+                console.log(width+'px '+label+': invitation, ownership simulation, reload, workout PASS');
+                await ctx.close();
+              }
+              const denied = await browser.newContext();
+              await denied.addInitScript(()=>{ Storage.prototype.setItem = () => { throw Error('Disabled'); }; });
+              const p = await denied.newPage();
+              await p.goto(origin+'/pilot-first-test.html');
+              assert.equal(await p.locator('#storage-warning').isVisible(),true);
+              console.log('Blocked storage shows a warning: PASS');
+              await denied.close();
+            } finally { await browser.close(); }
+          })().catch(e=>{console.error(e);process.exitCode=1;});
+          NODE
