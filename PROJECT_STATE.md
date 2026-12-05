@@ -1,13 +1,13 @@
 # ProtocolX Training — PROJECT STATE
 
-Revision: 1.23 | 2026-12-05
+Revision: 1.24 | 2026-12-05
 Branch: develop/autonomous-mvp (isolated development; main preserved)
 Status: functional MVP priority (owner approved); design preserved, visual synchronization non-blocking; integration and live acceptance PENDING.
 Current preview checkpoint: Chromium smoke PASS in isolated CI; visual and live acceptance still pending.
 
 ### Project map — 2026-12-05
 - **ProtocolX test / Titanium Gold:** separate repository `protocolx-test`. The [latest test deployment](https://github.com/kazam901-cell/protocolx-test/actions/runs/47404273118) completed its publish step. This confirms test deployment, not eligibility for production or a fresh browser acceptance.
-- **ProtocolX Training:** this repository, with the original MVP on `develop/autonomous-mvp`. Trainer/Athlete preview passed the [eight-route Chromium check](https://github.com/kazam901-cell/protocolx-training-miniapp/actions/runs/47404273118); integration and visual acceptance remain open. The scheduled job for this original preview is not a continuous worker and does not advance ProtocolX2.
+- **ProtocolX Training:** this repository, with the original MVP on `develop/autonomous-mvp`. Trainer/Athlete preview passed the [eight-route Chromium check](https://github.com/kazam901-cell/protocolx-training-miniapp/actions/runs/47473351219); integration and visual acceptance remain open. The scheduled job for this original preview is not a continuous worker and does not advance ProtocolX2.
 - **ProtocolX2:** the simplified functional prototype is [a branch of this repository](https://github.com/kazam901-cell/protocolx-training-miniapp/tree/develop/protocolx2-functional), not a new project or a deployment. The [trainer-to-client flow passed](https://github.com/kazam901-cell/protocolx-training-miniapp/actions/runs/47474203910). Prototype assignments reset on reload. Next recommended milestone: persist synthetic assignments and verify that they survive reload. No active ProtocolX2 development run at this checkpoint.
 - **Codex** is a development tool, not a fourth project. Repository instructions exist, but no configured environment including ProtocolX was visible and no Codex run was launched.
 
@@ -190,3 +190,8 @@ Commit b217c3fe73446c7a46bf40bf6d4ea52ac926f180 adds tests/security.test.mjs onl
 - Owner selected the recovered Mini App 1.0 specification as the working baseline and requested standard form controls for the first test. Original requirements file is retained privately; no production design or protected systems were modified.
 - [First-test prototype](https://github.com/kazam901-cell/protocolx-training-miniapp/blob/develop/protocolx2-functional/pilot-first-test.html) on `develop/protocolx2-functional`: targeted synthetic invitation, ordered exercise selection, assignment, reload, workout reps and coach visibility. Data stays in the test browser. Role selection is simulation, not security.
 - [Chromium run 47478162517](https://github.com/kazam901-cell/protocolx-training-miniapp/actions/runs/47478162517) passed at 390px over local HTTP and at 1280px from a downloaded HTML file: wrong-client invitation denied by the simulation, correct invite redeemed, assignment and completed workout survive reload, other simulated client stays empty, disabled storage warns. No live Telegram, Apps Script or Sheets tests; not deployed. Next gate: configure an isolated test bot and Apps Script/Sheets staging with real test identities, server authority and persistence.
+
+### Telegram bot and staging readiness audit — 2026-12-05
+- Project documentation identifies the existing bot as @ProtocolXTrainingBot (v0.3.0 last reported, not revalidated live). Confirmed by read-only Drive metadata that the Telegram spreadsheet has a USERS tab; the ProtocolX Test spreadsheet is a separate artifact and is not a target for staging writes. No account records examined and no bot, script or database settings changed.
+- Mini App branch still has its API endpoint unset and disabled. Authentication/session and program-related source checkpoints are present, but not accepted against a real Telegram WebView, Apps Script deployment or isolated transactional program storage.
+- ProtocolX2 browser prototype passed the synthetic first-test checks. That evidence is not a Telegram integration pass. Telegram supports named Mini Apps on a single bot, so an additional bot is not inherently required; preserve the current menu and webhook. Proposed next step: use a distinct named test launch if the owner confirms the bot and staging access, with separate storage and only test identities.
