@@ -1,6 +1,6 @@
 # ProtocolX Training — PROJECT STATE
 
-Revision: 1.32 | 2026-12-05
+Revision: 1.33 | 2026-12-05
 Branch: develop/autonomous-mvp (isolated development; main preserved)
 Status: functional MVP priority (owner approved); design preserved, visual synchronization non-blocking; integration and live acceptance PENDING.
 Current preview checkpoint: Chromium smoke PASS in isolated CI; visual and live acceptance still pending.
@@ -231,3 +231,8 @@ Commit b217c3fe73446c7a46bf40bf6d4ea52ac926f180 adds tests/security.test.mjs onl
 - Published a separate minimal HTTPS frontend with no production data, no credentials in the shipped assets, and no replacement of the working bot's menu. Public frontend assets load without authentication. URL is shared directly with the owner, not listed here.
 - Checked published HTML and scripts, an anonymous request representing the published origin, and the expected disabled-mode denial. All 11 synthetic backend tests still pass. This does not yet verify the interface inside a live Telegram client.
 - Next: owner registers a distinct named Mini App in BotFather using the prepared URL. The pilot API remains disabled until registration is confirmed; then smoke-test signed Telegram logins for both roles. No changes were made to production data, bot menu or webhook.
+
+### Telegram client blocked the first host — 2026-12-05
+- Owner's screenshot confirms the separate `ProtocolX2 Test` launch opens under the correct bot, but the original static host served a security-block page inside Telegram. The working bot menu, webhook, and database were not changed.
+- Published a replacement HTTPS frontend in a standalone Apps Script project with only HTML rendering and no spreadsheet code or credentials. The separate backend and allowlist are unchanged; the pilot API is still disabled.
+- In a regular browser verified the screen renders, missing Telegram context is detected, and synthetic unsigned context does not create a session. The replacement address still needs to be set in the already-created named Telegram Mini App and smoke-tested in Telegram before enabling the pilot.
