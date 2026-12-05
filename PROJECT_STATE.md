@@ -1,6 +1,6 @@
 # ProtocolX Training — PROJECT STATE
 
-Revision: 1.29 | 2026-12-05
+Revision: 1.30 | 2026-12-05
 Branch: develop/autonomous-mvp (isolated development; main preserved)
 Status: functional MVP priority (owner approved); design preserved, visual synchronization non-blocking; integration and live acceptance PENDING.
 Current preview checkpoint: Chromium smoke PASS in isolated CI; visual and live acceptance still pending.
@@ -219,3 +219,6 @@ Commit b217c3fe73446c7a46bf40bf6d4ea52ac926f180 adds tests/security.test.mjs onl
 - With explicit owner approval, created a separate Apps Script HTTPS deployment reachable without a Google login. Left the private deployment unchanged and kept the pilot API disabled.
 - An anonymous POST with empty Telegram authentication data returned HTTP 200 with only `{"ok":false,"code":"NOT_AVAILABLE"}` and a cross-origin response header. No credentials, participant data, or session were returned. This verifies endpoint reachability and disabled-mode denial, not Telegram WebView integration or enabled-mode access checks.
 - Public-facing Mini App UI and named Telegram launch are not registered yet. Bind only designated staging accounts before enabling server actions. No changes were made to the working bot menu, webhook, or database.
+
+### First pilot participant entered — 2026-12-05
+- Added and read back one athlete role in the isolated account list using the owner-provided Telegram ID; no names, handles, or identifiers are published here. The trainer record and relationship are pending. Nothing was changed in the working bot or its database.
