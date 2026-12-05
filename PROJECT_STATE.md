@@ -1,6 +1,6 @@
 # ProtocolX Training — PROJECT STATE
 
-Revision: 1.28 | 2026-12-05
+Revision: 1.29 | 2026-12-05
 Branch: develop/autonomous-mvp (isolated development; main preserved)
 Status: functional MVP priority (owner approved); design preserved, visual synchronization non-blocking; integration and live acceptance PENDING.
 Current preview checkpoint: Chromium smoke PASS in isolated CI; visual and live acceptance still pending.
@@ -214,3 +214,8 @@ Commit b217c3fe73446c7a46bf40bf6d4ea52ac926f180 adds tests/security.test.mjs onl
 - Owner reported updating the replacement bot credential in both scripts. Re-ran Apps Script diagnostics: both credentials match the required format, the staging table matches, and the pilot API is still disabled. This does not yet verify a Telegram session.
 - Google confirmed version 1 of the staging-only web app, configured with access limited to the owner. The working bot, its current menu, webhook and data store were not changed during deployment.
 - Next: a separate HTTPS frontend and a Telegram-reachable staging endpoint with per-user allowlisting before enabling the pilot; no production launch or end-to-end Telegram verification yet.
+
+### Telegram-reachable staging endpoint — 2026-12-05
+- With explicit owner approval, created a separate Apps Script HTTPS deployment reachable without a Google login. Left the private deployment unchanged and kept the pilot API disabled.
+- An anonymous POST with empty Telegram authentication data returned HTTP 200 with only `{"ok":false,"code":"NOT_AVAILABLE"}` and a cross-origin response header. No credentials, participant data, or session were returned. This verifies endpoint reachability and disabled-mode denial, not Telegram WebView integration or enabled-mode access checks.
+- Public-facing Mini App UI and named Telegram launch are not registered yet. Bind only designated staging accounts before enabling server actions. No changes were made to the working bot menu, webhook, or database.
