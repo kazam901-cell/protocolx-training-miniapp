@@ -20,7 +20,7 @@
 <p id="storage-warning" hidden>Браузер заблокировал сохранение. Данные этого сеанса сбросятся после перезагрузки.</p>
 <section id="coach">
 <h2>Кабинет тренера</h2>
-<label>Клиент <select id="target"><option value="anna">Анна</option><option value="boris">Борис</option></select></label>
+<label for="target">Клиент</label><select id="target"><option value="anna">Анна</option><option value="boris">Борис</option></select>
 <p id="relationship"></p>
 <button type="button" id="issue">Создать приглашение</button>
 <p id="invite" hidden></p>
@@ -28,8 +28,8 @@
 <p id="coach-program"></p>
 <p id="coach-workout"></p>
 <form id="builder" hidden>
-<label>Название программы <input id="title" maxlength="80" required></label>
-<label>Упражнение <select id="exercise"></select></label>
+<label for="title">Название программы</label><input id="title" maxlength="80" required>
+<label for="exercise">Упражнение</label><select id="exercise"></select>
 <button type="button" id="add">Добавить упражнение</button>
 <ol id="draft" aria-label="Упражнения программы"></ol>
 <button type="submit" id="assign" disabled>Назначить программу</button>
@@ -39,7 +39,7 @@
 <section id="athlete" hidden>
 <h2>Кабинет клиента</h2>
 <form id="accept">
-<label>Код приглашения <input id="code" maxlength="12" required autocomplete="off"></label>
+<label for="code">Код приглашения</label><input id="code" maxlength="12" required autocomplete="off">
 <button type="submit">Принять приглашение</button>
 </form>
 <p id="client-program"></p>
@@ -150,7 +150,7 @@ function render(){
     label.textContent=catalog.get(id)+' — повторения, '+(i+1);
     const input=document.createElement('input');input.type='number';input.inputMode='numeric';
     input.required=true;input.min='1';input.max='999';input.step='1';
-    label.append(' ',input);fields.append(label);
+    input.id='reps-'+i;label.htmlFor=input.id;fields.append(label,input);
   });
 }
 for(const [id,n] of catalog)byId('exercise').add(new Option(n,id));
