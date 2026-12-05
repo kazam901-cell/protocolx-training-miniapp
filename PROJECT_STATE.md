@@ -1,6 +1,6 @@
 # ProtocolX Training — PROJECT STATE
 
-Revision: 1.27 | 2026-12-05
+Revision: 1.28 | 2026-12-05
 Branch: develop/autonomous-mvp (isolated development; main preserved)
 Status: functional MVP priority (owner approved); design preserved, visual synchronization non-blocking; integration and live acceptance PENDING.
 Current preview checkpoint: Chromium smoke PASS in isolated CI; visual and live acceptance still pending.
@@ -209,3 +209,8 @@ Commit b217c3fe73446c7a46bf40bf6d4ea52ac926f180 adds tests/security.test.mjs onl
 ### Staging configuration diagnostic — 2026-12-05
 - Google authorization succeeded. Apps Script confirmed that both required secrets are present in the expected format, the staging table matches, and the pilot API is disabled. The diagnostic did not read back or log secret values and did not verify connectivity to Telegram.
 - Before deployment, confirm that the replacement credential is saved in staging as well as in the working bot, and that the working bot still responds. No web deployment, production database changes, menu changes or webhook changes were made.
+
+### Private staging deployment — 2026-12-05
+- Owner reported updating the replacement bot credential in both scripts. Re-ran Apps Script diagnostics: both credentials match the required format, the staging table matches, and the pilot API is still disabled. This does not yet verify a Telegram session.
+- Google confirmed version 1 of the staging-only web app, configured with access limited to the owner. The working bot, its current menu, webhook and data store were not changed during deployment.
+- Next: a separate HTTPS frontend and a Telegram-reachable staging endpoint with per-user allowlisting before enabling the pilot; no production launch or end-to-end Telegram verification yet.
