@@ -1,6 +1,6 @@
 # ProtocolX Training — PROJECT STATE
 
-Revision: 1.34 | 2026-12-05
+Revision: 1.35 | 2026-12-05
 Branch: develop/autonomous-mvp (isolated development; main preserved)
 Status: functional MVP priority (owner approved); design preserved, visual synchronization non-blocking; integration and live acceptance PENDING.
 Current preview checkpoint: Chromium smoke PASS in isolated CI; visual and live acceptance still pending.
@@ -240,3 +240,7 @@ Commit b217c3fe73446c7a46bf40bf6d4ea52ac926f180 adds tests/security.test.mjs onl
 ### Staging pilot enabled for two participants — 2026-12-05
 - Owner reported updating the existing named Mini App URL. Enabled the isolated backend only after verifying the staging marker, exactly two active accounts and their single active trainer–athlete relationship. No credentials were displayed. The working bot menu, webhook and database were not changed.
 - Enabled-mode live HTTPS probes denied empty Telegram authentication data and a request without a valid session, with no records returned. Both real Telegram logins and the assignment-to-completion flow are still pending participant testing.
+
+### Telegram smoke test still blocked — 2026-12-05
+- Owner supplied a screenshot of the named ProtocolX2 app showing the Google Apps Script banner but no rendered interface in Telegram. The earlier browser-only pass did not establish Telegram WebView compatibility. No real login or workout flow was verified.
+- Owner reports the separate existing ProtocolX test works well and prefers its design. Do not mix the two projects or assume the older project has passed the same functional checks. No change to either deployment was made at this checkpoint.
