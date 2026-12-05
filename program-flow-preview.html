@@ -1,0 +1,184 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; connect-src 'none'; form-action 'none'; base-uri 'none'">
+<title>ProtocolX · тестовая программа</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#f3f5f8;color:#182130;font:16px/1.5 system-ui,sans-serif}
+main{width:min(100%,42rem);margin:auto;padding:1rem}
+h1,h2,h3{line-height:1.2}
+section{padding:1rem;background:white;border-radius:.65rem;margin-block:1rem}
+label{display:block;font-weight:600;margin-top:.7rem}
+input,select,button{font:inherit;min-height:44px}
+input,select{width:100%;padding:.4rem;border:1px solid #617089;border-radius:.3rem;color:inherit;background:white}
+button{padding:.35rem .7rem;border:1px solid #314664;border-radius:.3rem;background:#fff;color:#152840;cursor:pointer}
+button[aria-pressed=true],button[type=submit]{background:#15375e;color:white}
+button:disabled{opacity:.55;cursor:not-allowed}
+.row{display:flex;flex-wrap:wrap;gap:.45rem;margin-top:.7rem}
+li{margin-block:.35rem;overflow-wrap:anywhere}
+li button{margin-inline-start:.5rem}
+#status{min-height:1.4em}
+</style>
+</head>
+<body>
+<main>
+<h1>ProtocolX: программы тренировок</h1>
+<p>Только тестовые данные. Назначения хранятся до перезагрузки страницы.</p>
+<div class="row" role="group" aria-label="Тестовая роль">
+  <button type="button" id="trainer-role" aria-pressed="true">Тренер</button>
+  <button type="button" id="client-role" aria-pressed="false">Клиент</button>
+</div>
+<p id="status" role="status" aria-live="polite"></p>
+<section id="trainer-panel" aria-label="Кабинет тренера">
+  <h2>Карточка клиента</h2>
+  <label for="trainer-client">Клиент тренера</label>
+  <select id="trainer-client"></select>
+  <p id="trainer-assignment"></p>
+  <button id="new-program" type="button">Создать программу</button>
+  <form id="program-form" hidden>
+    <h3>Новая программа</h3>
+    <label for="program-name">Название программы</label>
+    <input id="program-name" required maxlength="80" autocomplete="off">
+    <label for="exercise">Упражнение из списка</label>
+    <select id="exercise"></select>
+    <div class="row"><button id="add-exercise" type="button">Добавить упражнение</button></div>
+    <ol id="draft-exercises" aria-label="Упражнения программы"></ol>
+    <div class="row">
+      <button id="assign" type="submit" disabled>Назначить программу</button>
+      <button id="cancel" type="button">Отмена</button>
+    </div>
+  </form>
+</section>
+<section id="client-panel" aria-label="Кабинет клиента" hidden>
+  <h2>Моя программа</h2>
+  <label for="client-identity">Тестовый клиент</label>
+  <select id="client-identity"></select>
+  <p id="client-program-name"></p>
+  <ol id="client-exercises" aria-label="Назначенные упражнения"></ol>
+</section>
+</main>
+<script>
+'use strict';
+const byId = id => document.getElementById(id);
+const clients = [
+  { id: 'demo-anna', name: 'Тестовый клиент Анна' },
+  { id: 'demo-boris', name: 'Тестовый клиент Борис' },
+];
+const catalog = new Map([
+  ['press', 'Жим гантелей сидя'],
+  ['row', 'Тяга гантели в наклоне'],
+  ['leg-press', 'Жим ногами'],
+]);
+const assignments = new Map();
+const draft = [];
+const form = byId('program-form');
+const nameInput = byId('program-name');
+const exercise = byId('exercise');
+const trainerClient = byId('trainer-client');
+const clientIdentity = byId('client-identity');
+const say = text => { byId('status').textContent = text; };
+
+for (const select of [trainerClient, clientIdentity])
+  for (const {id, name} of clients) select.add(new Option(name, id));
+for (const [id, label] of catalog) exercise.add(new Option(label, id));
+
+function renderDraft() {
+  const list = byId('draft-exercises');
+  list.replaceChildren();
+  draft.forEach((id, index) => {
+    const row = document.createElement('li');
+    row.textContent = catalog.get(id);
+    const remove = document.createElement('button');
+    remove.type = 'button';
+    remove.textContent = 'Удалить';
+    remove.setAttribute('aria-label', 'Удалить упражнение ' + (index + 1));
+    remove.addEventListener('click', () => { draft.splice(index, 1); renderDraft(); });
+    row.append(remove);
+    list.append(row);
+  });
+  byId('assign').disabled = !nameInput.value.trim() || !draft.length;
+}
+
+function endDraft() {
+  draft.length = 0;
+  form.reset();
+  form.hidden = true;
+  renderDraft();
+}
+
+function renderAssignments() {
+  const trainerProgram = assignments.get(trainerClient.value);
+  byId('trainer-assignment').textContent = trainerProgram
+    ? 'Назначено: ' + trainerProgram.title : 'Пока нет назначенной программы.';
+  const clientProgram = assignments.get(clientIdentity.value);
+  byId('client-program-name').textContent = clientProgram
+    ? clientProgram.title : 'Пока нет назначенной программы.';
+  const list = byId('client-exercises');
+  list.replaceChildren();
+  for (const id of clientProgram?.exercises ?? []) {
+    const item = document.createElement('li');
+    item.textContent = catalog.get(id);
+    list.append(item);
+  }
+}
+
+function showRole(isTrainer) {
+  byId('trainer-role').setAttribute('aria-pressed', String(isTrainer));
+  byId('client-role').setAttribute('aria-pressed', String(!isTrainer));
+  byId('trainer-panel').hidden = !isTrainer;
+  byId('client-panel').hidden = isTrainer;
+  say('');
+  renderAssignments();
+}
+
+byId('trainer-role').addEventListener('click', () => showRole(true));
+byId('client-role').addEventListener('click', () => showRole(false));
+trainerClient.addEventListener('change', () => {
+  if (!form.hidden) {
+    endDraft();
+    say('Клиент изменён. Неназначенный черновик закрыт.');
+  } else say('');
+  renderAssignments();
+});
+clientIdentity.addEventListener('change', renderAssignments);
+byId('new-program').addEventListener('click', () => {
+  if (form.hidden) endDraft();
+  form.hidden = false;
+  nameInput.focus();
+  say('');
+});
+byId('cancel').addEventListener('click', () => {
+  endDraft();
+  byId('new-program').focus();
+  say('Черновик отменён.');
+});
+nameInput.addEventListener('input', renderDraft);
+byId('add-exercise').addEventListener('click', () => {
+  if (!catalog.has(exercise.value)) return;
+  draft.push(exercise.value);
+  renderDraft();
+  say('Упражнение добавлено.');
+});
+form.addEventListener('submit', event => {
+  event.preventDefault();
+  const title = nameInput.value.trim();
+  if (!title || title.length > 80 || !draft.length || draft.some(id => !catalog.has(id))) {
+    say('Укажи название и добавь хотя бы одно упражнение из списка.');
+    return;
+  }
+  const clientId = trainerClient.value;
+  if (!clients.some(client => client.id === clientId)) return;
+  assignments.set(clientId, { title, exercises: [...draft] });
+  clientIdentity.value = clientId;
+  endDraft();
+  renderAssignments();
+  byId('new-program').focus();
+  say('Программа назначена.');
+});
+renderAssignments();
+</script>
+</body>
+</html>
