@@ -1,6 +1,6 @@
 # ProtocolX Training — PROJECT STATE
 
-Revision: 1.30 | 2026-12-05
+Revision: 1.31 | 2026-12-05
 Branch: develop/autonomous-mvp (isolated development; main preserved)
 Status: functional MVP priority (owner approved); design preserved, visual synchronization non-blocking; integration and live acceptance PENDING.
 Current preview checkpoint: Chromium smoke PASS in isolated CI; visual and live acceptance still pending.
@@ -222,3 +222,7 @@ Commit b217c3fe73446c7a46bf40bf6d4ea52ac926f180 adds tests/security.test.mjs onl
 
 ### First pilot participant entered — 2026-12-05
 - Added and read back one athlete role in the isolated account list using the owner-provided Telegram ID; no names, handles, or identifiers are published here. The trainer record and relationship are pending. Nothing was changed in the working bot or its database.
+
+### Both pilot roles linked — 2026-12-05
+- Added the trainer role and the active trainer–athlete relationship in one atomic update to the isolated spreadsheet. Read back both roles and their relationship. No personal identifiers are published here, and the working bot and database were not changed.
+- Pilot API and Telegram launch have not been activated. Next: publish the test screen, configure a distinct named Telegram launch without replacing the existing menu, and verify sign-in for each role.
