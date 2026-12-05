@@ -1,6 +1,6 @@
 # ProtocolX Training — PROJECT STATE
 
-Revision: 1.25 | 2026-12-05
+Revision: 1.${Number(n)+1} | 2026-12-05
 Branch: develop/autonomous-mvp (isolated development; main preserved)
 Status: functional MVP priority (owner approved); design preserved, visual synchronization non-blocking; integration and live acceptance PENDING.
 Current preview checkpoint: Chromium smoke PASS in isolated CI; visual and live acceptance still pending.
@@ -200,3 +200,8 @@ Commit b217c3fe73446c7a46bf40bf6d4ea52ac926f180 adds tests/security.test.mjs onl
 - Owner confirmed using the existing @ProtocolXTrainingBot for the future distinct named test launch. Created an isolated empty Google Sheets staging database and verified tabs USERS, RELATIONSHIPS and PILOT_STATE. Neither its ID nor credentials are published here.
 - Prepared a private Apps Script and WebView source package (default UI, configuration intentionally disabled). Internal program endpoints authorize the current session, check current trainer and active relationship, persist assignments and completed sets in isolated state, and handle identical retries without duplicate assignments. The first server trial uses preconfigured test relationships rather than real invitations.
 - Node against simulated Apps Script services: 11/11 pass, including signed synthetic session, denial for other athlete/trainer, revocation on paused relationship, and persistence between sessions. Real Apps Script runtime, CORS and Telegram still pending; nothing deployed, no changes to bot menu/webhook or operating database.
+
+### Apps Script staging install — 2026-12-05
+- Created a bound Apps Script project for the separate ProtocolX2 staging sheet; loaded the exact tested server source and verified readback after reloading the editor.
+- Set the staging sheet association and kept the pilot API explicitly disabled. No bot token and no session secret have been entered. No web deployment, Telegram menu change, webhook change or live database access.
+- Next: owner enters secrets privately in Script Properties, then complete a separate staging deployment and test with allowlisted Telegram accounts before changing any public links.
