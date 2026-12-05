@@ -1,9 +1,15 @@
 # ProtocolX Training — PROJECT STATE
 
-Revision: 1.19 | 2026-12-05
+Revision: 1.20 | 2026-12-05
 Branch: develop/autonomous-mvp (isolated development; main preserved)
 Status: functional MVP priority (owner approved); design preserved, visual synchronization non-blocking; integration and live acceptance PENDING.
 Current preview checkpoint: Chromium smoke PASS in isolated CI; visual and live acceptance still pending.
+
+### Project map — 2026-12-05
+- **ProtocolX test / Titanium Gold:** separate repository `protocolx-test`. The [latest test deployment](https://github.com/kazam901-cell/protocolx-test/actions/runs/47404273118) completed its publish step. This confirms test deployment, not eligibility for production or a fresh browser acceptance.
+- **ProtocolX Training:** this repository, with the original MVP on `develop/autonomous-mvp`. Trainer/Athlete preview passed the [eight-route Chromium check](https://github.com/kazam901-cell/protocolx-training-miniapp/actions/runs/47404273118); integration and visual acceptance remain open. The scheduled job for this original preview is not a continuous worker and does not advance ProtocolX2.
+- **ProtocolX2:** the simplified functional prototype is [a branch of this repository](https://github.com/kazam901-cell/protocolx-training-miniapp/tree/develop/protocolx2-functional), not a new project or a deployment. The [trainer-to-client flow passed](https://github.com/kazam901-cell/protocolx-training-miniapp/actions/runs/47474203910). Prototype assignments reset on reload. Next recommended milestone: persist synthetic assignments and verify that they survive reload. No active ProtocolX2 development run at this checkpoint.
+- **Codex** is a development tool, not a fourth project. Repository instructions exist, but no configured environment including ProtocolX was visible and no Codex run was launched.
 
 ## 1. Stable Execution Protocol v1.0
 Approved by project owner. One small stage per turn; minimize connector calls and output; prefer one atomic commit per stage; read back after writing; after interruption inspect current state before retrying; concise reports; update this journal at checkpoints; owner's autonomous-mode instruction supersedes mandatory intermediate approvals; retain isolated commits and readback. Never assume a failed message means a failed write.
