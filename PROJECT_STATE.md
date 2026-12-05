@@ -1,6 +1,6 @@
 # ProtocolX Training — PROJECT STATE
 
-Revision: 1.22 | 2026-12-05
+Revision: 1.23 | 2026-12-05
 Branch: develop/autonomous-mvp (isolated development; main preserved)
 Status: functional MVP priority (owner approved); design preserved, visual synchronization non-blocking; integration and live acceptance PENDING.
 Current preview checkpoint: Chromium smoke PASS in isolated CI; visual and live acceptance still pending.
@@ -185,3 +185,8 @@ Commit b217c3fe73446c7a46bf40bf6d4ea52ac926f180 adds tests/security.test.mjs onl
 ### ProtocolX2 cloud trial result — 2026-12-05
 - The linked cloud task cloned `develop/protocolx2-functional` at `617ec5f` and created local commit `0b8fe0dd3023100626bd9c1d2507123b5c79e241` on `prototype/local-assignments`. This is a local commit in the task environment, not yet pushed, merged or deployed.
 - Reported browser tests passed at 390 × 900 and 1280 × 900: assignment and replacement survive reload, exercise order is preserved, synthetic clients remain separated, invalid stored records are rejected, and blocked storage falls back to in-memory state. Node unit tests: 18/18. GitHub Actions was not rerun and access from the standalone Codex app is still unconfirmed.
+
+### ProtocolX2 first test from restored Mini App requirements — 2026-12-05
+- Owner selected the recovered Mini App 1.0 specification as the working baseline and requested standard form controls for the first test. Original requirements file is retained privately; no production design or protected systems were modified.
+- [First-test prototype](https://github.com/kazam901-cell/protocolx-training-miniapp/blob/develop/protocolx2-functional/pilot-first-test.html) on `develop/protocolx2-functional`: targeted synthetic invitation, ordered exercise selection, assignment, reload, workout reps and coach visibility. Data stays in the test browser. Role selection is simulation, not security.
+- [Chromium run 47478162517](https://github.com/kazam901-cell/protocolx-training-miniapp/actions/runs/47478162517) passed at 390px over local HTTP and at 1280px from a downloaded HTML file: wrong-client invitation denied by the simulation, correct invite redeemed, assignment and completed workout survive reload, other simulated client stays empty, disabled storage warns. No live Telegram, Apps Script or Sheets tests; not deployed. Next gate: configure an isolated test bot and Apps Script/Sheets staging with real test identities, server authority and persistence.
