@@ -1,8 +1,9 @@
 # ProtocolX Training — PROJECT STATE
 
-Revision: 1.16 | 2026-12-05
+Revision: 1.17 | 2026-12-05
 Branch: develop/autonomous-mvp (isolated development; main preserved)
 Status: functional MVP priority (owner approved); design preserved, visual synchronization non-blocking; integration and live acceptance PENDING.
+Current preview checkpoint: Chromium smoke PASS in isolated CI; visual and live acceptance still pending.
 
 ## 1. Stable Execution Protocol v1.0
 Approved by project owner. One small stage per turn; minimize connector calls and output; prefer one atomic commit per stage; read back after writing; after interruption inspect current state before retrying; concise reports; update this journal at checkpoints; owner's autonomous-mode instruction supersedes mandatory intermediate approvals; retain isolated commits and readback. Never assume a failed message means a failed write.
@@ -155,3 +156,8 @@ Commit b217c3fe73446c7a46bf40bf6d4ea52ac926f180 adds tests/security.test.mjs onl
 - c745fd8a293332d14e8df0d4f2a23f5f34a5a182 adds server/training-program.gs (71163b5f3dd3b26891187f69dfb0b172a1ffa7d2). Draft synthetic-only structural validator: ordered sessions and exercise slots, stable IDs, positive revision, explicit catalog-ID references, duplicate and malformed input rejection, defensive deeply frozen snapshots. Different revisions are independent; durable version storage and monotonic revision enforcement are not implemented. Empty draft permitted, no publish semantics. Technical field names and resource bounds provisional; not approved product limits. Synthetic marker is not an authorization boundary.
 - 6dff6ef476064ff37df1fa714851fd04ef0a3ef7 adds tests/training-program.test.mjs (e6c458200ab5fe12bc1c92f2d9fff434b15a48f2). Actual 18/18 checks passed in JavaScript execution environment against the exact authored function, with both module and test source verified identical on remote readback. Node test runner, previous suites and Apps Script runtime not run in this checkpoint.
 - No API wiring, assignment, persistent storage, exercise prescriptions, workout execution or live data changes. Full approved specification remains unrecovered; do not invent training rules. Next isolated step: connect trusted synthetic catalog to program snapshots and define assignment authorization/read contract with existing relationship policy, then persistence and workout lifecycle after specification recovery. Owner prioritizes functional MVP over design. No main, Figma, preview branch, existing DB or production writes.
+
+### Isolated Chromium verification — 2026-12-05
+- The original workspace could not open the preview before rendering. Moved this smoke check to a standard GitHub-hosted Ubuntu runner, with Chromium and the static HTTP server on the same runner. The configuration is isolated in [ci/protocolx-preview-smoke](https://github.com/kazam901-cell/protocolx-training-miniapp/tree/ci/protocolx-preview-smoke), [workflow commit cca2c66](https://github.com/kazam901-cell/protocolx-training-miniapp/commit/cca2c662ad3fd9091ea60dbb20d01ac7617b084e), based on `932f660`. No application source changes in that branch.
+- [GitHub Actions run 47473351219](https://github.com/kazam901-cell/protocolx-training-miniapp/actions/runs/47473351219), job `145526923884`: SUCCESS. Logs confirm all eight Trainer/Athlete routes passed at both 390px and 1280px (16 route checks), plus Trainer → Athlete → Trainer role switching, styles, local assets, and Tektur loading. The browser test is now confirmed in CI; this supersedes the earlier missing browser smoke result, not visual acceptance.
+- Scope: synthetic data only. No deployment, no database, no live Telegram/API calls, and no main or Figma changes. This is a functional browser smoke check, not pixel parity, a physical iPhone test, production acceptance, or a published link for manual testing.
