@@ -1,0 +1,107 @@
+name: ProtocolX2 program flow
+on:
+  push:
+    branches: [develop/protocolx2-functional]
+    paths: ['program-flow-preview.html', '.github/workflows/protocolx2-program-flow.yml']
+
+permissions:
+  contents: read
+
+jobs:
+  preview:
+    name: Trainer assigns a synthetic program
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+      - name: Install Chromium test tooling
+        run: |
+          npm install --prefix "$RUNNER_TEMP/protocolx2" --no-audit --no-fund --ignore-scripts playwright@1.58.2
+          "$RUNNER_TEMP/protocolx2/node_modules/.bin/playwright" install --with-deps chromium
+      - name: Verify the full synthetic program flow
+        shell: bash
+        run: |
+          dir="$(mktemp -d)"
+          cp program-flow-preview.html "$dir/"
+          python3 -m http.server 8765 --bind 127.0.0.1 --directory "$dir" > "$RUNNER_TEMP/protocolx2-http.log" 2>&1 &
+          server_pid=$!
+          trap 'kill "$server_pid" 2>/dev/null || true' EXIT
+          curl --retry 8 --retry-connrefused --retry-max-time 15 --fail --silent --show-error --output /dev/null http://127.0.0.1:8765/program-flow-preview.html
+          node <<'NODE'
+          const assert = require('node:assert/strict');
+          const { chromium } = require(process.env.RUNNER_TEMP + '/protocolx2/node_modules/playwright');
+          const origin = 'http://127.0.0.1:8765';
+          (async () => {
+            const browser = await chromium.launch();
+            try {
+              for (const width of [390, 1280]) {
+                const context = await browser.newContext({ viewport: { width, height: 900 }, serviceWorkers: 'block' });
+                const failures = [];
+                await context.route('**/*', route => {
+                  const url = new URL(route.request().url());
+                  if (url.origin === origin) return route.continue();
+                  failures.push('Unexpected request: ' + url.origin);
+                  return route.abort();
+                });
+                const page = await context.newPage();
+                page.setDefaultTimeout(5000);
+                page.on('pageerror', error => failures.push(error.message));
+                const url = origin + '/program-flow-preview.html';
+                try {
+                  assert.equal((await page.goto(url)).status(), 200);
+                  const role = name => page.getByRole('button', { name, exact: true });
+                  const trainerClient = page.getByLabel('Клиент тренера', { exact: true });
+                  const clientIdentity = page.getByLabel('Тестовый клиент', { exact: true });
+                  const programName = page.getByLabel('Название программы', { exact: true });
+                  const assign = role('Назначить программу');
+                  const add = role('Добавить упражнение');
+
+                  await role('Создать программу').click();
+                  assert.equal(await assign.isEnabled(), false);
+                  await programName.fill('   ');
+                  await add.click();
+                  assert.equal(await assign.isEnabled(), false);
+                  await role('Удалить упражнение 1').click();
+                  assert.equal(await page.locator('#draft-exercises li').count(), 0);
+                  await programName.fill('Черновик Анны');
+                  await trainerClient.selectOption('demo-boris');
+                  assert.equal(await page.locator('#program-form').isVisible(), false);
+                  await trainerClient.selectOption('demo-anna');
+
+                  await role('Создать программу').click();
+                  await programName.fill('Дельты и спина');
+                  assert.equal(await assign.isEnabled(), false);
+                  await page.getByLabel('Упражнение из списка', { exact: true }).selectOption('press');
+                  await add.click();
+                  await page.getByLabel('Упражнение из списка', { exact: true }).selectOption('row');
+                  await add.click();
+                  await assign.click();
+                  assert.equal(await page.getByRole('status').innerText(), 'Программа назначена.');
+                  assert.equal(await page.locator('#trainer-assignment').innerText(), 'Назначено: Дельты и спина');
+
+                  await role('Клиент').click();
+                  assert.equal(await clientIdentity.inputValue(), 'demo-anna');
+                  assert.equal(await page.locator('#client-program-name').innerText(), 'Дельты и спина');
+                  assert.deepEqual(await page.locator('#client-exercises li').allTextContents(), ['Жим гантелей сидя','Тяга гантели в наклоне']);
+                  await clientIdentity.selectOption('demo-boris');
+                  assert.equal(await page.locator('#client-program-name').innerText(), 'Пока нет назначенной программы.');
+                  assert.equal(await page.locator('#client-exercises li').count(), 0);
+                  await clientIdentity.selectOption('demo-anna');
+                  assert.equal(await page.locator('#client-exercises li').count(), 2);
+
+                  await page.reload();
+                  await role('Клиент').click();
+                  assert.equal(await page.locator('#client-program-name').innerText(), 'Пока нет назначенной программы.');
+                  assert.deepEqual(failures, []);
+                  console.log(width + 'px assignment, exercise order, client isolation and reload reset: PASS');
+                } finally {
+                  await context.close();
+                }
+              }
+            } finally {
+              await browser.close();
+            }
+          })().catch(error => { console.error(error); process.exitCode = 1; });
+          NODE
