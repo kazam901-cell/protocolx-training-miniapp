@@ -1,0 +1,206 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; connect-src 'none'; form-action 'none'; base-uri 'none'">
+<title>ProtocolX2 — первый тест</title>
+<style>body{margin:1rem auto;padding:0 1rem;max-width:42rem}label{display:block;margin:.65rem 0}button,input,select{font:inherit;max-width:100%}button{margin:.25rem .25rem .25rem 0}li{margin:.4rem 0;overflow-wrap:anywhere}code{overflow-wrap:anywhere}</style>
+</head>
+<body>
+<main>
+<h1>ProtocolX2 — первый тест</h1>
+<p>Только вымышленные аккаунты. Данные хранятся в этом браузере, не отправляются в Telegram и не синхронизируются между устройствами.</p>
+<fieldset>
+<legend>Тестовая роль</legend>
+<label for="identity">Аккаунт</label>
+<select id="identity"><option value="coach">Тренер</option><option value="anna">Тестовый клиент Анна</option><option value="boris">Тестовый клиент Борис</option></select>
+</fieldset>
+<p id="status" role="status" aria-live="polite"></p>
+<p id="storage-warning" hidden>Браузер заблокировал сохранение. Данные этого сеанса сбросятся после перезагрузки.</p>
+<section id="coach">
+<h2>Кабинет тренера</h2>
+<label>Клиент <select id="target"><option value="anna">Анна</option><option value="boris">Борис</option></select></label>
+<p id="relationship"></p>
+<button type="button" id="issue">Создать приглашение</button>
+<p id="invite" hidden></p>
+<button type="button" id="begin" hidden>Создать программу</button>
+<p id="coach-program"></p>
+<p id="coach-workout"></p>
+<form id="builder" hidden>
+<label>Название программы <input id="title" maxlength="80" required></label>
+<label>Упражнение <select id="exercise"></select></label>
+<button type="button" id="add">Добавить упражнение</button>
+<ol id="draft" aria-label="Упражнения программы"></ol>
+<button type="submit" id="assign" disabled>Назначить программу</button>
+<button type="button" id="cancel">Отмена</button>
+</form>
+</section>
+<section id="athlete" hidden>
+<h2>Кабинет клиента</h2>
+<form id="accept">
+<label>Код приглашения <input id="code" maxlength="12" required autocomplete="off"></label>
+<button type="submit">Принять приглашение</button>
+</form>
+<p id="client-program"></p>
+<ol id="assigned" aria-label="Назначенные упражнения"></ol>
+<form id="workout" hidden>
+<h3>Результаты тренировки</h3>
+<div id="set-rows"></div>
+<button type="submit">Завершить тренировку</button>
+</form>
+<p id="client-workout"></p>
+</section>
+</main>
+<script>
+'use strict';
+const byId = id => document.getElementById(id);
+const catalog = new Map([['press','Жим гантелей сидя'],['row','Тяга гантели в наклоне'],['legs','Жим ногами']]);
+const clients = ['anna','boris'];
+const configKey = 'protocolx2-first-test-v1';
+const empty = () => ({ linked:false, invitation:null, assignment:null, workout:null });
+const initial = () => ({version:1, clients:{anna:empty(), boris:empty()}});
+const nameOk = name => typeof name === 'string' && name.trim() === name && name.length >= 1 && name.length <= 80;
+const codeOk = code => typeof code === 'string' && /^[A-Z0-9]{12}$/.test(code);
+const exercisesOk = ids => Array.isArray(ids) && ids.length > 0 && ids.length <= 20 && ids.every(id => catalog.has(id));
+const validReps = list => Array.isArray(list) && list.every(v => Number.isInteger(v) && v >= 1 && v <= 999);
+function restore(raw) {
+  const clean = initial();
+  if (!raw) return clean;
+  let parsed;
+  try { parsed = JSON.parse(raw); } catch { return clean; }
+  if (parsed?.version !== 1) return clean;
+  for (const id of clients) {
+    const row = parsed.clients?.[id];
+    if (!row || typeof row.linked !== 'boolean') continue;
+    const dest = clean.clients[id];
+    dest.linked = row.linked;
+    if (!dest.linked && codeOk(row.invitation)) dest.invitation = row.invitation;
+    if (dest.linked && nameOk(row.assignment?.title) && exercisesOk(row.assignment?.items)) {
+      dest.assignment = {title:row.assignment.title, items:[...row.assignment.items]};
+      if (validReps(row.workout?.reps) && row.workout.reps.length === dest.assignment.items.length)
+        dest.workout = {reps:[...row.workout.reps]};
+    }
+  }
+  return clean;
+}
+function read() {
+  try {
+    localStorage.setItem(configKey + ':probe','1');
+    localStorage.removeItem(configKey + ':probe');
+    return restore(localStorage.getItem(configKey));
+  } catch {
+    byId('storage-warning').hidden = false;
+    return initial();
+  }
+}
+let state = read();
+let draft = [];
+const identity = byId('identity'), target = byId('target'), builder = byId('builder'), title = byId('title');
+const status = s => {byId('status').textContent = s;};
+const coachRow = () => state.clients[target.value];
+const traineeRow = () => state.clients[identity.value];
+function save() {
+  try {localStorage.setItem(configKey, JSON.stringify(state));return true;}
+  catch {byId('storage-warning').hidden = false;return false;}
+}
+function listInto(element, values) {
+  element.replaceChildren(...values.map(t => {
+    const li = document.createElement('li');li.textContent = t;return li;
+  }));
+}
+function formatWorkout(row) {
+  if (!row.workout) return 'Завершённой тренировки пока нет.';
+  return 'Тренировка завершена: ' + row.assignment.items.map((id,i)=>catalog.get(id)+' × '+row.workout.reps[i]).join(', ') + '.';
+}
+function renderDraft() {
+  const list = byId('draft');list.replaceChildren();
+  draft.forEach((id,i)=>{
+    const row=document.createElement('li');row.textContent=catalog.get(id)+' ';
+    const b=document.createElement('button');b.type='button';b.textContent='Убрать';
+    b.setAttribute('aria-label','Убрать упражнение '+(i+1));
+    b.addEventListener('click',()=>{draft.splice(i,1);renderDraft();});
+    row.append(b);list.append(row);
+  });
+  byId('assign').disabled=!nameOk(title.value.trim())||!exercisesOk(draft);
+}
+function closeBuilder(){draft=[];builder.reset();builder.hidden=true;renderDraft();}
+function render(){
+  const isCoach=identity.value==='coach';
+  byId('coach').hidden=!isCoach;byId('athlete').hidden=isCoach;
+  if(isCoach){
+    const row=coachRow();byId('relationship').textContent=row.linked?'Клиент связан.':'Клиент ещё не принял приглашение.';
+    byId('issue').hidden=row.linked;
+    byId('invite').hidden=!row.invitation;
+    byId('invite').textContent=row.invitation?'Код приглашения: '+row.invitation:'';
+    byId('begin').hidden=!row.linked||Boolean(row.assignment);
+    byId('coach-program').textContent=row.assignment?'Назначено: '+row.assignment.title:'Программы пока нет.';
+    byId('coach-workout').textContent=formatWorkout(row);
+    return;
+  }
+  const row=traineeRow();
+  byId('accept').hidden=row.linked;
+  byId('client-program').textContent=row.assignment?row.assignment.title:'Программы пока нет.';
+  listInto(byId('assigned'),row.assignment?.items.map(id=>catalog.get(id))??[]);
+  byId('workout').hidden=!row.assignment||Boolean(row.workout);
+  byId('client-workout').textContent=formatWorkout(row);
+  const fields=byId('set-rows');fields.replaceChildren();
+  if(row.assignment&&!row.workout)row.assignment.items.forEach((id,i)=>{
+    const label=document.createElement('label');
+    label.textContent=catalog.get(id)+' — повторения, '+(i+1);
+    const input=document.createElement('input');input.type='number';input.inputMode='numeric';
+    input.required=true;input.min='1';input.max='999';input.step='1';
+    label.append(' ',input);fields.append(label);
+  });
+}
+for(const [id,n] of catalog)byId('exercise').add(new Option(n,id));
+identity.addEventListener('change',()=>{closeBuilder();status('');render();});
+target.addEventListener('change',()=>{closeBuilder();status('');render();});
+byId('issue').addEventListener('click',()=>{
+  if(identity.value!=='coach'||coachRow().linked)return;
+  const bytes=new Uint8Array(12);
+  globalThis.crypto.getRandomValues(bytes);
+  const alphabet='ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789';
+  coachRow().invitation=Array.from(bytes,n=>alphabet[n%alphabet.length]).join('');
+  save();render();status('Открой тестовый аккаунт приглашённого клиента и введи код.');
+});
+byId('accept').addEventListener('submit',e=>{
+  e.preventDefault();
+  if(!clients.includes(identity.value))return;
+  const row=traineeRow(), code=byId('code').value.trim().toUpperCase();
+  if(row.linked||!codeOk(code)||row.invitation!==code){status('Код недействителен для этого клиента.');return;}
+  row.linked=true;row.invitation=null;
+  save();byId('code').value='';render();status('Приглашение принято.');
+});
+byId('begin').addEventListener('click',()=>{
+  if(identity.value!=='coach'||!coachRow().linked||coachRow().assignment)return;
+  builder.hidden=false;title.focus();status('');
+});
+byId('cancel').addEventListener('click',()=>{closeBuilder();status('Черновик закрыт.');});
+title.addEventListener('input',renderDraft);
+byId('add').addEventListener('click',()=>{
+  const id=byId('exercise').value;
+  if(!catalog.has(id)||draft.length>=20){status('В одной тестовой программе не больше 20 упражнений.');return;}
+  draft.push(id);renderDraft();
+});
+builder.addEventListener('submit',e=>{
+  e.preventDefault();
+  const t=title.value.trim(), row=coachRow();
+  if(identity.value!=='coach'||!row.linked||row.assignment||!nameOk(t)||!exercisesOk(draft))return;
+  row.assignment={title:t,items:[...draft]};
+  const persisted=save();closeBuilder();render();
+  status(persisted?'Программа назначена и сохранена.':'Программа назначена до перезагрузки.');
+});
+byId('workout').addEventListener('submit',e=>{
+  e.preventDefault();
+  const row=traineeRow();
+  if(!row?.linked||!row.assignment||row.workout)return;
+  const reps=Array.from(byId('set-rows').querySelectorAll('input'),i=>i.valueAsNumber);
+  if(!validReps(reps)||reps.length!==row.assignment.items.length){status('Введи фактические повторения для всех упражнений.');return;}
+  row.workout={reps};const persisted=save();render();
+  status(persisted?'Тренировка завершена и сохранена.':'Тренировка завершена до перезагрузки.');
+});
+identity.value='coach';target.value='anna';render();
+</script>
+</body>
+</html>
