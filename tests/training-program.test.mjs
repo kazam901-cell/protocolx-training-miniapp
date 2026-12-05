@@ -1,0 +1,31 @@
+import test from 'node:test';
+import {readFileSync} from 'node:fs';
+import {runInNewContext} from 'node:vm';
+const ctx={};
+runInNewContext(readFileSync(new URL('../server/training-program.gs',import.meta.url),'utf8'),ctx);
+function registerChecks(validate, check) {
+  const fixture = () => ({environment:'synthetic-only',id:'program_a',revision:1,name:'Тестовая программа',sessions:[{id:'day_a',name:'День А',items:[{id:'slot_a',exerciseId:'squat'},{id:'slot_b',exerciseId:'row'}]}]});
+  const catalog = () => ['squat','row'];
+  const ensure = (condition) => {if(!condition)throw Error('Assertion failed');};
+  const rejects = (fn) => {let failed=false;try{fn()}catch(_){failed=true}ensure(failed)};
+  const invalid = (mutate) => {const f=fixture();mutate(f);rejects(()=>validate(f,catalog()))};
+  check('valid ordered program',()=>{const p=validate(fixture(),catalog());ensure(p.sessions[0].items.map(i=>i.exerciseId).join(',')==='squat,row'&&p.revision===1)});
+  check('empty draft allowed without publish semantics',()=>{const f=fixture();f.sessions=[];ensure(validate(f,catalog()).sessions.length===0)});
+  check('multiple sessions retain order',()=>{const f=fixture();f.sessions.push({id:'day_b',name:'День Б',items:[]});ensure(validate(f,catalog()).sessions.map(s=>s.id).join(',')==='day_a,day_b')});
+  check('same exercise may occupy distinct slots',()=>{const f=fixture();f.sessions[0].items[1].exerciseId='squat';ensure(validate(f,catalog()).sessions[0].items.length===2)});
+  check('unknown exercise rejected',()=>invalid(f=>f.sessions[0].items[0].exerciseId='unknown'));
+  check('duplicate session rejected',()=>invalid(f=>f.sessions.push(f.sessions[0])));
+  check('duplicate slot rejected',()=>invalid(f=>f.sessions[0].items.push(f.sessions[0].items[0])));
+  check('invalid revision rejected',()=>{for(const r of [0,-1,1.5,'1',Infinity,Number.MAX_SAFE_INTEGER+1])invalid(f=>f.revision=r)});
+  check('invalid identifiers rejected',()=>{for(const id of ['','../x','A B',null])invalid(f=>f.id=id)});
+  check('empty name rejected',()=>invalid(f=>f.name='  '));
+  check('production input rejected',()=>invalid(f=>f.environment='production'));
+  check('unexpected fields rejected',()=>{invalid(f=>f.athleteId='201');invalid(f=>f.sessions[0].items[0].weight=20)});
+  check('sparse session and item lists rejected',()=>{invalid(f=>f.sessions.length=2);invalid(f=>f.sessions[0].items.length=3)});
+  check('invalid catalog rejected',()=>{for(const c of [null,['squat','squat'],['squat',null],Array(2)])rejects(()=>validate(fixture(),c))});
+  check('session bound rejected',()=>invalid(f=>f.sessions=Array(1001).fill(f.sessions[0])));
+  check('input mutations do not alter snapshot',()=>{const f=fixture(),p=validate(f,catalog());f.sessions[0].items[0].exerciseId='row';f.name='changed';ensure(p.name==='Тестовая программа'&&p.sessions[0].items[0].exerciseId==='squat')});
+  check('nested snapshot frozen',()=>{const p=validate(fixture(),catalog());ensure([p,p.sessions,p.sessions[0],p.sessions[0].items,p.sessions[0].items[0]].every(Object.isFrozen))});
+  check('new revision does not alter previous snapshot',()=>{const f=fixture(),old=validate(f,catalog());f.revision=2;f.sessions[0].items.reverse();const next=validate(f,catalog());ensure(old.revision===1&&old.sessions[0].items[0].exerciseId==='squat'&&next.revision===2&&next.sessions[0].items[0].exerciseId==='row')});
+}
+registerChecks(ctx.pxTrainingProgramSnapshot,test);
