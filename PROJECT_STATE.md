@@ -1,6 +1,6 @@
 # ProtocolX Training — PROJECT STATE
 
-Revision: 1.21 | 2026-12-05
+Revision: 1.22 | 2026-12-05
 Branch: develop/autonomous-mvp (isolated development; main preserved)
 Status: functional MVP priority (owner approved); design preserved, visual synchronization non-blocking; integration and live acceptance PENDING.
 Current preview checkpoint: Chromium smoke PASS in isolated CI; visual and live acceptance still pending.
@@ -180,4 +180,8 @@ Commit b217c3fe73446c7a46bf40bf6d4ea52ac926f180 adds tests/security.test.mjs onl
 
 ### ProtocolX2 cloud trial — 2026-12-05
 - The owner selected ProtocolX2, not ProtocolX Test. Started an isolated cloud task from the default environment with a request to check out `develop/protocolx2-functional` at `617ec5f`. The task is linked to the existing assistant conversation; no standalone task in the Codex app has been confirmed.
-- Trial scope: persist the synthetic assignment after reload, keep test clients separated, and verify in the browser. No merge, deployment, design change, or live data access. Checkout, changes, and tests are pending at this checkpoint.
+- Trial scope: persist the synthetic assignment after reload, keep test clients separated, and verify in the browser. No merge, deployment, design change, or live data access. See the result below.
+
+### ProtocolX2 cloud trial result — 2026-12-05
+- The linked cloud task cloned `develop/protocolx2-functional` at `617ec5f` and created local commit `0b8fe0dd3023100626bd9c1d2507123b5c79e241` on `prototype/local-assignments`. This is a local commit in the task environment, not yet pushed, merged or deployed.
+- Reported browser tests passed at 390 × 900 and 1280 × 900: assignment and replacement survive reload, exercise order is preserved, synthetic clients remain separated, invalid stored records are rejected, and blocked storage falls back to in-memory state. Node unit tests: 18/18. GitHub Actions was not rerun and access from the standalone Codex app is still unconfirmed.
