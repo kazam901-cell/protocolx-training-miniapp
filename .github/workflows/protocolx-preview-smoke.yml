@@ -1,0 +1,106 @@
+name: ProtocolX preview browser smoke
+
+on:
+  push:
+    branches: [ci/protocolx-preview-smoke]
+    paths: ['.github/workflows/protocolx-preview-smoke.yml']
+
+permissions:
+  contents: read
+
+jobs:
+  preview:
+    name: Eight synthetic screens in Chromium
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - name: Check out isolated preview
+        uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+      - name: Install pinned Chromium test tooling
+        run: |
+          npm install --prefix "$RUNNER_TEMP/protocolx-smoke" --no-audit --no-fund --ignore-scripts playwright@1.58.2
+          "$RUNNER_TEMP/protocolx-smoke/node_modules/.bin/playwright" install --with-deps chromium
+      - name: Serve locally and verify both roles
+        shell: bash
+        run: |
+          python3 -m http.server 8765 --bind 127.0.0.1 > "$RUNNER_TEMP/protocolx-http.log" 2>&1 &
+          server_pid=$!
+          trap 'kill "$server_pid" 2>/dev/null || true' EXIT
+          curl --retry 8 --retry-connrefused --retry-max-time 15 --fail --silent --show-error --output /dev/null http://127.0.0.1:8765/preview.html
+          node <<'NODE'
+          const assert = require('node:assert/strict');
+          const { chromium } = require(process.env.RUNNER_TEMP + '/protocolx-smoke/node_modules/playwright');
+          const origin = 'http://127.0.0.1:8765';
+          const scenarios = [
+            ['Trainer', 'trainer', [['Главная','Кабинет тренера'],['Атлеты','Мои атлеты'],['Программы','Программы'],['Профиль','Мой профиль']]],
+            ['Athlete', 'athlete', [['Главная','КАБИНЕТ АТЛЕТА'],['Тренинг','Мой тренинг'],['Прогресс','Мой прогресс'],['Профиль','Мой профиль']]],
+          ];
+          (async () => {
+            const browser = await chromium.launch();
+            try {
+              for (const width of [390, 1280]) {
+                const context = await browser.newContext({ viewport: { width, height: 900 }, serviceWorkers: 'block' });
+                const failures = [];
+                const resources = new Set();
+                await context.route('**/*', route => {
+                  const url = new URL(route.request().url());
+                  if (url.origin === origin) return route.continue();
+                  failures.push('Unexpected external request: ' + url.origin);
+                  return route.abort();
+                });
+                const page = await context.newPage();
+                page.setDefaultTimeout(5000);
+                page.on('pageerror', error => failures.push(error.message));
+                page.on('console', message => { if (message.type() === 'error') failures.push(message.text()); });
+                page.on('requestfailed', request => failures.push(request.url() + ': ' + request.failure()?.errorText));
+                page.on('response', response => {
+                  const url = new URL(response.url());
+                  if (url.origin !== origin || url.pathname === '/favicon.ico') return;
+                  if (response.ok() || response.status() === 304) resources.add(url.pathname);
+                  else failures.push(url.pathname + ': HTTP ' + response.status());
+                });
+                try {
+                  const response = await page.goto(origin + '/preview.html', { waitUntil: 'load' });
+                  assert.equal(response?.status(), 200);
+                  assert.equal(await page.locator('#status').innerText(), 'Выберите роль.');
+                  for (const [label, role, screens] of scenarios) {
+                    await page.getByRole('button', { name: label, exact: true }).click();
+                    assert.equal(await page.locator('#status').innerText(), 'Тестовая роль: ' + role);
+                    const nav = page.getByRole('navigation', { name: 'Основная навигация' });
+                    assert.deepEqual(await nav.getByRole('button').allTextContents(), screens.map(([item]) => item));
+                    for (const [item, heading] of screens) {
+                      const link = nav.getByRole('button', { name: item, exact: true });
+                      await link.click();
+                      await page.locator('#screen').getByRole('heading', { name: heading, exact: true }).first().waitFor();
+                      assert.equal(await link.getAttribute('aria-current'), 'page');
+                      assert.equal(await nav.locator('[aria-current=page]').count(), 1);
+                      console.log(width + 'px ' + role + ' / ' + item + ': PASS');
+                    }
+                  }
+                  await page.getByRole('button', { name: 'Trainer', exact: true }).click();
+                  assert.equal(await page.locator('#status').innerText(), 'Тестовая роль: trainer');
+                  await page.getByRole('heading', { name: 'Кабинет тренера', exact: true }).waitFor();
+                  const fontLoaded = await page.evaluate(async () => {
+                    const faces = await document.fonts.load('500 24px "Tektur"');
+                    return faces.some(face => face.status === 'loaded');
+                  });
+                  assert.ok(fontLoaded, 'Tektur font did not load');
+                  for (const path of ['/css/theme.css','/css/layout.css','/css/components.css','/js/auth.js','/js/router.js','/js/trainer.js','/js/athlete.js','/js/icons.js','/assets/fonts/tektur/Tektur.ttf','/assets/images/protocolx-background.svg']) {
+                    assert.ok(resources.has(path), 'Missing response: ' + path);
+                  }
+                  assert.deepEqual(failures, []);
+                  console.log(width + 'px role round trip and resources: PASS');
+                } catch (error) {
+                  console.error('Browser diagnostics at ' + width + 'px:', failures);
+                  throw error;
+                } finally {
+                  await context.close();
+                }
+              }
+            } finally {
+              await browser.close();
+            }
+          })().catch(error => { console.error(error); process.exitCode = 1; });
+          NODE
