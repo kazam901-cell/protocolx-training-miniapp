@@ -1,6 +1,6 @@
 # ProtocolX Training — PROJECT STATE
 
-Revision: 1.20 | 2026-12-05
+Revision: 1.21 | 2026-12-05
 Branch: develop/autonomous-mvp (isolated development; main preserved)
 Status: functional MVP priority (owner approved); design preserved, visual synchronization non-blocking; integration and live acceptance PENDING.
 Current preview checkpoint: Chromium smoke PASS in isolated CI; visual and live acceptance still pending.
@@ -177,3 +177,7 @@ Commit b217c3fe73446c7a46bf40bf6d4ea52ac926f180 adds tests/security.test.mjs onl
 - Started the simplified workflow in the same repository on [develop/protocolx2-functional](https://github.com/kazam901-cell/protocolx-training-miniapp/tree/develop/protocolx2-functional). [Prototype commit 4d9586e](https://github.com/kazam901-cell/protocolx-training-miniapp/commit/4d9586ec29afaa4d4bed651c9964b656e5e13440) adds a standalone page: select a synthetic client, create a named program, select and order exercises, assign it, and switch roles to view it.
 - [Browser CI run 47474203910](https://github.com/kazam901-cell/protocolx-training-miniapp/actions/runs/47474203910): SUCCESS. Chromium passed the complete flow at 390px and 1280px, including empty input checks, draft dismissal when changing client, exercise order, synthetic client separation and clearing the in-memory state on reload.
 - This is not a deployed build or production authorization. Data is in memory only. Existing app, main, Figma, Telegram, production API and databases unchanged. Codex was not used for this checkpoint. Next: connect the validated program data model and test persistence with an isolated storage adapter before integrating production systems.
+
+### ProtocolX2 cloud trial — 2026-12-05
+- The owner selected ProtocolX2, not ProtocolX Test. Started an isolated cloud task from the default environment with a request to check out `develop/protocolx2-functional` at `617ec5f`. The task is linked to the existing assistant conversation; no standalone task in the Codex app has been confirmed.
+- Trial scope: persist the synthetic assignment after reload, keep test clients separated, and verify in the browser. No merge, deployment, design change, or live data access. Checkout, changes, and tests are pending at this checkpoint.
