@@ -1,0 +1,422 @@
+/* Local Tektur fallback for offline/Telegram environments */
+@font-face{font-family:'Tektur';src:url('../assets/fonts/tektur/Tektur.ttf') format('truetype');font-weight:400 900;font-style:normal;font-display:swap;}
+@font-face{font-family:'PX Tektur Digits';src:url('../assets/fonts/tektur/Tektur.ttf') format('truetype');font-weight:400 900;font-style:normal;font-display:swap;unicode-range:U+0030-0039;}
+/* ProtocolX typography */
+@import url('https://fonts.googleapis.com/css2?family=Roboto:wght@400;500;600;700&family=Tektur:wght@400;500;600;700&display=swap');
+*{box-sizing:border-box}body{margin:0;background:#111318;color:#eef0f4;font:16px 'PX Tektur Digits',system-ui,sans-serif}main{max-width:680px;margin:auto;padding:20px 14px 80px}h1{font-size:30px;margin:6px 0}p,small{color:#a9afbc}button,input,select{font:inherit;border:1px solid #414653;border-radius:10px;padding:10px;background:#222630;color:#fff}button{cursor:pointer}button.active,.primary{background:#d2edaa;color:#17220d;border-color:#d2edaa;font-weight:700}.tabs,.tools{display:flex;gap:8px;flex-wrap:wrap;margin:15px 0}.tabs button{flex:1}.exercise{background:#1b1e26;border:1px solid #303541;border-radius:16px;padding:15px;margin:12px 0}h3{margin:0 0 5px;font-size:17px}.set{display:grid;grid-template-columns:30px repeat(2,minmax(0,1fr)) 42px;gap:7px;align-items:center;margin-top:8px}.set input{width:100%;min-width:0;padding:9px 5px;text-align:center}.set input[type=checkbox]{width:24px;height:24px;accent-color:#b9e38c}.set.done{opacity:.55}.prev{font-size:12px;color:#a9afbc;margin:3px 0 8px 37px}.bar{height:7px;background:#343947;border-radius:8px;overflow:hidden}.bar div{height:100%;background:#c9eb9e}#timer{font-size:24px;font-variant-numeric:tabular-nums}summary{cursor:pointer}label{color:#bfc5d0;font-size:13px} .head{display:flex;align-items:center;justify-content:space-between;gap:8px} .head input{max-width:155px} .sub{padding-top:12px}.sub strong{font-size:14px} .metrics{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.metric{background:#1b1e26;border:1px solid #303541;border-radius:14px;padding:14px}.metric b{display:block;font-size:23px;margin-top:8px;color:#d2edaa}.analytics-table{width:100%;border-collapse:collapse;font-size:13px}.analytics-table td,.analytics-table th{padding:10px 5px;text-align:left;border-bottom:1px solid #343947}.analytics-table td:not(:first-child){white-space:nowrap}.chart{width:100%;height:auto;display:block}.calendar{display:grid;grid-template-columns:repeat(7,1fr);gap:5px;text-align:center}.calendar button{padding:8px 0;font-size:13px}.calendar span{padding:5px 0;font-size:12px;color:#a9afbc}.analytics-controls select{max-width:100%;width:100%;margin:6px 0}.up{color:#d2edaa}.down{color:#f3a5a5} [hidden]{display:none!important}textarea{font:inherit;width:100%;background:#222630;color:#fff;border:1px solid #414653;border-radius:10px;padding:10px;margin:6px 0} .compact{font-size:13px;padding:7px} .difficulty{display:flex;gap:4px;margin:5px 0 8px 37px;flex-wrap:wrap}.difficulty button{padding:5px 9px;font-size:12px}.library-row{padding:10px 0;border-bottom:1px solid #343947}.sticky-status{position:sticky;bottom:0;background:#111318;padding:10px;z-index:2;border-top:1px solid #343947;font-size:13px} .tools button{flex-grow:1} .progress-nav{text-align:center}.progress-name{flex:1;min-width:0;overflow-wrap:anywhere}.progress-name h3{margin:5px 0}.progress-nav button{min-width:44px;font-size:24px;padding:4px 12px}.progress-pair{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.progress-pair .exercise{margin:0;min-width:0}.progress-pair p{font-size:13px}.progress-pair h3{font-size:15px}.exercise-volume{font-size:13px;margin:10px 0 16px}#progressSwipe{touch-action:pan-y}@media(max-width:480px){.progress-pair{grid-template-columns:1fr}} .set-block{border-top:1px solid #343947;padding:10px 0}.linked{border-left:3px solid #b9e38c;padding:8px;margin:10px 0 0 8px;background:#222630;border-radius:8px}.side-label{display:block;margin:8px 0 0}.side-label.L{color:#8ac5fa}.side-label.R{color:#efb78d}.set-block .head strong{font-size:14px}.set-block>.compact{margin-top:8px}#navLibrary{min-width:110px}.px-owner-group{border:1px solid #414653;border-radius:16px;background:#1b1e26;margin:14px 0;overflow:hidden}.px-owner-group>summary{cursor:pointer;padding:15px;list-style-position:inside}.px-owner-title{font-weight:750;color:#d2edaa}.px-owner-group>summary small{display:block;margin:6px 0 0 18px}.px-owner-body{padding:0 12px 12px}.px-client-card{border:1px solid #353b48;border-left:1px solid #353b48;background:#222630;border-radius:12px;padding:12px;margin:10px 0 10px 12px}.px-client-card h3{margin:0 0 4px}.px-user-actions{display:flex;flex-wrap:wrap;gap:7px;margin-top:10px;align-items:center}.px-user-actions select{max-width:100%;min-width:0}.px-user-archived{border-left-color:#777e8b}.px-archive-group{margin:12px 0 0 12px;color:#a9afbc}.px-archive-group>summary{cursor:pointer;padding:8px 0}.px-link-button{display:inline-flex;align-items:center;text-decoration:none;border:1px solid #414653;border-radius:10px;padding:10px;background:#222630;color:#fff}.px-link-button:focus-visible{outline:2px solid #d2edaa}#linkStatus{min-height:1.4em}#pxAdminSearch input{width:100%;margin-top:7px}body.px-desktop #pxAdminStats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin:20px 0}body.px-desktop #pxUserWorkspace{min-width:0}body.px-desktop #pxUserTools input,body.px-desktop #pxUserTools select{max-width:100%;min-width:0}body.px-desktop #pxUserTools #copyFrom,body.px-desktop #pxUserTools #copyTo{display:block;width:100%;margin:5px 0 12px}body.px-desktop #pxUserTools .tools select{flex:1}body.px-desktop #pxUserTools .exercise{overflow-wrap:anywhere}body.px-desktop #pxWorkspaceHeader p{margin:8px 0}body.px-desktop #pxUserTools #baseUrl{font-size:12px}@media(min-width:1000px){body.px-desktop main{max-width:1680px;padding:24px 32px 60px}body.px-desktop #app:not([hidden]){display:grid;grid-template-columns:220px minmax(0,1fr);grid-template-rows:auto 1fr;gap:24px 32px;align-items:start}body.px-desktop #pxWorkspaceHeader{grid-column:1/-1;padding:20px 24px;border:1px solid #303541;background:#1b1e26;border-radius:16px;display:grid;grid-template-columns:1fr auto;align-items:center}body.px-desktop #pxWorkspaceHeader small{grid-column:1/-1;letter-spacing:1.2px;font-size:12px}body.px-desktop #pxWorkspaceHeader h1{font-size:28px}body.px-desktop #pxWorkspaceNav{grid-column:1;grid-row:2;display:flex;flex-direction:column;position:sticky;top:24px;margin:0;padding:12px;background:#1b1e26;border:1px solid #303541;border-radius:16px;gap:8px}body.px-desktop #pxWorkspaceNav button{text-align:left;flex:none;width:100%;padding:13px 15px}body.px-desktop #app>section:not([hidden]){grid-column:2;grid-row:2;min-width:0}body.px-desktop #app>section>h2{margin-top:0;font-size:26px}body.px-desktop #pxUserWorkspace{display:grid;grid-template-columns:minmax(0,1fr) minmax(280px,340px);gap:20px;align-items:start}body.px-desktop #pxUserTools .exercise:first-child{margin-top:0}body.px-desktop #pxUserTools{position:sticky;top:24px}body.px-desktop #pxDirectory{min-width:0}body.px-desktop #pxAdminSearch{margin-bottom:18px}body.px-desktop .px-owner-group>summary{padding:18px}body.px-desktop .px-client-card{padding:16px;margin-left:20px}body.px-desktop .px-user-actions{gap:8px}body.px-desktop #exercises,body.px-desktop #coachEditor{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;align-items:start}body.px-desktop #exercises>.exercise,body.px-desktop #coachEditor>.exercise{min-width:0;margin:0}body.px-desktop #coachEditor>button{grid-column:1/-1;justify-self:start}body.px-desktop #libList{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}body.px-desktop #analyticsView .metrics{grid-template-columns:repeat(4,minmax(0,1fr))}}@media(min-width:1000px) and (max-width:1250px){body.px-desktop main{padding:20px}body.px-desktop #app:not([hidden]){grid-template-columns:180px minmax(0,1fr);gap:20px}body.px-desktop #pxUserWorkspace{grid-template-columns:1fr}body.px-desktop #pxUserTools{position:static}body.px-desktop #coachEditor{grid-template-columns:1fr}}@media(max-width:600px){body.px-desktop #pxAdminStats{gap:6px}body.px-desktop #pxAdminStats .metric{padding:9px;font-size:12px}body.px-desktop #pxAdminStats .metric b{font-size:19px}}.px-issued-link{border:1px solid #6b8552;border-radius:12px;padding:12px;margin:12px 0;background:#191e19;overflow-wrap:anywhere}.px-issued-link input{display:block;width:100%;min-width:0;font-size:13px;margin:8px 0}.px-issued-link p{font-size:13px;margin:8px 0}.px-issued-link .px-link-button{font-size:13px;padding:7px}.px-issued-link summary{font-size:13px}/* Titanium Gold: all-role palette */
+body{--px-bg:#171717;--px-panel:#292929;--px-side:#202020;--px-accent:#DDB875;--px-on:#18140F;--px-text:#FAFAFA;--px-muted:#D0D0D0;--px-border:#505050;background:var(--px-bg);color:var(--px-text);color-scheme:dark}
+body :is(p,small,label,.prev,.calendar span,.px-archive-group){color:var(--px-muted)}
+body :is(.exercise,.metric,.px-owner-group,#pxWorkspaceHeader,#pxWorkspaceNav){background:var(--px-panel);border-color:var(--px-border)}
+body #pxWorkspaceNav{background:var(--px-side)}
+body #pxWorkspaceHeader small,body .px-owner-title,body .metric b{color:var(--px-accent)}
+body :is(button,input,select,textarea,.px-link-button){background:var(--px-side);color:var(--px-text);border-color:#777}
+body :is(input,textarea)::placeholder{color:#BDBDBD;opacity:1}
+body :is(button.active,button.primary){background:var(--px-accent);color:var(--px-on);border-color:var(--px-accent);font-weight:700}
+body button:not(.primary):not(.active):hover,body .px-link-button:hover{background:#383838;border-color:var(--px-accent)}
+body :is(button.primary,button.active):hover{background:#EAC98F;border-color:#EAC98F}
+body :is(button,input,textarea,select,a,summary):focus-visible{outline:2px solid var(--px-accent);outline-offset:3px}
+body .px-client-card{background:var(--px-side);border-color:var(--px-border);border-left-color:var(--px-border)}
+body .px-user-archived{border-left-color:#999}
+body .px-issued-link{background:#24221E;border-color:#A18450}
+body :is(.library-row,.analytics-table td,.analytics-table th,.set-block,.sticky-status){border-color:var(--px-border)}
+body .sticky-status{background:var(--px-bg)}
+body .bar{background:#505050}body .bar div{background:var(--px-accent)}
+body .linked{background:var(--px-side);border-left-color:var(--px-accent)}
+body .set input[type=checkbox]{accent-color:var(--px-accent)}
+body .up{color:#A8D9A6}body .down{color:#FFB0B0}
+body .compact{font-size:14px;padding:8px 10px}
+body .px-issued-link p,body .px-issued-link .px-link-button{font-size:14px}
+body .set.done{opacity:.78}
+.px-client-shortcuts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin:12px 0}.px-client-shortcuts button:first-child{grid-column:1/-1}.px-client-shortcuts button{text-align:center;min-height:42px;white-space:normal}.px-program-empty{grid-column:1/-1;padding:16px;border:1px dashed #777;border-radius:12px}body.px-desktop #pxAdminSearch{margin-bottom:18px}body:not(.px-desktop) main{max-width:680px}body #coachEditor>button{background:#DDB875;color:#18140F;border-color:#DDB875;font-weight:700;min-height:42px}body #coachEditor input,body #coachEditor select{margin:3px 4px 3px 0}body #coachEditor .library-row button{margin:3px}body #coachEditor .library-row{overflow-wrap:anywhere}/* Program editor: proximity and inline exercise selection */
+body.px-desktop #coachEditor{gap:24px;align-items:start}body #coachEditor .px-coach-day{padding:20px;min-width:0}body #coachEditor .px-day-head{display:grid;gap:12px;padding-bottom:18px;border-bottom:1px solid var(--px-border);margin-bottom:20px}body #coachEditor .px-day-head h3{margin:0;color:var(--px-accent);font-size:18px}body #coachEditor .px-coach-field{display:flex;flex-direction:column;gap:6px;min-width:0;font-size:13px;font-weight:600}body #coachEditor .px-coach-field :is(input,select){width:100%;min-width:0;margin:0;font-weight:400;padding:10px}body #coachEditor .px-exercise-group{border:1px solid var(--px-border);background:var(--px-side);border-radius:12px;padding:14px;margin:0 0 16px}body #coachEditor .px-exercise-group>small{display:block;color:var(--px-accent);margin-bottom:10px}body #coachEditor .px-coach-exercise{display:grid;gap:12px;min-width:0}body #coachEditor .px-coach-exercise+.px-coach-exercise{border-top:1px solid var(--px-border);margin-top:16px;padding-top:16px}body #coachEditor .px-coach-fields{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}body #coachEditor .px-coach-actions{display:flex;gap:8px;flex-wrap:wrap;align-items:center}body #coachEditor .px-coach-actions button{margin:0}body #coachEditor .px-add-exercise{margin-top:20px;border:1px solid #A18450;border-radius:12px;padding:14px}body #coachEditor .px-add-exercise>summary{color:var(--px-accent);font-weight:700}body #coachEditor .px-exercise-picker{display:grid;gap:12px;margin-top:14px}body #coachEditor .px-exercise-picker button:disabled{opacity:.5;cursor:not-allowed}body #coachEditor .px-replace-exercise>summary{font-size:14px;color:var(--px-muted)}body #coachEditor>.primary{margin:8px 0 24px}body #coachView>button.primary{display:block;margin:20px 0 32px;min-height:44px}body #coachView>h2{margin-top:32px}body #coachView>h2:first-child{margin-top:0}@media(min-width:1000px){body.px-desktop #coachEditor{grid-template-columns:1fr}body.px-desktop #coachEditor .px-coach-fields{grid-template-columns:repeat(4,minmax(0,1fr))}}@media(max-width:480px){body #coachEditor .px-coach-day{padding:14px}body #coachEditor .px-exercise-group{padding:12px}}
+/* ProtocolX Amber */
+body{--px-bg:#0B0B0C;--px-panel:#222224;--px-side:#2C2C30;--px-accent:#F2AE57;--px-on:#18140F;--px-text:#F3F3F3;--px-muted:#B8B8BD;--px-border:#434349;background:var(--px-bg);color:var(--px-text)}
+body :is(button.primary,button.active){background:#F2AE57;border-color:#F2AE57;color:#18140F}
+body :is(button.primary,button.active):hover{background:#E39A3D;border-color:#E39A3D;color:#18140F}
+body .px-issued-link{background:#29241D;border-color:#9A713E}
+body #coachEditor>button{background:#F2AE57;color:#18140F;border-color:#F2AE57}
+body #coachEditor .px-add-exercise{border-color:#9A713E}
+body.px-athlete{background:radial-gradient(ellipse at 10% 27%,#67451E 0,transparent 45%),radial-gradient(ellipse at 95% 70%,#513719 0,transparent 42%),#0B0B0C;background-attachment:fixed}
+body.px-athlete main{max-width:480px;padding:24px 16px calc(105px + env(safe-area-inset-bottom))}
+body.px-athlete #pxWorkspaceHeader,body.px-athlete #pxWorkspaceNav{display:none!important}
+#pxAthleteBrand{margin:0 auto 30px;text-align:center;line-height:1;font-family:'PX Tektur Digits',system-ui,sans-serif;font-weight:900;letter-spacing:-1px;font-size:28px}
+#pxAthleteBrand b{color:#F2AE57;font-size:38px;margin-left:2px}#pxAthleteBrand small{display:block;color:#F2AE57;font-size:10px;letter-spacing:3px;margin-top:3px}
+.px-athlete-title{font-size:23px;margin:0 0 8px;letter-spacing:-.4px}#pxGreeting{margin:0 0 16px}
+.px-athlete-card{background:#222224;border:1px solid #303033;border-radius:16px;padding:16px;margin:0 0 14px;box-shadow:0 6px 24px #0005}
+.px-athlete-head{display:flex;align-items:flex-start;gap:12px}.px-athlete-head h3{margin:0;font-size:17px}.px-athlete-info{min-width:0;flex:1}.px-athlete-info small{font-size:11px}.px-athlete-info h3{margin:5px 0}.px-athlete-info p{margin:4px 0;font-size:13px}.px-japan-icon{width:32px;height:32px;color:#F2AE57;flex:none;margin-left:auto}
+.px-avatar{height:64px;width:64px;flex:none;border:1px solid #F2AE57;border-radius:14px;background:#38383A;display:grid;place-items:center;font-size:24px;font-weight:700;color:#F3F3F3}
+.px-athlete-card .primary{display:block;width:100%;margin-top:16px;min-height:48px;border-radius:14px}.px-athlete-card button:disabled{opacity:.55;cursor:not-allowed}
+#pxNextWorkout{font-size:22px;margin:14px 0 6px}#pxNextDetails{font-size:14px;margin:0}
+.px-home-metrics{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.px-home-metric{background:#222224;border:1px solid #303033;border-radius:14px;padding:16px;min-height:100px;display:flex;flex-direction:column;justify-content:space-between;gap:10px}.px-home-metric b{font-size:25px}.px-home-metric small{font-size:13px}
+#pxAthleteNav{position:fixed;z-index:10;bottom:calc(12px + env(safe-area-inset-bottom));left:50%;transform:translateX(-50%);width:calc(100% - 32px);max-width:448px;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:3px;padding:5px;background:#F2AE57;border:1px solid #F2AE57;border-radius:16px;box-shadow:0 4px 24px #0009}
+#pxAthleteNav button{border:0;background:transparent;color:#18140F;border-radius:11px;padding:13px 3px;font-size:12px;min-height:44px}#pxAthleteNav button.active{background:#372615;color:#FFF4E4;font-weight:700}
+body.px-athlete #trainingView .sticky-status{bottom:76px}body.px-athlete #trainingView,body.px-athlete #analyticsView,body.px-athlete #libraryView{min-width:0}
+/* Staff desktop readability: restrained amber, clear type and proximity */
+body.px-desktop{font-size:16px;line-height:1.55;--px-bg:#101011;--px-panel:#222224;--px-side:#2C2C30;--px-text:#F7F7F8;--px-muted:#C7C7CC;--px-border:#4A4A4E;--px-accent:#F2AE57;background:var(--px-bg)}
+body.px-desktop main{width:100%;min-width:0;max-width:1440px;padding:24px clamp(16px,2.5vw,36px) 60px;margin-inline:auto}
+body.px-desktop #app,body.px-desktop #pxUserWorkspace,body.px-desktop #pxUserTools,body.px-desktop #pxDirectory{min-width:0;max-width:100%}
+body.px-desktop #pxWorkspaceHeader,body.px-desktop #pxWorkspaceNav{background:#202022;border-color:var(--px-border)}
+body.px-desktop #pxWorkspaceHeader small{color:#D0D0D5;font-size:13px;font-weight:600;letter-spacing:1px}
+body.px-desktop #account{font-size:15px;overflow-wrap:anywhere}
+body.px-desktop #pxWorkspaceHeader h1{font-size:28px;line-height:1.2}
+body.px-desktop h2{font-size:26px;line-height:1.25;margin:0 0 10px}
+body.px-desktop h3{font-size:19px;line-height:1.35}
+body.px-desktop p{font-size:15px;line-height:1.55}
+body.px-desktop :is(label,small,.prev,.px-archive-group){font-size:14px;line-height:1.45;color:var(--px-muted)}
+body.px-desktop :is(button,input,select,textarea,.px-link-button){font-size:15px;line-height:1.4;padding:11px 14px;max-width:100%;min-width:0;border-color:#626267}
+body.px-desktop :is(button.primary,button.active){background:#F2AE57;border-color:#F2AE57;color:#18140F}
+body.px-desktop :is(button.primary,button.active):hover{background:#E39A3D;border-color:#E39A3D;color:#18140F}
+body.px-desktop :is(.compact,.px-issued-link .px-link-button){font-size:14px;min-height:40px;padding:9px 12px}
+body.px-desktop #pxAdminStats{gap:16px;margin:24px 0 28px}
+body.px-desktop #pxAdminStats .metric{padding:18px 20px}
+body.px-desktop #pxAdminStats .metric b{font-size:30px;font-weight:700;color:var(--px-text);line-height:1.15;margin-top:8px}
+body.px-desktop .px-owner-title{color:var(--px-text);font-size:18px}
+body.px-desktop .px-owner-group{margin:0 0 20px;border-radius:14px}
+body.px-desktop .px-owner-group>summary{padding:20px;line-height:1.4}
+body.px-desktop .px-owner-group>summary small{margin-top:7px;color:var(--px-muted)}
+body.px-desktop .px-owner-body{padding:0 16px 16px}
+body.px-desktop .px-client-card{padding:18px;margin:0 0 14px 8px;border-left-color:var(--px-border);min-width:0}
+body.px-desktop .px-client-card h3{font-size:20px;margin:0 0 4px;color:var(--px-text)}
+body.px-desktop .px-client-shortcuts{display:flex;flex-wrap:wrap;gap:8px;margin:16px 0 12px}
+body.px-desktop .px-client-shortcuts button{flex:0 1 auto;min-height:42px}
+body.px-desktop .px-client-shortcuts button:first-child{padding-inline:18px}
+body.px-desktop .px-user-actions{gap:8px;margin-top:12px}
+body.px-desktop .px-user-actions+.px-user-actions{padding-top:12px;border-top:1px solid var(--px-border)}
+body.px-desktop #pxUserTools .exercise{padding:20px;margin:0 0 16px;border-radius:14px}
+body.px-desktop #pxUserTools h3{margin:0 0 14px}
+body.px-desktop #pxUserTools .tools{gap:8px;margin:12px 0}
+body.px-desktop #pxUserTools .tools select{width:100%;flex:1 1 125px}
+body.px-desktop #pxUserTools #baseUrl{font-size:13px}
+body.px-desktop #pxAdminSearch{margin-bottom:20px}
+body.px-desktop #pxAdminSearch input{margin-top:6px;min-height:44px}
+body.px-desktop #coachEditor .px-coach-field{font-size:14px}
+body.px-desktop #coachEditor .px-day-head h3{color:var(--px-text)}
+body.px-desktop #coachEditor .px-add-exercise>summary{color:#F7F7F8}
+@media(min-width:1000px){body.px-desktop #app:not([hidden]){grid-template-columns:176px minmax(0,1fr);gap:24px;min-width:0}body.px-desktop #pxWorkspaceNav{padding:10px}body.px-desktop #pxWorkspaceNav button{padding:12px 10px;font-size:14px}body.px-desktop #pxUserWorkspace{grid-template-columns:minmax(0,1fr) minmax(260px,310px);gap:24px}body.px-desktop #pxUserTools{top:20px}body.px-desktop #pxWorkspaceHeader{padding:20px 24px;grid-template-columns:minmax(0,1fr) minmax(0,auto)}}
+@media(min-width:1000px) and (max-width:1250px){body.px-desktop #app:not([hidden]){grid-template-columns:154px minmax(0,1fr);gap:20px}body.px-desktop #pxUserWorkspace{grid-template-columns:minmax(0,1fr)}body.px-desktop #pxUserTools{position:static}}
+@media(max-width:999px){body.px-desktop main{max-width:760px}body.px-desktop #pxAdminStats{gap:8px}body.px-desktop #pxAdminStats .metric{padding:12px}body.px-desktop #pxAdminStats .metric b{font-size:26px}}
+@media(max-width:480px){body.px-desktop #pxAdminStats{grid-template-columns:1fr}body.px-desktop #pxAdminStats .metric{display:flex;align-items:center;justify-content:space-between}body.px-desktop #pxAdminStats .metric b{margin:0}body.px-desktop .px-client-shortcuts button{flex:1 1 100%}}
+
+/* Unified amber surface and accessible contrast */
+body :is(button.primary,button.active),body.px-desktop :is(button.primary,button.active),body #coachEditor>button{background:#F2AE57;border-color:#F2AE57;color:#18140F}
+body :is(button.primary,button.active):hover,body.px-desktop :is(button.primary,button.active):hover{background:#E39A3D;border-color:#E39A3D;color:#18140F}
+body.px-desktop{--px-accent:#F2AE57;--px-bg:#0B0B0C;--px-panel:#222224;--px-side:#2C2C30;--px-text:#F3F3F3;--px-muted:#C7C7CC;--px-border:#434349}
+body.px-desktop #pxWorkspaceHeader,body.px-desktop #pxWorkspaceNav{background:#222224}
+body .px-issued-link{border-color:#9A713E;background:#29241D}
+body #coachEditor .px-add-exercise{border-color:#9A713E}
+body :is(button,input,select,textarea,a,summary):focus-visible{outline-color:#F2AE57}
+body.px-athlete{background:radial-gradient(ellipse at 10% 27%,#A56C2A66 0,transparent 48%),radial-gradient(ellipse at 95% 70%,#C9852E44 0,transparent 46%),#0B0B0C;background-attachment:fixed}
+body #pxAthleteNav{background:#F2AE57;border-color:#F2AE57}
+body #pxAthleteNav button{color:#18140F;background:transparent}
+body #pxAthleteNav button.active{background:#372615;color:#FFF4E4}
+body #pxAthleteNav button:hover{background:#E39A3D;color:#18140F}
+body #pxAthleteNav button.active:hover{background:#372615;color:#FFF4E4}
+body #pxAthleteNav button:focus-visible{outline-color:#18140F}
+body.px-athlete .px-athlete-info small{font-size:12px}
+body.px-athlete .px-athlete-info p,body.px-athlete .px-home-metric small{font-size:14px;color:#C7C7CC}
+body.px-athlete .px-athlete-card button:disabled{opacity:1;background:#36363A;border-color:#55555A;color:#C7C7CC}
+/* Original brand and compact mobile staff navigation */
+.px-brand-logo{display:block;width:193px;height:auto;max-width:100%;object-fit:contain}
+.px-login-brand{margin:8px 0 22px}.px-login-brand .px-brand-logo{width:218px}
+#pxAthleteBrand .px-brand-logo{width:230px;margin:auto}
+body.px-desktop #pxWorkspaceHeader .px-staff-brand{grid-column:1/-1;margin-bottom:12px}
+body.px-desktop #pxWorkspaceHeader .px-brand-logo{width:193px}
+.set-block>.head input[type=checkbox]{width:26px;height:26px;padding:0;flex:none;margin:0 6px 0 0;accent-color:#F2AE57}
+.set .px-linked-add{width:100%;min-width:0;padding:5px;height:40px;font-size:20px;line-height:1}
+.set.px-set-unilateral{grid-template-columns:20px repeat(2,minmax(0,1fr)) 26px 36px}
+.set-block .head{margin-bottom:8px}
+@media(max-width:999px){body.px-desktop main{width:100%;max-width:760px;padding:16px 14px 80px}body.px-desktop #pxWorkspaceHeader{padding:16px;border:1px solid var(--px-border);border-radius:14px}body.px-desktop #pxWorkspaceNav{display:flex;flex-wrap:wrap;gap:8px;margin:16px 0;padding:0;background:transparent}body.px-desktop #pxWorkspaceNav button{flex:1 1 125px;width:auto;min-width:0;max-width:100%;font-size:14px;white-space:normal;overflow-wrap:anywhere;padding:10px 6px}body.px-desktop #navLibrary{min-width:0}body.px-desktop #app>section{min-width:0;max-width:100%}body.px-desktop #trainingView .tools button{min-width:0;white-space:normal;flex:1 1 125px}body.px-desktop #trainingView .set{grid-template-columns:20px repeat(2,minmax(0,1fr)) 38px}body.px-desktop #trainingView .set.px-set-unilateral{grid-template-columns:16px repeat(2,minmax(0,1fr)) 24px 32px}body.px-desktop #trainingView .set input{padding:9px 3px;min-width:0}body.px-desktop #trainingView .sticky-status{position:static}body.px-desktop #trainingView .head input{max-width:55%}body.px-desktop #trainingView .prev{margin-left:27px}}
+@media(max-width:380px){.set{grid-template-columns:16px repeat(2,minmax(0,1fr)) 36px}.set.px-set-unilateral{grid-template-columns:14px repeat(2,minmax(0,1fr)) 24px 30px}.set input{padding:8px 2px}.set .px-linked-add{height:36px}}
+/* ProtocolX Amber Minimal: athlete dashboard */
+body.px-athlete{background:#0B0B0C;background-image:none}
+body.px-athlete main{max-width:480px;padding:24px 16px calc(100px + env(safe-area-inset-bottom))}
+#pxAthleteBrand{margin-bottom:26px}
+#homeView .px-athlete-title{font-size:25px;line-height:1.25;font-weight:750;margin:0 0 6px}
+#homeView #pxGreeting{font-size:14px;color:#B8B8BD;margin:0 0 20px}
+#homeView .px-athlete-card{background:linear-gradient(145deg,#272729,#202022);border:1px solid #434349;border-radius:20px;padding:16px;margin:0 0 12px;box-shadow:none}
+#homeView .px-next-card{border-color:#795B36}
+#homeView .px-athlete-card>small{font-size:14px;color:#C7C7CC;display:block;margin-bottom:8px}
+#homeView #pxNextWorkout{font-size:24px;font-weight:750;line-height:1.25;margin:0 0 6px;overflow-wrap:anywhere}
+#homeView #pxNextDetails{font-size:14px;color:#C7C7CC;margin:0}
+#homeView #pxStartWorkout{margin-top:16px;min-height:48px;border-radius:14px;font-size:15px}
+#homeView #pxTrainerName{font-size:21px;margin:0 0 6px}
+#homeView #pxTrainerNote{display:none}
+#homeView #pxContactTrainer{padding:0;border:0;background:transparent;color:#B8B8BD;font-size:13px;text-align:left;opacity:1;cursor:default}
+#homeView .px-home-metrics{gap:12px;margin-bottom:12px}
+#homeView .px-home-metric{background:linear-gradient(145deg,#272729,#202022);border:1px solid #434349;border-radius:20px;padding:16px;min-height:96px;gap:8px}
+#homeView .px-home-metric b{font-size:26px;color:#F2AE57;line-height:1.15}
+#homeView .px-home-metric small{font-size:14px;color:#C7C7CC}
+#homeView .px-recent-head{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:12px}
+#homeView .px-recent-head h3{margin:0;font-size:17px}
+#homeView .px-recent-head button{background:transparent;color:#F2AE57;border:0;padding:7px 0;white-space:nowrap;font-size:13px}
+#homeView .px-recent-row{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:12px 0;font-size:14px;line-height:1.4}
+#homeView .px-recent-row+.px-recent-row{border-top:1px solid #434349}
+#homeView .px-recent-row span{min-width:0;overflow-wrap:anywhere}
+#homeView .px-recent-row strong{color:#F2AE57;white-space:nowrap;font-size:13px;font-weight:600}
+#homeView #pxRecentResults p{font-size:14px;margin:0;color:#B8B8BD}
+body #pxAthleteNav{background:#222224;border:1px solid #434349;border-radius:20px;padding:6px;box-shadow:0 4px 18px #0008;gap:3px}
+body #pxAthleteNav button{background:transparent;color:#C7C7CC;min-height:44px;font-size:12px;border-radius:13px}
+body #pxAthleteNav button.active,body #pxAthleteNav button.active:hover{background:#F2AE57;color:#18140F;font-weight:700}
+body #pxAthleteNav button:not(.active):hover{background:#333336;color:#F3F3F3}
+body #pxAthleteNav button:focus-visible{outline-color:#F2AE57}
+/* Completed exercise: amber state and explicit editing permission */
+#exercises .px-exercise-content{border:0;padding:0;margin:0;min-width:0;width:100%}
+#exercises .px-exercise-complete{background:#30271B;border-color:#A77D47;box-shadow:inset 3px 0 0 #F2AE57}
+#exercises .px-exercise-complete h3{color:#F3F3F3}
+#exercises .px-exercise-state{color:#F2AE57;font-size:14px;font-weight:650;margin:10px 0 6px}
+#exercises .px-exercise-edit{margin:0 0 8px;color:#F2AE57;border-color:#A77D47;background:#29241D}
+#exercises .px-exercise-locked .px-exercise-content button:disabled{opacity:.55;cursor:not-allowed}
+#exercises .px-exercise-locked .px-exercise-content input:disabled{opacity:1;color:#E2E2E2;-webkit-text-fill-color:#E2E2E2;cursor:not-allowed}
+#exercises .px-exercise-locked .set.done{opacity:1}
+#exercises .px-exercise-content:disabled input[type=checkbox]{accent-color:#F2AE57}
+/* ProtocolX Amber Glass — restrained luminous surfaces, all roles */
+body,body.px-desktop,body.px-athlete{--px-bg:#0B0B0C;--px-panel:#141414;--px-side:#19191A;--px-accent:#F2AE57;--px-on:#18140F;--px-text:#F3F3F3;--px-muted:#B8B8BD;--px-border:#343332;background:#0B0B0C;background-image:none;color:var(--px-text);font-family:'PX Tektur Digits',-apple-system,BlinkMacSystemFont,"Segoe UI",system-ui,sans-serif;color-scheme:dark;--px-glass:linear-gradient(155deg,#191919 0%,#121212 58%,#141414 100%);--px-glass-edge:linear-gradient(145deg,#45413D 0%,#292929 38%,#302C27 70%,#635039 100%);--px-glass-shadow:0 6px 22px #0005,0 0 18px #F2AE5707,inset 0 1px 0 #ffffff05}
+body :is(.exercise,.metric,.px-owner-group,.px-client-card,.px-athlete-card,.px-home-metric),body.px-desktop :is(#pxWorkspaceHeader,#pxWorkspaceNav,#pxUserTools .exercise,.px-owner-group),body #homeView :is(.px-athlete-card,.px-home-metric){background:var(--px-glass) padding-box,var(--px-glass-edge) border-box;border:1px solid transparent;border-radius:24px;box-shadow:var(--px-glass-shadow)}
+body #homeView .px-next-card{background:radial-gradient(ellipse at 100% 0%,#F2AE5712,transparent 58%),linear-gradient(155deg,#191919,#121212) padding-box,linear-gradient(145deg,#4A4135,#292929 45%,#80613C) border-box;box-shadow:0 0 26px #F2AE5710,0 6px 24px #0006}
+body .px-owner-group{overflow:visible}
+body .px-client-card{border-left:1px solid var(--px-border)}
+body .px-user-archived{border-left-color:#555}
+body :is(button,input,select,textarea,.px-link-button),body.px-desktop :is(button,input,select,textarea,.px-link-button){background:#19191A;color:var(--px-text);border-color:#3B3936;border-radius:12px}
+body :is(button.primary,button.active),body.px-desktop :is(button.primary,button.active),body #coachEditor>button,body #pxAthleteNav button.active{background:#F2AE57;border-color:#F2AE57;color:#18140F;box-shadow:none}
+body :is(button.primary,button.active):hover,body.px-desktop :is(button.primary,button.active):hover,body #pxAthleteNav button.active:hover{background:#E8A34D;border-color:#E8A34D;color:#18140F}
+body button:not(.primary):not(.active):hover,body .px-link-button:hover{background:#24211E;border-color:#80613C}
+body button:disabled{cursor:not-allowed}
+body #pxAthleteNav{background:#141414f5;border:1px solid #393530;box-shadow:0 8px 26px #0009;border-radius:22px;backdrop-filter:blur(16px)}
+body #pxAthleteNav button:not(.active){background:transparent;color:#B8B8BD}
+body #homeView #pxContactTrainer{background:transparent;border:0;color:#B8B8BD;box-shadow:none}
+body #homeView :is(.px-home-metric b,.px-recent-row strong),body .metric b,body.px-desktop #pxAdminStats .metric b{color:#F2AE57}
+body #homeView .px-recent-head button{background:transparent;border:0;color:#F2AE57}
+body :is(.bar,.calendar button:not(.active)){background:#242424}
+body .bar div{background:#F2AE57;box-shadow:0 0 8px #F2AE5733;border-radius:8px}
+body #analyticsView .up{color:#F2AE57}body #analyticsView .down{color:#F3A5A5}
+body #analyticsView .chart{overflow:visible}
+body #analyticsView .analytics-table th{color:#B8B8BD;font-weight:600}
+body #analyticsView #comparison{overflow-x:auto}
+body #analyticsView .analytics-controls{margin:12px 0}
+body #analyticsView .progress-pair{gap:16px}
+body #analyticsView .metric{min-width:0}
+body #analyticsView .metric b{font-variant-numeric:tabular-nums;overflow-wrap:anywhere}
+body #analyticsView .calendar button.active{background:#F2AE57;color:#18140F;border-color:#F2AE57}
+body #analyticsView .chart [stroke="#F2AE57"]{filter:drop-shadow(0 0 3px #F2AE5733)}
+body .linked,body #coachEditor .px-exercise-group{background:#171717;border-color:#4C4032;border-radius:16px}
+body .side-label.L,body .side-label.R{color:#C7C7CC}
+body .px-issued-link{background:#1B1814;border-color:#60503B}
+body #coachEditor .px-add-exercise{border-color:#60503B}
+body #trainingView .set-block{border-top:1px solid #302E2B;padding:12px 0}
+body #trainingView .set-block>.set,body #trainingView .linked>.set{background:linear-gradient(135deg,#1B1A18,#151515);border:1px solid #302D28;border-radius:16px;padding:8px;gap:7px}
+body #trainingView .set.done{opacity:1;background:radial-gradient(ellipse at 0% 0%,#F2AE5714,transparent 65%),#151515;border-color:#4A3C2B}
+body #trainingView .set input:not([type=checkbox]){background:#101010;border-color:#393530;border-radius:10px;font-variant-numeric:tabular-nums}
+body #trainingView .set input[type=checkbox],body #trainingView .set-block>.head input[type=checkbox]{accent-color:#F2AE57}
+body #trainingView .set .px-linked-add{background:#191919;border-color:#393530;color:#F2AE57}
+body #exercises .px-exercise-complete{background:radial-gradient(ellipse at 100% 0%,#F2AE5717,transparent 60%),linear-gradient(145deg,#201A13,#141311) padding-box,linear-gradient(145deg,#9A7140,#43382B 45%,#80613C) border-box;border:1px solid transparent;box-shadow:0 0 22px #F2AE5714,inset 0 1px 0 #F2AE5710}
+body #exercises .px-exercise-edit{background:#201B15;border-color:#695236;color:#F2AE57}
+body #exercises .px-exercise-locked .px-exercise-content input:disabled{color:#E2E2E2;-webkit-text-fill-color:#E2E2E2}
+body .sticky-status{background:#0B0B0C;border-color:#34302C}
+@media(min-width:1000px){body.px-desktop #analyticsView .metrics{gap:14px}body.px-desktop #analyticsView .analytics-controls{max-width:260px}body.px-desktop #analyticsView .progress-pair{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:480px){body #trainingView .set-block>.set,body #trainingView .linked>.set{padding:5px;gap:4px}body #trainingView .exercise{padding:13px}body #analyticsView .progress-pair{grid-template-columns:1fr}}
+/* Regular-weight buttons and no placeholder marker for bilateral sets */
+body button,body.px-desktop button,body button.active,body button.primary,body.px-desktop button.active,body.px-desktop button.primary,body #coachEditor>button,body #pxAthleteNav button.active,body .px-link-button{font-weight:400!important}
+body #trainingView .set.px-no-side{grid-template-columns:repeat(2,minmax(0,1fr)) 42px}
+body #trainingView .set.px-has-side{grid-template-columns:24px repeat(2,minmax(0,1fr)) 32px}
+body #trainingView .set.px-has-side.px-set-unilateral{grid-template-columns:20px repeat(2,minmax(0,1fr)) 26px 36px}
+@media(max-width:480px){body #trainingView .set.px-no-side{grid-template-columns:repeat(2,minmax(0,1fr)) 36px}body #trainingView .set.px-has-side{grid-template-columns:16px repeat(2,minmax(0,1fr)) 26px}body #trainingView .set.px-has-side.px-set-unilateral{grid-template-columns:14px repeat(2,minmax(0,1fr)) 24px 30px}}
+body #trainingView .set.px-no-side+.prev,body.px-desktop #trainingView .set.px-no-side+.prev{margin-left:0}
+/* Heading and body font roles */
+body,body.px-desktop,body.px-athlete{font-family:'PX Tektur Digits','Roboto',Arial,sans-serif}
+body :is(h1,h2,h3,h4,h5,h6,.px-owner-title,.px-athlete-title),body.px-desktop :is(h1,h2,h3,.px-owner-title){font-family:'PX Tektur Digits','Tektur','Roboto',Arial,sans-serif;letter-spacing:0;font-weight:600}
+body :is(button,input,select,textarea,.px-link-button){font-family:'PX Tektur Digits','Roboto',Arial,sans-serif}
+body button,body.px-desktop button,body .px-link-button{font-weight:400!important}
+/* Directory spacing and consistent centered button labels */
+body .px-owner-group,body.px-desktop .px-owner-group{margin:0 0 20px}
+body .px-owner-group>summary,body.px-desktop .px-owner-group>summary{padding:18px 20px}
+body .px-owner-body,body.px-desktop .px-owner-body{display:flex;flex-direction:column;gap:14px;padding:0 16px 18px}
+body .px-owner-body>.px-user-actions{margin:0;padding:0 0 14px;border-bottom:1px solid var(--px-border)}
+body .px-owner-body>.px-client-card,body.px-desktop .px-owner-body>.px-client-card{margin:0;padding:16px}
+body .px-client-card .px-user-actions{margin-top:12px;gap:8px}
+body .px-archive-group{margin:0;padding-top:6px}
+body .px-archive-group>.px-client-card,body.px-desktop .px-archive-group>.px-client-card{margin:10px 0 0;padding:16px}
+body button,body.px-desktop button,body.px-desktop #pxWorkspaceNav button,body .px-link-button{display:inline-flex;align-items:center;justify-content:center;text-align:center;line-height:1.35;white-space:normal;font-weight:400!important}
+body button[hidden]{display:none!important}
+body .px-user-actions button,body .px-client-shortcuts button,body .px-link-button{min-height:44px;padding:10px 14px}
+@media(max-width:480px){body .px-owner-group>summary,body.px-desktop .px-owner-group>summary{padding:14px}body .px-owner-body,body.px-desktop .px-owner-body{padding:0 12px 14px;gap:12px}body .px-owner-body>.px-client-card,body.px-desktop .px-owner-body>.px-client-card{padding:12px}body .px-owner-body>.px-user-actions{gap:8px;padding-bottom:12px}body .px-user-actions button{flex:1 1 auto}}
+
+
+
+/* ProtocolX Amber Glow background — restrained CSS-only ambient light */
+body,body.px-desktop,body.px-athlete{background-color:#0B0B0C;background-image:radial-gradient(ellipse at 98% 0%,rgba(128,81,34,.24) 0%,rgba(128,81,34,.08) 30%,transparent 62%),radial-gradient(ellipse at 0% 100%,rgba(114,72,31,.13) 0%,transparent 55%);background-repeat:no-repeat;background-size:100% 100%;background-attachment:fixed;min-height:100vh}
+@media(max-width:999px){body,body.px-desktop,body.px-athlete{background-image:radial-gradient(ellipse at 100% 0%,rgba(128,81,34,.22),transparent 58%),radial-gradient(ellipse at 0% 100%,rgba(114,72,31,.11),transparent 48%);background-attachment:scroll;background-size:100% 100vh}}
+/* No external image, animation, or changes to existing Amber Glass surfaces. */
+
+/* Athlete records and compact analytics */
+body #homeView button.px-records-link{position:relative;display:flex;flex-direction:column;align-items:flex-start;justify-content:space-between;text-align:left;width:100%;min-width:0;padding:16px;border:1px solid #695236;color:var(--px-text);background:var(--px-glass);border-radius:24px}
+body #homeView button.px-records-link:hover{border-color:var(--px-accent);background:linear-gradient(145deg,#211C16,#141414)}
+body #homeView button.px-records-link>span{position:absolute;right:14px;top:15px;color:var(--px-accent);font-size:23px;line-height:1}
+body #homeView button.px-records-link small{padding-right:7px}
+#recordsView .px-records-head{margin:0 0 20px}#recordsView h2{margin:0 0 8px}#recordsView .px-records-count{color:var(--px-accent);font-size:16px;margin:20px 0 16px}#recordsView .px-records-search{display:grid;gap:6px;margin-bottom:16px}#recordsView .px-records-search input{width:100%;min-height:44px}#recordsView .px-record-item{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:16px;margin:0 0 12px;min-width:0}#recordsView .px-record-item>div{min-width:0}#recordsView .px-record-item h3{margin:0 0 6px;overflow-wrap:anywhere;font-size:16px}#recordsView .px-record-item>strong{color:var(--px-accent);font-size:20px;white-space:nowrap}#recordsView #pxRecordsStatus{font-size:13px;margin:0 0 12px}#recordsView #pxRecordsStatus:empty{display:none}
+body #analyticsView #metrics{grid-template-columns:repeat(2,minmax(0,1fr))}body #analyticsView #metrics>.metric:last-child{grid-column:1/-1}@media(min-width:1000px){body.px-desktop #analyticsView #metrics{grid-template-columns:repeat(3,minmax(0,1fr))}body.px-desktop #analyticsView #metrics>.metric:last-child{grid-column:auto}}
+
+/* Athlete Stats v1.1 — independent indices, no aggregate score */
+body #homeView .px-stats-home{padding:16px;margin:0 0 12px}.px-stats-header{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:16px}.px-stats-header h3{margin:0;color:var(--px-text);font-size:17px}.px-stats-header>span{font-size:12px;color:var(--px-muted)}.px-stats-mini{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:5px}.px-stats-cell{display:flex;flex-direction:column;align-items:center;gap:6px;min-width:0;padding:9px 2px;background:#19191A;border:1px solid #393530;border-radius:10px}.px-stats-cell>b{font-size:12px;color:#F2AE57}.px-stats-cell>strong{font-size:20px;font-variant-numeric:tabular-nums}.px-stats-cell>small{font-size:10px;color:var(--px-muted)}body #homeView .px-stats-open{width:100%;margin-top:14px;min-height:44px;border-color:#695236;color:#F2AE57}.px-stats-radar{padding:12px;margin:16px 0}.px-stats-radar svg{width:100%;height:auto;max-height:300px;display:block}.px-stats-radar p{font-size:12px;text-align:center;margin:0 0 8px}.px-stats-detail{padding:16px;margin:0 0 12px}.px-stats-detail-title{display:flex;align-items:center;justify-content:space-between;gap:12px}.px-stats-detail-title h3{margin:0;font-size:16px}.px-stats-detail-title strong{color:#F2AE57;font-size:22px}.px-stats-detail>small{display:block;color:var(--px-muted);margin-top:6px}.px-stats-detail p{font-size:13px;margin:8px 0 0}.px-stats-disclaimer{font-size:12px;line-height:1.5}
+
+/* Athlete characteristics and measurements */
+body #homeView .px-stats-mini{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}.px-stats-cell{align-items:flex-start;padding:12px;gap:6px}.px-stats-cell:last-child{grid-column:1/-1}.px-stats-cell>b{font-size:13px;font-weight:600;overflow-wrap:anywhere}.px-stats-cell>small{font-size:12px}.px-measure-card{padding:16px;margin:16px 0}.px-measure-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin:16px 0}.px-measure-grid label{display:flex;flex-direction:column;gap:6px;min-width:0}.px-measure-grid :is(input,select){width:100%;min-width:0;min-height:44px}.px-measure-grid label:has(#pxMeasureMethod){grid-column:1/-1}.px-measure-card>button{width:100%;min-height:44px}.px-measure-entry{padding:12px 0;border-bottom:1px solid var(--px-border)}.px-measure-entry:last-child{border-bottom:0}.px-measure-entry p{margin:5px 0}.px-measure-entry strong{color:var(--px-accent)}#pxMeasurementStatus{min-height:1.4em}body.px-desktop #measurementsView .px-measure-grid{grid-template-columns:repeat(3,minmax(0,1fr))}
+
+/* Personal records: lighter typography */
+body #recordsView .px-record-item h3{font-weight:400;font-size:16px}
+body #recordsView .px-record-item>strong{font-family:'PX Tektur Digits','Tektur','Roboto',Arial,sans-serif;font-weight:500;font-size:20px}
+body #recordsView .px-record-item small{font-weight:400}
+
+/* Exercise progress navigation: arrows aligned to exercise title */
+body #analyticsView .progress-nav>.head{display:grid;grid-template-columns:44px minmax(0,1fr) 44px;grid-template-rows:auto auto;column-gap:12px;row-gap:2px;align-items:center;margin:0}
+body #analyticsView .progress-nav .progress-name{display:contents}
+body #analyticsView .progress-nav #exercisePosition{grid-column:2;grid-row:1;text-align:center;line-height:1.3}
+body #analyticsView .progress-nav #exerciseName{grid-column:2;grid-row:2;margin:0;text-align:center;overflow-wrap:anywhere;min-width:0}
+body #analyticsView .progress-nav>.head>button{grid-row:2;align-self:center;justify-self:center;width:44px;min-width:44px;min-height:44px;padding:4px}
+body #analyticsView .progress-nav>.head>button:first-child{grid-column:1}
+body #analyticsView .progress-nav>.head>button:last-child{grid-column:3}
+
+/* Home characteristics: shared radar, no duplicate numeric tiles */
+body #homeView .px-stats-home.px-stats-radar{padding:16px;margin:0 0 12px}.px-stats-home-title{margin:0 0 4px;font-size:17px;font-weight:400}body #homeView button.px-home-radar-button{display:block;width:100%;padding:0;margin:0;border:0;border-radius:12px;background:transparent;color:inherit;box-shadow:none}body #homeView button.px-home-radar-button:hover{background:transparent}body #homeView button.px-home-radar-button:focus-visible{outline:2px solid var(--px-accent);outline-offset:3px}#pxHomeStatsRadar{display:block;width:100%}#pxHomeStatsRadar svg{display:block;width:100%;height:auto;max-height:300px}body #homeView .px-stats-home.px-stats-radar>p{margin:8px 0 0;line-height:1.4;font-size:12px;text-align:center}
+
+/* Program-based characteristics, optional per-set metadata */
+body #trainingView .px-set-stats{margin:5px 0 9px;padding:8px 10px;border:1px solid #393530;border-radius:10px;font-size:12px}body #trainingView .px-set-stats>summary{color:var(--px-muted);cursor:pointer}body #trainingView .px-set-stats-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin:12px 0}body #trainingView .px-set-stats-grid label{display:grid;gap:5px;min-width:0}body #trainingView .px-set-stats-grid label:last-child{grid-column:1/-1}body #trainingView .px-set-stats-grid :is(input,select){width:100%;min-width:0;font-size:13px}#statsView .px-stat-exercise{display:flex;align-items:center;justify-content:space-between;gap:10px;border-top:1px solid var(--px-border);padding:10px 0;font-size:13px}#statsView .px-stat-exercise:first-of-type{margin-top:12px}#statsView .px-stat-exercise>strong{color:var(--px-accent);white-space:nowrap;font-weight:500}
+
+/* Staff preview of the athlete workspace: same layout, no credential rotation */
+#pxAthletePreviewBar:not([hidden]){display:flex;flex-direction:column;gap:8px;margin:0 0 16px;padding:12px;border:1px solid #695236;border-radius:12px;font-size:13px;color:var(--px-accent)}#pxAthletePreviewBar button{min-height:40px}body.px-athlete-preview #trainingView #finishBtn,body.px-athlete-preview #trainingView button[onclick="flush()"],body.px-athlete-preview #trainingView button[onclick="backup()"]{display:none!important}body.px-athlete-preview #trainingView #exercises,body.px-athlete-preview #measurementsView .px-measure-card[inert]{pointer-events:none}body.px-athlete-preview #trainingView #exercises .px-exercise-edit,body.px-athlete-preview #trainingView #exercises .tools,body.px-athlete-preview #trainingView #exercises .px-linked-add{display:none!important}
+
+/* Deletion is deliberately separated from primary account actions. */
+body .px-user-actions .px-user-delete{color:#E8A19A;border-color:#69413D;background:transparent}body .px-user-actions .px-user-delete:hover{background:#402622;border-color:#A95E54}
+
+/* Numeric glyphs in Tektur across all roles; preserve text families and weights. */
+@font-face{font-family:'PX Tektur Digits';src:url('https://cdn.jsdelivr.net/fontsource/fonts/tektur:vf@latest/latin-wght-normal.woff2') format('woff2');font-style:normal;font-weight:400 900;font-display:swap;unicode-range:U+0030-0039;}
+body input[type=date]::-webkit-datetime-edit,body input[type=time]::-webkit-datetime-edit{font-family:'PX Tektur Digits','Roboto',Arial,sans-serif}
+body svg text{font-family:'PX Tektur Digits','Roboto',Arial,sans-serif}
+
+/* Client cards have a uniform neutral left edge, without an accent stripe. */
+body .px-client-card,body.px-desktop .px-client-card{border-left:1px solid var(--px-border)}
+
+/* Always-visible set metadata; one full-width replacement control per planned set. */
+body #trainingView .px-set-stats-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin:10px 0 8px}body #trainingView .px-set-stats-grid label:last-child{grid-column:auto}body #trainingView .px-set-stats-grid label>span{font-size:12px;color:var(--px-muted)}body #trainingView .px-set-replace{display:block;width:100%;margin:0 0 8px;min-height:40px;color:var(--px-accent);border-color:#695236;background:#151515}
+
+/* Athlete profile — Amber Glass, mobile-first */
+body #profileView .px-profile-identity{display:flex;align-items:center;gap:14px;padding:16px}
+body #profileView .px-profile-avatar{flex:0 0 64px;height:64px;border-radius:50%;display:grid;place-items:center;background:#29231D;border:1px solid #695236;color:var(--px-accent)}
+body #profileView .px-profile-avatar svg{width:34px;height:34px}
+body #profileView .px-profile-identity-text{flex:1;min-width:0}
+body #profileView .px-profile-identity-text h2{margin:0 0 4px;overflow-wrap:anywhere;font-size:22px}
+body #profileView .px-profile-identity-text p{margin:6px 0 0;color:var(--px-accent);font-size:13px}
+body #profileView .px-profile-edit{padding:9px;min-width:38px;min-height:38px;align-self:flex-start;border-radius:10px;background:transparent}
+body #profileView .px-profile-edit svg{width:18px;height:18px}
+body #profileView .px-profile-heading{font-size:15px;margin:18px 0 10px}
+body #profileView .px-profile-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-bottom:14px}
+body #profileView .px-profile-grid .px-home-metric{padding:14px;min-height:94px;border-radius:18px;gap:8px}
+body #profileView .px-profile-grid b{font-size:21px;font-weight:500;line-height:1.2;color:var(--px-accent);overflow-wrap:anywhere;font-family:'PX Tektur Digits','Roboto',Arial,sans-serif}
+body #profileView .px-profile-goal h3{margin:8px 0;font-size:18px}
+body #profileView .px-profile-goal p{margin:4px 0 12px;font-size:13px}
+body #profileView .px-profile-goal-track{height:5px;border-radius:8px;background:#343332;margin:12px 0 8px}
+body #profileView .px-profile-goal>small:last-child{font-size:11px}
+body #profileView .px-profile-menu{padding:4px 14px}
+body #profileView .px-profile-menu-item{display:flex;align-items:center;gap:12px;width:100%;text-align:left;border:0;border-bottom:1px solid var(--px-border);border-radius:0;padding:14px 0;background:transparent;min-height:48px;color:var(--px-text);font-size:14px}
+body #profileView .px-profile-menu-item[hidden],body #profileView .px-profile-edit[hidden],body #profileView #pxProfileForm[hidden]{display:none!important}
+body #profileView .px-profile-menu-item:last-child{border-bottom:0}
+body #profileView .px-profile-menu-item svg{width:20px;height:20px;flex-shrink:0;color:var(--px-accent)}
+body #profileView .px-profile-menu-item>span:nth-child(2){flex:1}
+body #profileView .px-profile-chevron{font-size:24px;color:var(--px-muted);line-height:1}
+body #profileView .px-profile-refresh{width:100%;min-height:44px}
+body #profileView #pxProfileForm>button:not(.primary){width:100%;margin-top:8px}
+body #profileView #pxProfileForm .px-measure-grid{grid-template-columns:1fr}
+
+/* ProtocolX Nutrition — isolated mobile diary and staff controls */
+body #pxAthleteNav{grid-template-columns:repeat(5,minmax(0,1fr));gap:2px}
+body #pxAthleteNav button{font-size:clamp(10px,2.8vw,12px);padding:10px 1px}
+body #nutritionView .px-n-date{display:grid;grid-template-columns:42px minmax(0,1fr) 42px;gap:8px;margin:12px 0}
+body #nutritionView .px-n-date input{width:100%;min-width:0;text-align:center}
+body #nutritionView .px-n-summary{display:flex;align-items:center;gap:16px;margin-bottom:18px}
+body #nutritionView .px-n-summary h3{margin:8px 0;color:var(--px-accent)}
+body #nutritionView .px-n-ring{--px-n-angle:0deg;display:grid;place-items:center;flex:0 0 106px;height:106px;border-radius:50%;background:conic-gradient(var(--px-accent) var(--px-n-angle),#393530 0)}
+body #nutritionView .px-n-ring>div{background:#151515;width:94px;height:94px;border-radius:50%;display:grid;align-content:center;justify-items:center;gap:4px}
+body #nutritionView .px-n-ring strong{font-family:'Tektur','Roboto',sans-serif;font-size:25px;color:var(--px-accent)}
+body #nutritionView .px-n-macro{margin:12px 0;display:grid;gap:5px}
+body #nutritionView .px-n-macro-line,body #nutritionView .px-n-row{display:flex;align-items:center;justify-content:space-between;gap:8px;font-size:13px}
+body #nutritionView .px-n-track{height:5px;border-radius:6px;background:#393530;overflow:hidden}
+body #nutritionView .px-n-track>span{display:block;height:100%;border-radius:6px;background:var(--px-accent)}
+body #nutritionView .px-n-ok{color:#8FB69C}body #nutritionView .px-n-under{color:#F2AE57}body #nutritionView .px-n-over{color:#E8A19A}
+body #nutritionView .px-n-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin:12px 0}
+body #nutritionView label{display:grid;gap:5px;min-width:0;font-size:12px;color:var(--px-muted)}
+body #nutritionView .px-n-wide{grid-column:1/-1}
+body #nutritionView :is(input,textarea,select){width:100%;min-width:0}
+body #nutritionView .px-n-full{width:100%;margin-bottom:14px;min-height:44px}
+body #nutritionView .px-n-search{margin-top:12px}
+body #nutritionView .px-n-food,body #nutritionView .px-n-result,body #nutritionView .px-n-weekrow{display:flex;align-items:center;gap:10px;padding:10px 0;border-top:1px solid var(--px-border)}
+body #nutritionView .px-n-food>div,body #nutritionView .px-n-result>div,body #nutritionView .px-n-weekrow>div{flex:1;min-width:0;overflow-wrap:anywhere}
+body #nutritionView .px-n-food small,body #nutritionView .px-n-result small,body #nutritionView .px-n-weekrow small{display:block;margin-top:4px;font-size:11px}
+body #nutritionView .px-n-weekrow>strong{font-size:14px;white-space:nowrap}
+body #nutritionView .px-n-meal-head{display:flex;align-items:center;justify-content:space-between;gap:8px}
+body #nutritionView .px-n-meal-head h3{margin:0}
+body #nutritionView .px-n-meal-head + .px-n-food{margin-top:10px}
+body #nutritionView .px-n-food>button{align-self:flex-start;margin-top:0}
+body #nutritionView a{color:var(--px-accent)}
+body #nutritionView [hidden]{display:none!important}
+body #nutritionView button:disabled{opacity:.55}
+body #nutritionView textarea{min-height:80px;resize:vertical}
+body.px-desktop #nutritionView{max-width:760px}
+
+body #nutritionView #pxNSearchStatus{overflow-wrap:anywhere;font-size:13px;line-height:1.45}
+/* Use the readable text font throughout the product picker, including numbers. */
+body #nutritionView #pxNAddForm,body #nutritionView #pxNAddForm :is(h3,button,input,select,textarea,strong,small){font-family:'Roboto',Arial,sans-serif}
+body #nutritionView #pxNSearchResults .px-n-result{gap:12px;padding:12px 0}
+body #nutritionView #pxNSearchResults .px-n-result strong{display:block;font-size:16px;font-weight:400;line-height:1.3}
+body #nutritionView .px-n-food>div>strong,body #nutritionView #pxNFoodName{font-weight:400}
+body #nutritionView #pxNSearchResults .px-n-result small{font-size:13px;line-height:1.4;color:#D0CDCA}
+body #nutritionView #pxNSearchResults .px-n-result small:last-child{font-size:12px;color:#B8B8BD}
+body #nutritionView #pxNSearchResults .px-n-result button{flex:none;min-height:44px;font-size:14px}
+body #nutritionView .px-n-meal-head h3,body #nutritionView #pxNMeal option{font-family:'Roboto',Arial,sans-serif}
+body #nutritionView #pxNMeal{min-height:44px;padding-inline-start:13px;border-color:#805f37;background-color:#2b2117;color:#f8deb4;font-family:'Roboto',Arial,sans-serif;font-weight:400}
+body #nutritionView #pxNMeal:focus-visible{outline:2px solid var(--px-accent);outline-offset:2px}
+body #nutritionView #pxNMeal option{background-color:#211b16;color:var(--px-text)}
+
+body #nutritionView .px-n-ring{margin-top:14px}
+body #nutritionView .px-n-ring>div{gap:2px}
+body #nutritionView #pxNOnline{display:block;margin:14px 0 18px;min-height:44px}
+body #nutritionView #pxNManualOpen{display:block;margin-top:12px;min-height:44px}
+body #nutritionView #pxNPieceHint{margin-top:8px;white-space:normal;text-align:left}
+body #nutritionView .px-n-sources{margin:8px 0 20px;color:var(--px-muted);font:13px/1.5 'Roboto',Arial,sans-serif}
+body #nutritionView .px-n-sources summary{cursor:pointer}
+body #nutritionView .px-n-sources small{display:block;margin-top:8px;font-size:12px}
+@media(max-width:600px){body #nutritionView #pxNOnline{margin-top:16px;margin-bottom:20px}}
+body #login #manualLogin:not([hidden])+ #retryLogin:not([hidden]){margin-top:12px}
+/* Consistent inset for every native single-select, including dynamic editors. */
+body select:not([multiple]){-webkit-appearance:none;appearance:none;padding-inline-end:36px!important;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16' fill='none'%3E%3Cpath d='M4 6l4 4 4-4' stroke='%23F2AE57' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E")!important;background-position:right 12px center!important;background-size:16px 16px!important;background-repeat:no-repeat!important}
+@media(forced-colors:active){body select:not([multiple]){-webkit-appearance:menulist;appearance:auto;padding-inline-end:12px!important;background-image:none!important}}
+#pxNPieceHint{display:block;color:var(--px-muted)}
+#pxNPieceHint[hidden],#pxNFormError:empty{display:none}
+#pxNFormError{color:#ffb8a3;margin:8px 0;font:14px/1.4 'Roboto',Arial,sans-serif}
+body #nutritionView .px-n-food>.px-n-food-actions{display:flex;align-self:flex-start;justify-content:flex-end;flex:0 0 auto;gap:6px;flex-wrap:wrap;max-width:48%}body #nutritionView .px-n-food-actions button{margin:0;min-height:44px;padding-inline:8px}body #nutritionView #pxNSearchPanel[hidden]{display:none}
+#pxNFormProgress:empty{display:none}
+
+/* Compact athlete workout */
+body #trainingView #exercises .exercise{padding:10px 12px}
+body #trainingView .px-exercise-heading{margin:0}
+body #trainingView .px-exercise-toggle{width:100%;margin:0;min-height:44px;background:transparent;border:0;text-align:left;display:grid;grid-template-columns:1fr auto;column-gap:8px;align-items:center;padding:2px 0;color:inherit}
+body #trainingView .px-exercise-toggle>span:first-child{grid-column:1;font-size:16px;overflow-wrap:anywhere}
+body #trainingView .px-exercise-toggle>small{grid-column:1;font-weight:400}
+body #trainingView .px-exercise-toggle::after{content:'›';grid-column:2;grid-row:1 / span 2;color:var(--px-accent);font:22px Roboto,sans-serif}
+body #trainingView .px-exercise-toggle[aria-expanded=true]::after{transform:rotate(90deg)}
+body #trainingView #exercises .px-exercise-state{grid-column:1;margin:2px 0 0;font:500 12px Roboto,sans-serif}
+body #trainingView #exercises [hidden]{display:none!important}
+body #trainingView .px-exercise-body{margin-top:8px}
+body #trainingView .px-exercise-tools>summary{cursor:pointer;color:var(--px-accent);font:500 13px Roboto,sans-serif;min-height:44px;display:list-item;padding:12px 0}
+body #trainingView .px-exercise-tools .tools{display:grid;grid-template-columns:repeat(auto-fit,minmax(120px,1fr));gap:6px;margin:0 0 8px}
+body #trainingView .px-exercise-tools .tools button{min-width:0!important;min-height:40px;margin:0;padding:6px;white-space:normal;font-size:12px}
+body #trainingView #exercises .set.px-no-side{grid-template-columns:repeat(2,minmax(0,1fr))}
+body #trainingView #exercises .set.px-has-side{grid-template-columns:20px repeat(2,minmax(0,1fr))}
+body #trainingView #exercises .set.done{opacity:1;border-color:#695236}
+body #trainingView #exercises .head .px-linked-add{margin:0 0 0 auto;min-width:40px;min-height:40px;padding:4px 8px;line-height:1;font-size:18px}
+body #trainingView #exercises .set-block.px-set-complete{border-color:#695236;background:rgba(242,174,87,.05)}
+body #trainingView #exercises .px-set-toggle{flex:1;min-width:0;min-height:40px;margin:0;padding:2px 4px;background:transparent;border:0;color:inherit;text-align:left;display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+body #trainingView #exercises .px-set-toggle::after{content:'›';margin-left:auto;color:var(--px-accent);font:18px Roboto,sans-serif}
+body #trainingView #exercises .px-set-toggle[aria-expanded=true]::after{transform:rotate(90deg)}
+body #trainingView #exercises .px-set-summary{color:#b8bec9;font:400 13px Roboto,sans-serif}
+body #trainingView #exercises .px-set-body{margin-top:6px}
+
+.px-import-panel{grid-column:1/-1;min-width:0}.px-import-panel textarea{display:block;width:100%;margin:12px 0;resize:vertical}.px-import-panel li{overflow-wrap:anywhere}.px-import-panel .px-coach-actions{margin-top:8px}#coachEditor .px-coach-fields textarea{width:100%;min-width:0;resize:vertical}

@@ -1,8 +1,8 @@
 # ProtocolX Training — PROJECT STATE
 
-Revision: 1.2 | 2026-12-04
+Revision: 1.3 | 2026-12-09
 Branch: main
-Status: CORAL RED card and background implementation complete at source level; LOGO & ICON INTEGRATION — SOURCE AUDIT next; integration and visual acceptance PENDING.
+Status: PROTOCOLX-TEST WEB PORT (Amber Glass UI + full frontend functionality + Telegram WebApp/localStorage adapter) implemented and browser-verified (PASS on 127.0.0.1:8080 at 390x844); next: HTTPS domain/VPS API + Telegram & VK Mini Apps platform adapter.
 
 ## 1. Stable Execution Protocol v1.0
 Approved by project owner. One small stage per turn; minimize connector calls and output; prefer one atomic commit per stage; read back after writing; after interruption inspect current state before retrying; concise reports; update this journal at checkpoints; await owner PASS before next stage. Never assume a failed message means a failed write.
@@ -76,11 +76,21 @@ All commits below concern css/components.css only; historical stages recorded fr
 - BACKGROUND ACTIVATION SOURCE VERIFICATION: owner-approved PASS. Prior read-only verification of five files confirmed asset/token references, source cascade, fallback, scroll settings and component source integrity (components.css 1ab7cd056668727cd96e9b5246c85331f3717e44; index.html eb78ed9e90fb37a1a971978964c2339aab29cd75). Calculated image heights for shell widths 320/360/375/390/414/430/600px: 685.13/770.77/802.88/835.00/886.38/920.64/1284.62px respectively (height = width * 835 / 390). Calculations are not browser measurements.
 - BACKGROUND BROWSER VERIFICATION and FIGMA VISUAL PARITY: PENDING. No new browser run in verification stage. Previously supplied ZIP is pinned to 7397a1e, before activation; previously reported administrative navigation restriction remains unresolved. Test actual asset loading, scaling, scroll, long pages, fallback on load failure, safe areas, cards and sticky navigation in an authorized environment. No deployment or production access authorized. Retain legacy token until final verification.
 
+### PROTOCOLX-TEST WEB PORT checkpoint (2026-12-09)
+- Owner decision: use `protocolx-test` web version (visuals + functionality) as the basis and port it into `protocolx-training-miniapp` for Telegram.
+- Ported [index.html](index.html), [css/protocolx-web.css](css/protocolx-web.css) (Amber Glass UI + local `Tektur.ttf` `@font-face`), and [js/protocolx-web.js](js/protocolx-web.js).
+- Added Telegram Mini App initialization (`Telegram.WebApp.ready/expand/setHeaderColor/setBackgroundColor`, `initDataUnsafe.user`) and `pxLocalRpc` (`localStorage` key `pxMiniAppLocalState:v1`) fallback replacing `google.script.run` / `google.script.url` when running outside Google Apps Script.
+- Fixed `.exercise[data-exercise-prefix]` selector in `pxOpenNextIncomplete()` and `updateExerciseLocks()` so nested `.set-block` elements are not matched during initial render, and guarded `.contains(...)` calls.
+- Verified:
+  - `node --check js/protocolx-web.js` PASS; all `google.script` references guarded in `rpc()` and `connect()`.
+  - Browser verification on `http://127.0.0.1:8080/` (`390x844` mobile viewport): PASS — Athlete Home (Amber Glass theme, brand logo, radar, metrics, next workout) and all 5 `#pxAthleteNav` tabs (`Главная`, `Тренинг`, `Питание`, `Прогресс`, `Профиль`) rendered and switched with 0 console/page errors.
+- Architectural direction noted with owner: move off Google Apps Script to a single HTTPS domain/VPS JSON API + single shared frontend with a thin platform auth/init adapter supporting Telegram Mini App, VK Mini Apps (`vk-bridge`), and desktop Web.
+
 ## 5. Next stages
-1. LOGO & ICON INTEGRATION — SOURCE AUDIT (read-only, await owner approval before edits): use current Figma UI Kit 2 sources; owner catalog edits protected; inventory existing original assets, usage, missing states, Roboto availability and licenses.
-2. Logo/icon implementation only after owner approves audit and scope.
-3. Card/component and background integration in an authorized browser environment, using actual source and original assets; verify open checks listed above. Visual acceptance PENDING.
-4. Confirm HTTPS hosting, Telegram connection, auth/API, role access, invites and trainer-athlete links, integration tests, deployment 0.4.0. These are not marked complete.
+1. Deploy static frontend on HTTPS domain (or free HTTPS host) and wire `rpc()` to a unified VPS JSON API (replacing `pxLocalRpc` local-only storage) with Telegram `initData` verification.
+2. Verify end-to-end Telegram Mini App flow (`@ProtocolXTrainingBot`: trainer assigns program -> athlete logs workout -> trainer views progress).
+3. Add VK Mini Apps platform adapter (`vk-bridge` + launch params signature verification on backend) sharing the same frontend, API, and user database.
+4. Legacy UI Kit 2 / Coral Red CSS/JS files (`css/theme.css`, `css/layout.css`, `css/components.css`, `js/app.js`, etc.) remain in repository for reference until final cleanup is approved.
 Athlete statistics: STR, END, MUS, DSC, BW; no XP/levels/forecast; actual history, VOL as separate history metric. Detailed approved specification remains authoritative.
 
 ## 6. Recovery
