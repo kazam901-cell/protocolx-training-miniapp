@@ -460,3 +460,39 @@ body #coachView .px-custom-row{display:grid;grid-template-columns:repeat(2,minma
 body #coachView .px-custom-exercise :is(input,select,textarea){width:100%;min-width:0;margin:0}
 body #coachView .px-custom-exercise>button{width:100%;min-height:44px;margin-top:2px}
 @media(max-width:420px){body #coachView .px-custom-row{grid-template-columns:1fr}}
+
+/* Global spacing & mobile containment across all views */
+html,body{overflow-x:hidden}
+main{width:100%;max-width:100%}
+body #login{display:grid;gap:12px;padding:20px;margin:12px 0}
+body #login .px-login-brand{margin:0}
+body #login #loginStatus{margin:0;line-height:1.45}
+body #login #manualLogin:not([hidden]){display:grid;gap:10px}
+body #login #manualLogin input{margin:0!important;width:100%}
+body #login button{width:100%;min-height:44px;margin:0!important}
+body.px-desktop #app{min-width:0;max-width:100%}
+body.px-desktop #app>section{min-width:0;max-width:100%}
+body.px-desktop #pxWorkspaceHeader{display:grid;gap:8px;padding:16px;margin-bottom:14px}
+body.px-desktop #pxWorkspaceHeader h1,body.px-desktop #pxWorkspaceHeader p{margin:0}
+body.px-desktop #pxWorkspaceNav{gap:8px;margin:0 0 16px}
+body :is(#libraryView,#coachView,#usersView,#trainingView,#analyticsView)>h2{margin:0 0 10px}
+body :is(#libraryView,#coachView,#usersView,#trainingView,#analyticsView)>p{margin:0 0 14px}
+body #libraryView .tools,body #trainingView .tools,body #usersView .tools{gap:10px;margin:12px 0}
+body #libraryView #libSearch{margin-bottom:4px}
+body #libraryView .library-row{display:grid;gap:8px;padding:14px 0}
+body #libraryView .library-row h3{margin:0}
+body #coachView #coachEditor{display:grid;gap:14px;margin:14px 0 20px}
+body #coachView #coachEditor .px-coach-day{margin:0}
+body #coachView #coachEditor .px-coach-actions{gap:8px;margin:8px 0}
+body #coachView #coachEditor .px-add-exercise,body #coachView #coachEditor .px-replace-exercise{margin-top:12px}
+body #usersView #pxUserTools .exercise{display:grid;gap:10px;padding:16px}
+body #usersView #pxUserTools .exercise h3{margin:0}
+body #usersView #pxUserTools :is(input,select,button){width:100%;min-width:0;margin:0}
+body #usersView #pxAdminStats{margin:14px 0}
+body #usersView #pxAdminSearch{margin:14px 0}
+body #usersView #pxAdminSearch input{margin-top:8px}
+body #trainingView #tabs{gap:8px;margin:12px 0}
+body #trainingView #date{min-height:44px}
+body #trainingView #progress{margin:10px 0 6px}
+body #trainingView .bar{margin-bottom:12px}
+body #trainingView #history{display:grid;gap:8px;margin-top:10px}

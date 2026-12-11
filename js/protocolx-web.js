@@ -27,7 +27,16 @@ function pxInitTelegram() {
 const pxTelegramApp = pxInitTelegram();
 
 function pxGetTelegramInitData() {
-  return (pxTelegramApp && typeof pxTelegramApp.initData === 'string') ? pxTelegramApp.initData : '';
+  const tg = (window.Telegram && window.Telegram.WebApp) || pxTelegramApp;
+  if (tg && typeof tg.initData === 'string' && tg.initData.trim()) return tg.initData;
+  try {
+    const h = window.location.hash.replace(/^#/, '');
+    const fromHash = new URLSearchParams(h).get('tgWebAppData');
+    if (fromHash) return fromHash;
+    const fromSearch = new URLSearchParams(window.location.search).get('tgWebAppData');
+    if (fromSearch) return fromSearch;
+  } catch (e) {}
+  return '';
 }
 
 function pxUseRemoteApi() {
