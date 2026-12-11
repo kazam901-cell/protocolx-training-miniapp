@@ -455,6 +455,143 @@ body #trainingView .px-standalone-card .px-exercise-picker button:disabled{opaci
 body.px-athlete .px-staff-brand{display:none!important}
 .px-staff-brand{margin:0 0 16px}
 @media(min-width:1000px){body.px-desktop #app:not([hidden]){grid-template-rows:auto auto 1fr;gap:16px 24px}body.px-desktop .px-staff-brand{grid-column:1/-1;grid-row:1;margin:0}body.px-desktop #pxWorkspaceHeader{grid-column:1/-1;grid-row:2;margin:0}body.px-desktop #pxWorkspaceNav{grid-column:1;grid-row:3;margin:80px 0 0!important}body.px-desktop #app>section:not([hidden]){grid-column:2;grid-row:3}}
+
+/* =====================================================
+   PROTOCOLX BENTO MATTE DESIGN SYSTEM (Reference-aligned)
+   Preserves Tektur + Roboto typography & lightweight GPU motion
+   ===================================================== */
+body,body.px-desktop,body.px-athlete{
+  --px-bg:#0A0A0B;
+  --px-panel:#151517;
+  --px-panel-hover:#1B1B1E;
+  --px-side:#1C1C1F;
+  --px-accent:#FF7D1E;
+  --px-accent-hover:#FF913E;
+  --px-on:#110D08;
+  --px-text:#F5F5F7;
+  --px-muted:#8E8E93;
+  --px-border:rgba(255,255,255,0.06);
+  background:#0A0A0B!important;
+  background-image:none!important;
+  color:var(--px-text);
+}
+
+/* Bento card geometry (24px outer, 20px compact tiles, clean flat matte surface) */
+body :is(.exercise,.metric,.px-owner-group,.px-client-card,.px-athlete-card,.px-home-metric),
+body.px-desktop :is(#pxWorkspaceHeader,#pxWorkspaceNav,#pxUserTools .exercise,.px-owner-group),
+body #homeView :is(.px-athlete-card,.px-home-metric){
+  background:var(--px-panel)!important;
+  border:1px solid var(--px-border)!important;
+  border-radius:24px!important;
+  box-shadow:none!important;
+}
+
+/* Compact 2x2 / grid tiles: 20px squircle */
+body #homeView .px-home-metric,
+body #profileView .px-profile-grid .px-home-metric,
+body #analyticsView .metric,
+body.px-desktop #pxAdminStats .metric{
+  border-radius:20px!important;
+  padding:14px 16px!important;
+}
+
+/* Next Workout hero bento card: vivid accent CTA + clean matte frame */
+body #homeView .px-next-card{
+  background:var(--px-panel)!important;
+  border:1px solid rgba(255,125,30,0.28)!important;
+}
+body :is(button.primary,button.active),
+body.px-desktop :is(button.primary,button.active),
+body #coachEditor>button,
+body #pxAthleteNav button.active{
+  background:var(--px-accent)!important;
+  border-color:var(--px-accent)!important;
+  color:var(--px-on)!important;
+  border-radius:18px!important;
+}
+body :is(button.primary,button.active):hover,
+body.px-desktop :is(button.primary,button.active):hover{
+  background:var(--px-accent-hover)!important;
+  border-color:var(--px-accent-hover)!important;
+}
+
+/* Secondary buttons & inputs: soft pill/squircle */
+body :is(button,input,select,textarea,.px-link-button),
+body.px-desktop :is(button,input,select,textarea,.px-link-button){
+  background:var(--px-side);
+  border:1px solid var(--px-border);
+  border-radius:16px;
+}
+body button:not(.primary):not(.active):hover,
+body .px-link-button:hover{
+  background:var(--px-panel-hover);
+  border-color:rgba(255,125,30,0.35);
+}
+
+/* Accent text & numeric values */
+body #homeView :is(.px-home-metric b,.px-recent-row strong),
+body .metric b,
+body.px-desktop #pxAdminStats .metric b,
+body #homeView .px-recent-head button,
+body #coachEditor .px-coach-day>summary,
+body #profileView .px-profile-identity-text p{
+  color:var(--px-accent)!important;
+}
+
+/* Floating frosted-pill bottom navigation (like reference) */
+body #pxAthleteNav{
+  background:rgba(24,24,27,0.86)!important;
+  border:1px solid rgba(255,255,255,0.09)!important;
+  border-radius:26px!important;
+  padding:5px!important;
+  box-shadow:0 10px 30px rgba(0,0,0,0.55)!important;
+  backdrop-filter:blur(18px);
+  -webkit-backdrop-filter:blur(18px);
+}
+body #pxAthleteNav button{
+  border-radius:20px!important;
+  color:var(--px-muted)!important;
+}
+body #pxAthleteNav button.active{
+  background:var(--px-accent)!important;
+  color:var(--px-on)!important;
+}
+
+/* Avatars: crisp ring */
+.px-avatar,body #profileView .px-profile-avatar{
+  border-color:rgba(255,255,255,0.22)!important;
+  background:#222226!important;
+}
+
+/* Lightweight GPU-only card & button animations (transform + opacity only) */
+body :is(.exercise,.px-athlete-card,.px-home-metric,.px-client-card,button,.px-link-button){
+  transition:transform 180ms cubic-bezier(0.22,1,0.36,1),background-color 180ms ease,border-color 180ms ease;
+}
+@media(hover:hover){
+  body :is(.px-home-metric.px-records-link,.px-client-card,.px-athlete-card):hover{
+    transform:translateY(-2px);
+    background:var(--px-panel-hover)!important;
+    border-color:rgba(255,255,255,0.12)!important;
+  }
+}
+body :is(.px-home-metric.px-records-link,button,.px-link-button):active{
+  transform:scale(0.975);
+}
+@keyframes pxReveal{
+  from{opacity:0;transform:translateY(4px)}
+  to{opacity:1;transform:none}
+}
+body .px-exercise-body:not([hidden]),
+body .px-set-body:not([hidden]){
+  animation:pxReveal 180ms cubic-bezier(0.22,1,0.36,1);
+}
+@media(prefers-reduced-motion:reduce){
+  body :is(.exercise,.px-athlete-card,.px-home-metric,.px-client-card,button,.px-link-button){transition:none!important}
+  body :is(.px-home-metric.px-records-link,.px-client-card,.px-athlete-card):hover,
+  body :is(.px-home-metric.px-records-link,button,.px-link-button):active{transform:none!important}
+  body .px-exercise-body:not([hidden]),
+  body .px-set-body:not([hidden]){animation:none!important}
+}
 body #coachView .px-custom-exercise{display:grid;gap:12px;padding:16px;margin:12px 0 20px}
 body #coachView .px-custom-row{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
 body #coachView .px-custom-exercise :is(input,select,textarea){width:100%;min-width:0;margin:0}
