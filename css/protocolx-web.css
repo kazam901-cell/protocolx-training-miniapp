@@ -455,3 +455,8 @@ body #trainingView .px-standalone-card .px-exercise-picker button:disabled{opaci
 body.px-athlete .px-staff-brand{display:none!important}
 .px-staff-brand{margin:0 0 16px}
 @media(min-width:1000px){body.px-desktop .px-staff-brand{grid-column:1/-1;margin-bottom:0}}
+body #coachView .px-custom-exercise{display:grid;gap:12px;padding:16px;margin:12px 0 20px}
+body #coachView .px-custom-row{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+body #coachView .px-custom-exercise :is(input,select,textarea){width:100%;min-width:0;margin:0}
+body #coachView .px-custom-exercise>button{width:100%;min-height:44px;margin-top:2px}
+@media(max-width:420px){body #coachView .px-custom-row{grid-template-columns:1fr}}
