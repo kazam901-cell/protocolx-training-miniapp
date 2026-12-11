@@ -452,3 +452,6 @@ body #trainingView .px-standalone-card .px-coach-field :is(input,select),body #c
 body #trainingView .px-standalone-card .px-exercise-picker button:disabled{opacity:.5;cursor:not-allowed}
 
 .px-import-panel{grid-column:1/-1;min-width:0}.px-import-panel textarea{display:block;width:100%;margin:12px 0;resize:vertical}.px-import-panel li{overflow-wrap:anywhere}.px-import-panel .px-coach-actions{margin-top:8px}#coachEditor .px-coach-fields textarea{width:100%;min-width:0;resize:vertical}
+body.px-athlete .px-staff-brand{display:none!important}
+.px-staff-brand{margin:0 0 16px}
+@media(min-width:1000px){body.px-desktop .px-staff-brand{grid-column:1/-1;margin-bottom:0}}
