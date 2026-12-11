@@ -457,38 +457,41 @@ body.px-athlete .px-staff-brand{display:none!important}
 @media(min-width:1000px){body.px-desktop #app:not([hidden]){grid-template-rows:auto auto 1fr;gap:16px 24px}body.px-desktop .px-staff-brand{grid-column:1/-1;grid-row:1;margin:0}body.px-desktop #pxWorkspaceHeader{grid-column:1/-1;grid-row:2;margin:0}body.px-desktop #pxWorkspaceNav{grid-column:1;grid-row:3;margin:80px 0 0!important}body.px-desktop #app>section:not([hidden]){grid-column:2;grid-row:3}}
 
 /* =====================================================
-   PROTOCOLX BENTO MATTE DESIGN SYSTEM (Reference-aligned)
-   Deep OLED-black layered background, borderless squircles,
-   vivid orange hero tile, transparent recent list & frosted pill nav
+   PROTOCOLX AMBIENT LIME GLASSMORPHISM (2nd Reference)
+   Olive-lime + warm earth aurora mesh, smoky translucent
+   backdrop-blur cards, pill CTAs, preserving Tektur + Roboto
    ===================================================== */
 body,body.px-desktop,body.px-athlete{
-  --px-bg:#050506;
-  --px-panel:#161618;
-  --px-panel-hover:#1E1E22;
-  --px-side:#1C1C1F;
-  --px-accent:#FF7D1E;
-  --px-accent-hover:#FF913E;
-  --px-on:#110D08;
-  --px-text:#F5F5F7;
-  --px-muted:#8E8E93;
-  --px-border:rgba(255,255,255,0.04);
-  background-color:#050506!important;
+  --px-bg:#080907;
+  --px-panel:rgba(255,255,255,0.065);
+  --px-panel-hover:rgba(255,255,255,0.10);
+  --px-side:rgba(255,255,255,0.055);
+  --px-accent:#B8F03A;
+  --px-accent-hover:#C9F65C;
+  --px-on:#11130E;
+  --px-text:#F6F7F4;
+  --px-muted:#A8ADA2;
+  --px-border:rgba(255,255,255,0.12);
+  background-color:#080907!important;
   background-image:
-    radial-gradient(ellipse 95% 45% at 50% -5%,rgba(255,255,255,0.055) 0%,transparent 70%),
-    radial-gradient(ellipse 65% 38% at 92% 12%,rgba(255,125,30,0.065) 0%,transparent 68%)!important;
+    radial-gradient(ellipse 85% 50% at 78% 4%,rgba(148,196,42,0.34) 0%,rgba(110,146,32,0.12) 45%,transparent 75%),
+    radial-gradient(ellipse 75% 45% at 15% 42%,rgba(176,106,56,0.24) 0%,rgba(130,78,42,0.08) 50%,transparent 78%),
+    radial-gradient(ellipse 80% 50% at 80% 88%,rgba(122,148,46,0.22) 0%,transparent 72%)!important;
   background-repeat:no-repeat!important;
   background-attachment:fixed!important;
   color:var(--px-text);
 }
 
-/* Borderless matte bento cards (contrast against #050506, no heavy borders) */
+/* Smoky translucent glass cards */
 body :is(.exercise,.metric,.px-owner-group,.px-client-card,.px-athlete-card,.px-home-metric),
 body.px-desktop :is(#pxWorkspaceHeader,#pxWorkspaceNav,#pxUserTools .exercise,.px-owner-group),
 body #homeView :is(.px-athlete-card,.px-home-metric){
   background:var(--px-panel)!important;
-  border:1px solid transparent!important;
-  border-radius:24px!important;
-  box-shadow:none!important;
+  border:1px solid var(--px-border)!important;
+  border-radius:26px!important;
+  box-shadow:0 8px 28px rgba(0,0,0,0.28),inset 0 1px 0 rgba(255,255,255,0.08)!important;
+  backdrop-filter:blur(22px);
+  -webkit-backdrop-filter:blur(22px);
 }
 
 /* Home top header + compact circular avatar */
@@ -508,8 +511,8 @@ body #homeView .px-top-avatar{
   min-height:40px;
   padding:0;
   border-radius:50%!important;
-  background:#232327!important;
-  border:1.5px solid rgba(255,125,30,0.65)!important;
+  background:rgba(255,255,255,0.08)!important;
+  border:1.5px solid rgba(184,240,58,0.65)!important;
   color:var(--px-text)!important;
   font-family:'Tektur',sans-serif;
   font-weight:700;
@@ -521,7 +524,7 @@ body #homeView .px-home-metrics{
   display:grid;
   grid-template-columns:repeat(2,minmax(0,1fr));
   gap:8px!important;
-  margin-bottom:8px!important;
+  margin-bottom:10px!important;
 }
 body #homeView .px-home-metric,
 body #profileView .px-profile-grid .px-home-metric,
@@ -532,7 +535,7 @@ body.px-desktop #pxAdminStats .metric{
   min-height:74px!important;
 }
 
-/* Hero Bento 2-column row: Vivid Orange Next Workout + Dark Matte Trainer */
+/* Hero 2-column row: Lime-highlighted Next Workout glass + Smoky Trainer glass */
 body #homeView .px-bento-hero{
   display:grid;
   grid-template-columns:repeat(2,minmax(0,1fr));
@@ -546,28 +549,31 @@ body #homeView .px-bento-hero .px-athlete-card{
   flex-direction:column;
   justify-content:space-between;
   padding:16px!important;
-  border-radius:24px!important;
+  border-radius:26px!important;
 }
 body #homeView .px-next-card{
-  background:var(--px-accent)!important;
-  color:var(--px-on)!important;
+  background:linear-gradient(155deg,rgba(184,240,58,0.22),rgba(255,255,255,0.06))!important;
+  border:1px solid rgba(184,240,58,0.45)!important;
+  color:var(--px-text)!important;
 }
 body #homeView .px-next-card small,
-body #homeView .px-next-card #pxNextWorkout,
 body #homeView .px-next-card #pxNextDetails{
-  color:var(--px-on)!important;
+  color:var(--px-muted)!important;
 }
-body #homeView .px-next-card small{opacity:0.75;font-size:12px;margin-bottom:6px}
-body #homeView .px-next-card #pxNextWorkout{font-size:16px!important;line-height:1.25!important;margin:0 0 4px}
-body #homeView .px-next-card #pxNextDetails{font-size:12px!important;opacity:0.8}
+body #homeView .px-next-card #pxNextWorkout{
+  color:var(--px-text)!important;
+  font-size:16px!important;
+  line-height:1.25!important;
+  margin:0 0 4px;
+}
 body #homeView .px-next-card #pxStartWorkout{
   margin-top:12px!important;
-  min-height:38px!important;
-  padding:8px 12px!important;
-  background:rgba(17,13,8,0.14)!important;
+  min-height:40px!important;
+  padding:8px 14px!important;
+  background:#F6F7F4!important;
   border:0!important;
-  color:var(--px-on)!important;
-  border-radius:14px!important;
+  color:#11130E!important;
+  border-radius:999px!important;
   font-weight:600!important;
 }
 body #homeView .px-trainer-card small{font-size:12px;color:var(--px-muted);margin-bottom:6px}
@@ -575,87 +581,121 @@ body #homeView .px-trainer-card #pxTrainerName{font-size:17px;margin:0 0 4px;col
 body #homeView .px-trainer-card #pxContactTrainer{
   margin-top:auto!important;
   padding:8px 12px!important;
-  min-height:38px;
-  background:#222226!important;
-  border-radius:14px!important;
+  min-height:40px;
+  background:rgba(255,255,255,0.06)!important;
+  border:1px solid rgba(255,255,255,0.18)!important;
+  border-radius:999px!important;
   color:var(--px-muted)!important;
   font-size:12px;
   text-align:center;
 }
 
-/* Recent Results: clean borderless list directly on #050506 background (like reference) */
+/* Recent Results: clean glass card or translucent list */
 body #homeView .px-recent-card{
-  background:transparent!important;
-  border:0!important;
-  padding:4px 2px!important;
+  background:rgba(255,255,255,0.045)!important;
+  border:1px solid rgba(255,255,255,0.10)!important;
+  border-radius:26px!important;
+  padding:16px!important;
   margin-bottom:14px!important;
-  border-radius:0!important;
 }
 body #homeView .px-recent-row{
-  border-top-color:rgba(255,255,255,0.06)!important;
+  border-top-color:rgba(255,255,255,0.08)!important;
   padding:11px 0!important;
 }
 
-/* Buttons & inputs */
+/* Pill CTAs (crisp white primary pill + smoky outlined secondary pill, like 2nd reference) */
 body :is(button.primary,button.active),
 body.px-desktop :is(button.primary,button.active),
-body #coachEditor>button,
-body #pxAthleteNav button.active{
-  background:var(--px-accent)!important;
-  border-color:var(--px-accent)!important;
-  color:var(--px-on)!important;
-  border-radius:18px!important;
+body #coachEditor>button{
+  background:#F6F7F4!important;
+  border-color:#F6F7F4!important;
+  color:#11130E!important;
+  border-radius:999px!important;
+  font-weight:500!important;
 }
 body :is(button.primary,button.active):hover,
 body.px-desktop :is(button.primary,button.active):hover{
-  background:var(--px-accent-hover)!important;
-  border-color:var(--px-accent-hover)!important;
+  background:#B8F03A!important;
+  border-color:#B8F03A!important;
+  color:#11130E!important;
 }
 body :is(button,input,select,textarea,.px-link-button),
 body.px-desktop :is(button,input,select,textarea,.px-link-button){
   background:var(--px-side);
   border:1px solid var(--px-border);
-  border-radius:16px;
+  border-radius:18px;
+}
+body :is(button:not(.primary):not(.active),.px-link-button){
+  border-radius:999px;
 }
 body button:not(.primary):not(.active):hover,
 body .px-link-button:hover{
   background:var(--px-panel-hover);
-  border-color:rgba(255,125,30,0.35);
+  border-color:rgba(184,240,58,0.45);
 }
 
-/* Accent text & numeric values */
+/* Accent text, progress bars, calendar tiles & completed exercises */
 body #homeView :is(.px-home-metric b,.px-recent-row strong),
 body .metric b,
 body.px-desktop #pxAdminStats .metric b,
 body #homeView .px-recent-head button,
 body #coachEditor .px-coach-day>summary,
-body #profileView .px-profile-identity-text p{
+body #profileView .px-profile-identity-text p,
+body #trainingView .px-exercise-toggle::after,
+body #analyticsView .up,
+body #recordsView .px-records-count,
+body #recordsView .px-record-item>strong{
   color:var(--px-accent)!important;
 }
+body .bar{background:rgba(255,255,255,0.12)!important}
+body .bar div{background:var(--px-accent)!important;box-shadow:0 0 10px rgba(184,240,58,0.4)!important}
+body #exercises .px-exercise-complete{
+  background:linear-gradient(155deg,rgba(184,240,58,0.14),rgba(255,255,255,0.05))!important;
+  border-color:rgba(184,240,58,0.5)!important;
+  box-shadow:inset 3px 0 0 #B8F03A!important;
+}
+body #trainingView .set.done{
+  background:rgba(184,240,58,0.10)!important;
+  border-color:rgba(184,240,58,0.42)!important;
+}
+body #analyticsView .calendar button{
+  border-radius:12px!important;
+}
+body #analyticsView .calendar button.active{
+  background:#B8F03A!important;
+  color:#11130E!important;
+  border-color:#B8F03A!important;
+}
+body .set input[type=checkbox],body #trainingView .set-block>.head input[type=checkbox]{
+  accent-color:#B8F03A!important;
+}
+body #analyticsView .chart [stroke]{
+  stroke:#B8F03A!important;
+}
 
-/* Floating frosted-glass bottom navigation pill */
+/* Floating smoky-glass bottom navigation pill */
 body #pxAthleteNav{
-  background:rgba(34,34,38,0.72)!important;
-  border:1px solid rgba(255,255,255,0.09)!important;
-  border-radius:26px!important;
+  background:rgba(24,26,22,0.72)!important;
+  border:1px solid rgba(255,255,255,0.14)!important;
+  border-radius:999px!important;
   padding:5px!important;
-  box-shadow:0 12px 32px rgba(0,0,0,0.6)!important;
-  backdrop-filter:blur(22px);
-  -webkit-backdrop-filter:blur(22px);
+  box-shadow:0 12px 32px rgba(0,0,0,0.5)!important;
+  backdrop-filter:blur(24px);
+  -webkit-backdrop-filter:blur(24px);
 }
 body #pxAthleteNav button{
-  border-radius:20px!important;
+  border-radius:999px!important;
   color:var(--px-muted)!important;
 }
 body #pxAthleteNav button.active{
-  background:var(--px-accent)!important;
-  color:var(--px-on)!important;
+  background:#B8F03A!important;
+  color:#11130E!important;
 }
 
 /* Avatars */
 .px-avatar,body #profileView .px-profile-avatar{
-  border-color:rgba(255,125,30,0.6)!important;
-  background:#222226!important;
+  border-color:rgba(184,240,58,0.55)!important;
+  background:rgba(255,255,255,0.08)!important;
 }
 
 /* Lightweight GPU-only card & button animations */
@@ -663,11 +703,7 @@ body :is(.exercise,.px-athlete-card,.px-home-metric,.px-client-card,button,.px-l
   transition:transform 180ms cubic-bezier(0.22,1,0.36,1),background-color 180ms ease,border-color 180ms ease;
 }
 @media(hover:hover){
-  body :is(.px-home-metric.px-records-link,.px-client-card,.px-trainer-card):hover{
-    transform:translateY(-2px);
-    background:var(--px-panel-hover)!important;
-  }
-  body #homeView .px-next-card:hover{
+  body :is(.px-home-metric.px-records-link,.px-client-card,.px-trainer-card,.px-next-card):hover{
     transform:translateY(-2px);
   }
 }
@@ -684,7 +720,7 @@ body .px-set-body:not([hidden]){
 }
 @media(prefers-reduced-motion:reduce){
   body :is(.exercise,.px-athlete-card,.px-home-metric,.px-client-card,button,.px-link-button){transition:none!important}
-  body :is(.px-home-metric.px-records-link,.px-client-card,.px-trainer-card,#homeView .px-next-card):hover,
+  body :is(.px-home-metric.px-records-link,.px-client-card,.px-trainer-card,.px-next-card):hover,
   body :is(.px-home-metric.px-records-link,button,.px-link-button):active{transform:none!important}
   body .px-exercise-body:not([hidden]),
   body .px-set-body:not([hidden]){animation:none!important}
