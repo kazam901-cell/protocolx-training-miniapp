@@ -30,29 +30,29 @@ body .set.done{opacity:.78}
 .px-client-shortcuts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin:12px 0}.px-client-shortcuts button:first-child{grid-column:1/-1}.px-client-shortcuts button{text-align:center;min-height:42px;white-space:normal}.px-program-empty{grid-column:1/-1;padding:16px;border:1px dashed #777;border-radius:12px}body.px-desktop #pxAdminSearch{margin-bottom:18px}body:not(.px-desktop) main{max-width:680px}body #coachEditor>button{background:#DDB875;color:#18140F;border-color:#DDB875;font-weight:700;min-height:42px}body #coachEditor input,body #coachEditor select{margin:3px 4px 3px 0}body #coachEditor .library-row button{margin:3px}body #coachEditor .library-row{overflow-wrap:anywhere}/* Program editor: proximity and inline exercise selection */
 body.px-desktop #coachEditor{gap:24px;align-items:start}body #coachEditor .px-coach-day{padding:20px;min-width:0}body #coachEditor .px-day-head{display:grid;gap:12px;padding-bottom:18px;border-bottom:1px solid var(--px-border);margin-bottom:20px}body #coachEditor .px-day-head h3{margin:0;color:var(--px-accent);font-size:18px}body #coachEditor .px-coach-field{display:flex;flex-direction:column;gap:6px;min-width:0;font-size:13px;font-weight:600}body #coachEditor .px-coach-field :is(input,select){width:100%;min-width:0;margin:0;font-weight:400;padding:10px}body #coachEditor .px-exercise-group{border:1px solid var(--px-border);background:var(--px-side);border-radius:12px;padding:14px;margin:0 0 16px}body #coachEditor .px-exercise-group>small{display:block;color:var(--px-accent);margin-bottom:10px}body #coachEditor .px-coach-exercise{display:grid;gap:12px;min-width:0}body #coachEditor .px-coach-exercise+.px-coach-exercise{border-top:1px solid var(--px-border);margin-top:16px;padding-top:16px}body #coachEditor .px-coach-fields{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}body #coachEditor .px-coach-actions{display:flex;gap:8px;flex-wrap:wrap;align-items:center}body #coachEditor .px-coach-actions button{margin:0}body #coachEditor .px-add-exercise{margin-top:20px;border:1px solid #A18450;border-radius:12px;padding:14px}body #coachEditor .px-add-exercise>summary{color:var(--px-accent);font-weight:700}body #coachEditor .px-exercise-picker{display:grid;gap:12px;margin-top:14px}body #coachEditor .px-exercise-picker button:disabled{opacity:.5;cursor:not-allowed}body #coachEditor .px-replace-exercise>summary{font-size:14px;color:var(--px-muted)}body #coachEditor>.primary{margin:8px 0 24px}body #coachView>button.primary{display:block;margin:20px 0 32px;min-height:44px}body #coachView>h2{margin-top:32px}body #coachView>h2:first-child{margin-top:0}@media(min-width:1000px){body.px-desktop #coachEditor{grid-template-columns:1fr}body.px-desktop #coachEditor .px-coach-fields{grid-template-columns:repeat(4,minmax(0,1fr))}}@media(max-width:480px){body #coachEditor .px-coach-day{padding:14px}body #coachEditor .px-exercise-group{padding:12px}}
 /* ProtocolX Amber */
-body{--px-bg:#0B0B0C;--px-panel:#222224;--px-side:#2C2C30;--px-accent:#F2AE57;--px-on:#18140F;--px-text:#F3F3F3;--px-muted:#B8B8BD;--px-border:#434349;background:var(--px-bg);color:var(--px-text)}
-body :is(button.primary,button.active){background:#F2AE57;border-color:#F2AE57;color:#18140F}
-body :is(button.primary,button.active):hover{background:#E39A3D;border-color:#E39A3D;color:#18140F}
+body{--px-bg:#0B0B0C;--px-panel:#222224;--px-side:#2C2C30;--px-accent:#B8F03A;--px-on:#18140F;--px-text:#F3F3F3;--px-muted:#B8B8BD;--px-border:#434349;background:var(--px-bg);color:var(--px-text)}
+body :is(button.primary,button.active){background:#B8F03A;border-color:#B8F03A;color:#18140F}
+body :is(button.primary,button.active):hover{background:#C9F65C;border-color:#C9F65C;color:#18140F}
 body .px-issued-link{background:#29241D;border-color:#9A713E}
-body #coachEditor>button{background:#F2AE57;color:#18140F;border-color:#F2AE57}
+body #coachEditor>button{background:#B8F03A;color:#18140F;border-color:#B8F03A}
 body #coachEditor .px-add-exercise{border-color:#9A713E}
 body.px-athlete{background:radial-gradient(ellipse at 10% 27%,#67451E 0,transparent 45%),radial-gradient(ellipse at 95% 70%,#513719 0,transparent 42%),#0B0B0C;background-attachment:fixed}
 body.px-athlete main{max-width:480px;padding:24px 16px calc(105px + env(safe-area-inset-bottom))}
 body.px-athlete #pxWorkspaceHeader,body.px-athlete #pxWorkspaceNav{display:none!important}
 #pxAthleteBrand{margin:0 auto 30px;text-align:center;line-height:1;font-family:'PX Tektur Digits',system-ui,sans-serif;font-weight:900;letter-spacing:-1px;font-size:28px}
-#pxAthleteBrand b{color:#F2AE57;font-size:38px;margin-left:2px}#pxAthleteBrand small{display:block;color:#F2AE57;font-size:10px;letter-spacing:3px;margin-top:3px}
+#pxAthleteBrand b{color:#B8F03A;font-size:38px;margin-left:2px}#pxAthleteBrand small{display:block;color:#B8F03A;font-size:10px;letter-spacing:3px;margin-top:3px}
 .px-athlete-title{font-size:23px;margin:0 0 8px;letter-spacing:-.4px}#pxGreeting{margin:0 0 16px}
 .px-athlete-card{background:#222224;border:1px solid #303033;border-radius:16px;padding:16px;margin:0 0 14px;box-shadow:0 6px 24px #0005}
-.px-athlete-head{display:flex;align-items:flex-start;gap:12px}.px-athlete-head h3{margin:0;font-size:17px}.px-athlete-info{min-width:0;flex:1}.px-athlete-info small{font-size:11px}.px-athlete-info h3{margin:5px 0}.px-athlete-info p{margin:4px 0;font-size:13px}.px-japan-icon{width:32px;height:32px;color:#F2AE57;flex:none;margin-left:auto}
-.px-avatar{height:64px;width:64px;flex:none;border:1px solid #F2AE57;border-radius:14px;background:#38383A;display:grid;place-items:center;font-size:24px;font-weight:700;color:#F3F3F3}
+.px-athlete-head{display:flex;align-items:flex-start;gap:12px}.px-athlete-head h3{margin:0;font-size:17px}.px-athlete-info{min-width:0;flex:1}.px-athlete-info small{font-size:11px}.px-athlete-info h3{margin:5px 0}.px-athlete-info p{margin:4px 0;font-size:13px}.px-japan-icon{width:32px;height:32px;color:#B8F03A;flex:none;margin-left:auto}
+.px-avatar{height:64px;width:64px;flex:none;border:1px solid #B8F03A;border-radius:14px;background:#38383A;display:grid;place-items:center;font-size:24px;font-weight:700;color:#F3F3F3}
 .px-athlete-card .primary{display:block;width:100%;margin-top:16px;min-height:48px;border-radius:14px}.px-athlete-card button:disabled{opacity:.55;cursor:not-allowed}
 #pxNextWorkout{font-size:22px;margin:14px 0 6px}#pxNextDetails{font-size:14px;margin:0}
 .px-home-metrics{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.px-home-metric{background:#222224;border:1px solid #303033;border-radius:14px;padding:16px;min-height:100px;display:flex;flex-direction:column;justify-content:space-between;gap:10px}.px-home-metric b{font-size:25px}.px-home-metric small{font-size:13px}
-#pxAthleteNav{position:fixed;z-index:10;bottom:calc(12px + env(safe-area-inset-bottom));left:50%;transform:translateX(-50%);width:calc(100% - 32px);max-width:448px;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:3px;padding:5px;background:#F2AE57;border:1px solid #F2AE57;border-radius:16px;box-shadow:0 4px 24px #0009}
+#pxAthleteNav{position:fixed;z-index:10;bottom:calc(12px + env(safe-area-inset-bottom));left:50%;transform:translateX(-50%);width:calc(100% - 32px);max-width:448px;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:3px;padding:5px;background:#B8F03A;border:1px solid #B8F03A;border-radius:16px;box-shadow:0 4px 24px #0009}
 #pxAthleteNav button{border:0;background:transparent;color:#18140F;border-radius:11px;padding:13px 3px;font-size:12px;min-height:44px}#pxAthleteNav button.active{background:#372615;color:#FFF4E4;font-weight:700}
 body.px-athlete #trainingView .sticky-status{bottom:76px}body.px-athlete #trainingView,body.px-athlete #analyticsView,body.px-athlete #libraryView{min-width:0}
 /* Staff desktop readability: restrained amber, clear type and proximity */
-body.px-desktop{font-size:16px;line-height:1.55;--px-bg:#101011;--px-panel:#222224;--px-side:#2C2C30;--px-text:#F7F7F8;--px-muted:#C7C7CC;--px-border:#4A4A4E;--px-accent:#F2AE57;background:var(--px-bg)}
+body.px-desktop{font-size:16px;line-height:1.55;--px-bg:#101011;--px-panel:#222224;--px-side:#2C2C30;--px-text:#F7F7F8;--px-muted:#C7C7CC;--px-border:#4A4A4E;--px-accent:#B8F03A;background:var(--px-bg)}
 body.px-desktop main{width:100%;min-width:0;max-width:1440px;padding:24px clamp(16px,2.5vw,36px) 60px;margin-inline:auto}
 body.px-desktop #app,body.px-desktop #pxUserWorkspace,body.px-desktop #pxUserTools,body.px-desktop #pxDirectory{min-width:0;max-width:100%}
 body.px-desktop #pxWorkspaceHeader,body.px-desktop #pxWorkspaceNav{background:#202022;border-color:var(--px-border)}
@@ -64,8 +64,8 @@ body.px-desktop h3{font-size:19px;line-height:1.35}
 body.px-desktop p{font-size:15px;line-height:1.55}
 body.px-desktop :is(label,small,.prev,.px-archive-group){font-size:14px;line-height:1.45;color:var(--px-muted)}
 body.px-desktop :is(button,input,select,textarea,.px-link-button){font-size:15px;line-height:1.4;padding:11px 14px;max-width:100%;min-width:0;border-color:#626267}
-body.px-desktop :is(button.primary,button.active){background:#F2AE57;border-color:#F2AE57;color:#18140F}
-body.px-desktop :is(button.primary,button.active):hover{background:#E39A3D;border-color:#E39A3D;color:#18140F}
+body.px-desktop :is(button.primary,button.active){background:#B8F03A;border-color:#B8F03A;color:#18140F}
+body.px-desktop :is(button.primary,button.active):hover{background:#C9F65C;border-color:#C9F65C;color:#18140F}
 body.px-desktop :is(.compact,.px-issued-link .px-link-button){font-size:14px;min-height:40px;padding:9px 12px}
 body.px-desktop #pxAdminStats{gap:16px;margin:24px 0 28px}
 body.px-desktop #pxAdminStats .metric{padding:18px 20px}
@@ -98,18 +98,18 @@ body.px-desktop #coachEditor .px-add-exercise>summary{color:#F7F7F8}
 @media(max-width:480px){body.px-desktop #pxAdminStats{grid-template-columns:1fr}body.px-desktop #pxAdminStats .metric{display:flex;align-items:center;justify-content:space-between}body.px-desktop #pxAdminStats .metric b{margin:0}body.px-desktop .px-client-shortcuts button{flex:1 1 100%}}
 
 /* Unified amber surface and accessible contrast */
-body :is(button.primary,button.active),body.px-desktop :is(button.primary,button.active),body #coachEditor>button{background:#F2AE57;border-color:#F2AE57;color:#18140F}
-body :is(button.primary,button.active):hover,body.px-desktop :is(button.primary,button.active):hover{background:#E39A3D;border-color:#E39A3D;color:#18140F}
-body.px-desktop{--px-accent:#F2AE57;--px-bg:#0B0B0C;--px-panel:#222224;--px-side:#2C2C30;--px-text:#F3F3F3;--px-muted:#C7C7CC;--px-border:#434349}
+body :is(button.primary,button.active),body.px-desktop :is(button.primary,button.active),body #coachEditor>button{background:#B8F03A;border-color:#B8F03A;color:#18140F}
+body :is(button.primary,button.active):hover,body.px-desktop :is(button.primary,button.active):hover{background:#C9F65C;border-color:#C9F65C;color:#18140F}
+body.px-desktop{--px-accent:#B8F03A;--px-bg:#0B0B0C;--px-panel:#222224;--px-side:#2C2C30;--px-text:#F3F3F3;--px-muted:#C7C7CC;--px-border:#434349}
 body.px-desktop #pxWorkspaceHeader,body.px-desktop #pxWorkspaceNav{background:#222224}
 body .px-issued-link{border-color:#9A713E;background:#29241D}
 body #coachEditor .px-add-exercise{border-color:#9A713E}
-body :is(button,input,select,textarea,a,summary):focus-visible{outline-color:#F2AE57}
+body :is(button,input,select,textarea,a,summary):focus-visible{outline-color:#B8F03A}
 body.px-athlete{background:radial-gradient(ellipse at 10% 27%,#A56C2A66 0,transparent 48%),radial-gradient(ellipse at 95% 70%,#C9852E44 0,transparent 46%),#0B0B0C;background-attachment:fixed}
-body #pxAthleteNav{background:#F2AE57;border-color:#F2AE57}
+body #pxAthleteNav{background:#B8F03A;border-color:#B8F03A}
 body #pxAthleteNav button{color:#18140F;background:transparent}
 body #pxAthleteNav button.active{background:#372615;color:#FFF4E4}
-body #pxAthleteNav button:hover{background:#E39A3D;color:#18140F}
+body #pxAthleteNav button:hover{background:#C9F65C;color:#18140F}
 body #pxAthleteNav button.active:hover{background:#372615;color:#FFF4E4}
 body #pxAthleteNav button:focus-visible{outline-color:#18140F}
 body.px-athlete .px-athlete-info small{font-size:12px}
@@ -121,7 +121,7 @@ body.px-athlete .px-athlete-card button:disabled{opacity:1;background:#36363A;bo
 #pxAthleteBrand .px-brand-logo{width:230px;margin:auto}
 body.px-desktop #pxWorkspaceHeader .px-staff-brand{grid-column:1/-1;margin-bottom:12px}
 body.px-desktop #pxWorkspaceHeader .px-brand-logo{width:193px}
-.set-block>.head input[type=checkbox]{width:26px;height:26px;padding:0;flex:none;margin:0 6px 0 0;accent-color:#F2AE57}
+.set-block>.head input[type=checkbox]{width:26px;height:26px;padding:0;flex:none;margin:0 6px 0 0;accent-color:#B8F03A}
 .set .px-linked-add{width:100%;min-width:0;padding:5px;height:40px;font-size:20px;line-height:1}
 .set.px-set-unilateral{grid-template-columns:20px repeat(2,minmax(0,1fr)) 26px 36px}
 .set-block .head{margin-bottom:8px}
@@ -144,51 +144,51 @@ body.px-athlete main{max-width:480px;padding:24px 16px calc(100px + env(safe-are
 #homeView #pxContactTrainer{padding:0;border:0;background:transparent;color:#B8B8BD;font-size:13px;text-align:left;opacity:1;cursor:default}
 #homeView .px-home-metrics{gap:12px;margin-bottom:12px}
 #homeView .px-home-metric{background:linear-gradient(145deg,#272729,#202022);border:1px solid #434349;border-radius:20px;padding:16px;min-height:96px;gap:8px}
-#homeView .px-home-metric b{font-size:26px;color:#F2AE57;line-height:1.15}
+#homeView .px-home-metric b{font-size:26px;color:#B8F03A;line-height:1.15}
 #homeView .px-home-metric small{font-size:14px;color:#C7C7CC}
 #homeView .px-recent-head{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:12px}
 #homeView .px-recent-head h3{margin:0;font-size:17px}
-#homeView .px-recent-head button{background:transparent;color:#F2AE57;border:0;padding:7px 0;white-space:nowrap;font-size:13px}
+#homeView .px-recent-head button{background:transparent;color:#B8F03A;border:0;padding:7px 0;white-space:nowrap;font-size:13px}
 #homeView .px-recent-row{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:12px 0;font-size:14px;line-height:1.4}
 #homeView .px-recent-row+.px-recent-row{border-top:1px solid #434349}
 #homeView .px-recent-row span{min-width:0;overflow-wrap:anywhere}
-#homeView .px-recent-row strong{color:#F2AE57;white-space:nowrap;font-size:13px;font-weight:600}
+#homeView .px-recent-row strong{color:#B8F03A;white-space:nowrap;font-size:13px;font-weight:600}
 #homeView #pxRecentResults p{font-size:14px;margin:0;color:#B8B8BD}
 body #pxAthleteNav{background:#222224;border:1px solid #434349;border-radius:20px;padding:6px;box-shadow:0 4px 18px #0008;gap:3px}
 body #pxAthleteNav button{background:transparent;color:#C7C7CC;min-height:44px;font-size:12px;border-radius:13px}
-body #pxAthleteNav button.active,body #pxAthleteNav button.active:hover{background:#F2AE57;color:#18140F;font-weight:700}
+body #pxAthleteNav button.active,body #pxAthleteNav button.active:hover{background:#B8F03A;color:#18140F;font-weight:700}
 body #pxAthleteNav button:not(.active):hover{background:#333336;color:#F3F3F3}
-body #pxAthleteNav button:focus-visible{outline-color:#F2AE57}
+body #pxAthleteNav button:focus-visible{outline-color:#B8F03A}
 /* Completed exercise: amber state and explicit editing permission */
 #exercises .px-exercise-content{border:0;padding:0;margin:0;min-width:0;width:100%}
-#exercises .px-exercise-complete{background:#30271B;border-color:#A77D47;box-shadow:inset 3px 0 0 #F2AE57}
+#exercises .px-exercise-complete{background:#30271B;border-color:#A77D47;box-shadow:inset 3px 0 0 #B8F03A}
 #exercises .px-exercise-complete h3{color:#F3F3F3}
-#exercises .px-exercise-state{color:#F2AE57;font-size:14px;font-weight:650;margin:10px 0 6px}
-#exercises .px-exercise-edit{margin:0 0 8px;color:#F2AE57;border-color:#A77D47;background:#29241D}
+#exercises .px-exercise-state{color:#B8F03A;font-size:14px;font-weight:650;margin:10px 0 6px}
+#exercises .px-exercise-edit{margin:0 0 8px;color:#B8F03A;border-color:#A77D47;background:#29241D}
 #exercises .px-exercise-locked .px-exercise-content button:disabled{opacity:.55;cursor:not-allowed}
 #exercises .px-exercise-locked .px-exercise-content input:disabled{opacity:1;color:#E2E2E2;-webkit-text-fill-color:#E2E2E2;cursor:not-allowed}
 #exercises .px-exercise-locked .set.done{opacity:1}
-#exercises .px-exercise-content:disabled input[type=checkbox]{accent-color:#F2AE57}
+#exercises .px-exercise-content:disabled input[type=checkbox]{accent-color:#B8F03A}
 /* ProtocolX Amber Glass — restrained luminous surfaces, all roles */
-body,body.px-desktop,body.px-athlete{--px-bg:#0B0B0C;--px-panel:#141414;--px-side:#19191A;--px-accent:#F2AE57;--px-on:#18140F;--px-text:#F3F3F3;--px-muted:#B8B8BD;--px-border:#343332;background:#0B0B0C;background-image:none;color:var(--px-text);font-family:'PX Tektur Digits',-apple-system,BlinkMacSystemFont,"Segoe UI",system-ui,sans-serif;color-scheme:dark;--px-glass:linear-gradient(155deg,#191919 0%,#121212 58%,#141414 100%);--px-glass-edge:linear-gradient(145deg,#45413D 0%,#292929 38%,#302C27 70%,#635039 100%);--px-glass-shadow:0 6px 22px #0005,0 0 18px #F2AE5707,inset 0 1px 0 #ffffff05}
+body,body.px-desktop,body.px-athlete{--px-bg:#0B0B0C;--px-panel:#141414;--px-side:#19191A;--px-accent:#B8F03A;--px-on:#18140F;--px-text:#F3F3F3;--px-muted:#B8B8BD;--px-border:#343332;background:#0B0B0C;background-image:none;color:var(--px-text);font-family:'PX Tektur Digits',-apple-system,BlinkMacSystemFont,"Segoe UI",system-ui,sans-serif;color-scheme:dark;--px-glass:linear-gradient(155deg,#191919 0%,#121212 58%,#141414 100%);--px-glass-edge:linear-gradient(145deg,#45413D 0%,#292929 38%,#302C27 70%,#635039 100%);--px-glass-shadow:0 6px 22px #0005,0 0 18px #B8F03A07,inset 0 1px 0 #ffffff05}
 body :is(.exercise,.metric,.px-owner-group,.px-client-card,.px-athlete-card,.px-home-metric),body.px-desktop :is(#pxWorkspaceHeader,#pxWorkspaceNav,#pxUserTools .exercise,.px-owner-group),body #homeView :is(.px-athlete-card,.px-home-metric){background:var(--px-glass) padding-box,var(--px-glass-edge) border-box;border:1px solid transparent;border-radius:24px;box-shadow:var(--px-glass-shadow)}
-body #homeView .px-next-card{background:radial-gradient(ellipse at 100% 0%,#F2AE5712,transparent 58%),linear-gradient(155deg,#191919,#121212) padding-box,linear-gradient(145deg,#4A4135,#292929 45%,#80613C) border-box;box-shadow:0 0 26px #F2AE5710,0 6px 24px #0006}
+body #homeView .px-next-card{background:radial-gradient(ellipse at 100% 0%,#B8F03A12,transparent 58%),linear-gradient(155deg,#191919,#121212) padding-box,linear-gradient(145deg,#4A4135,#292929 45%,#80613C) border-box;box-shadow:0 0 26px #B8F03A10,0 6px 24px #0006}
 body .px-owner-group{overflow:visible}
 body .px-client-card{border-left:1px solid var(--px-border)}
 body .px-user-archived{border-left-color:#555}
 body :is(button,input,select,textarea,.px-link-button),body.px-desktop :is(button,input,select,textarea,.px-link-button){background:#19191A;color:var(--px-text);border-color:#3B3936;border-radius:12px}
-body :is(button.primary,button.active),body.px-desktop :is(button.primary,button.active),body #coachEditor>button,body #pxAthleteNav button.active{background:#F2AE57;border-color:#F2AE57;color:#18140F;box-shadow:none}
-body :is(button.primary,button.active):hover,body.px-desktop :is(button.primary,button.active):hover,body #pxAthleteNav button.active:hover{background:#E8A34D;border-color:#E8A34D;color:#18140F}
+body :is(button.primary,button.active),body.px-desktop :is(button.primary,button.active),body #coachEditor>button,body #pxAthleteNav button.active{background:#B8F03A;border-color:#B8F03A;color:#18140F;box-shadow:none}
+body :is(button.primary,button.active):hover,body.px-desktop :is(button.primary,button.active):hover,body #pxAthleteNav button.active:hover{background:#C9F65C;border-color:#C9F65C;color:#18140F}
 body button:not(.primary):not(.active):hover,body .px-link-button:hover{background:#24211E;border-color:#80613C}
 body button:disabled{cursor:not-allowed}
 body #pxAthleteNav{background:#141414f5;border:1px solid #393530;box-shadow:0 8px 26px #0009;border-radius:22px;backdrop-filter:blur(16px)}
 body #pxAthleteNav button:not(.active){background:transparent;color:#B8B8BD}
 body #homeView #pxContactTrainer{background:transparent;border:0;color:#B8B8BD;box-shadow:none}
-body #homeView :is(.px-home-metric b,.px-recent-row strong),body .metric b,body.px-desktop #pxAdminStats .metric b{color:#F2AE57}
-body #homeView .px-recent-head button{background:transparent;border:0;color:#F2AE57}
+body #homeView :is(.px-home-metric b,.px-recent-row strong),body .metric b,body.px-desktop #pxAdminStats .metric b{color:#B8F03A}
+body #homeView .px-recent-head button{background:transparent;border:0;color:#B8F03A}
 body :is(.bar,.calendar button:not(.active)){background:#242424}
-body .bar div{background:#F2AE57;box-shadow:0 0 8px #F2AE5733;border-radius:8px}
-body #analyticsView .up{color:#F2AE57}body #analyticsView .down{color:#F3A5A5}
+body .bar div{background:#B8F03A;box-shadow:0 0 8px #B8F03A33;border-radius:8px}
+body #analyticsView .up{color:#B8F03A}body #analyticsView .down{color:#F3A5A5}
 body #analyticsView .chart{overflow:visible}
 body #analyticsView .analytics-table th{color:#B8B8BD;font-weight:600}
 body #analyticsView #comparison{overflow-x:auto}
@@ -196,20 +196,20 @@ body #analyticsView .analytics-controls{margin:12px 0}
 body #analyticsView .progress-pair{gap:16px}
 body #analyticsView .metric{min-width:0}
 body #analyticsView .metric b{font-variant-numeric:tabular-nums;overflow-wrap:anywhere}
-body #analyticsView .calendar button.active{background:#F2AE57;color:#18140F;border-color:#F2AE57}
-body #analyticsView .chart [stroke="#F2AE57"]{filter:drop-shadow(0 0 3px #F2AE5733)}
+body #analyticsView .calendar button.active{background:#B8F03A;color:#18140F;border-color:#B8F03A}
+body #analyticsView .chart [stroke="#B8F03A"]{filter:drop-shadow(0 0 3px #B8F03A33)}
 body .linked,body #coachEditor .px-exercise-group{background:#171717;border-color:#4C4032;border-radius:16px}
 body .side-label.L,body .side-label.R{color:#C7C7CC}
 body .px-issued-link{background:#1B1814;border-color:#60503B}
 body #coachEditor .px-add-exercise{border-color:#60503B}
 body #trainingView .set-block{border-top:1px solid #302E2B;padding:12px 0}
 body #trainingView .set-block>.set,body #trainingView .linked>.set{background:linear-gradient(135deg,#1B1A18,#151515);border:1px solid #302D28;border-radius:16px;padding:8px;gap:7px}
-body #trainingView .set.done{opacity:1;background:radial-gradient(ellipse at 0% 0%,#F2AE5714,transparent 65%),#151515;border-color:#4A3C2B}
+body #trainingView .set.done{opacity:1;background:radial-gradient(ellipse at 0% 0%,#B8F03A14,transparent 65%),#151515;border-color:#4A3C2B}
 body #trainingView .set input:not([type=checkbox]){background:#101010;border-color:#393530;border-radius:10px;font-variant-numeric:tabular-nums}
-body #trainingView .set input[type=checkbox],body #trainingView .set-block>.head input[type=checkbox]{accent-color:#F2AE57}
-body #trainingView .set .px-linked-add{background:#191919;border-color:#393530;color:#F2AE57}
-body #exercises .px-exercise-complete{background:radial-gradient(ellipse at 100% 0%,#F2AE5717,transparent 60%),linear-gradient(145deg,#201A13,#141311) padding-box,linear-gradient(145deg,#9A7140,#43382B 45%,#80613C) border-box;border:1px solid transparent;box-shadow:0 0 22px #F2AE5714,inset 0 1px 0 #F2AE5710}
-body #exercises .px-exercise-edit{background:#201B15;border-color:#695236;color:#F2AE57}
+body #trainingView .set input[type=checkbox],body #trainingView .set-block>.head input[type=checkbox]{accent-color:#B8F03A}
+body #trainingView .set .px-linked-add{background:#191919;border-color:#393530;color:#B8F03A}
+body #exercises .px-exercise-complete{background:radial-gradient(ellipse at 100% 0%,#B8F03A17,transparent 60%),linear-gradient(145deg,#201A13,#141311) padding-box,linear-gradient(145deg,#9A7140,#43382B 45%,#80613C) border-box;border:1px solid transparent;box-shadow:0 0 22px #B8F03A14,inset 0 1px 0 #B8F03A10}
+body #exercises .px-exercise-edit{background:#201B15;border-color:#695236;color:#B8F03A}
 body #exercises .px-exercise-locked .px-exercise-content input:disabled{color:#E2E2E2;-webkit-text-fill-color:#E2E2E2}
 body .sticky-status{background:#0B0B0C;border-color:#34302C}
 @media(min-width:1000px){body.px-desktop #analyticsView .metrics{gap:14px}body.px-desktop #analyticsView .analytics-controls{max-width:260px}body.px-desktop #analyticsView .progress-pair{grid-template-columns:repeat(2,minmax(0,1fr))}}
@@ -256,7 +256,7 @@ body #homeView button.px-records-link small{padding-right:7px}
 body #analyticsView #metrics{grid-template-columns:repeat(2,minmax(0,1fr))}body #analyticsView #metrics>.metric:last-child{grid-column:1/-1}@media(min-width:1000px){body.px-desktop #analyticsView #metrics{grid-template-columns:repeat(3,minmax(0,1fr))}body.px-desktop #analyticsView #metrics>.metric:last-child{grid-column:auto}}
 
 /* Athlete Stats v1.1 — independent indices, no aggregate score */
-body #homeView .px-stats-home{padding:16px;margin:0 0 12px}.px-stats-header{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:16px}.px-stats-header h3{margin:0;color:var(--px-text);font-size:17px}.px-stats-header>span{font-size:12px;color:var(--px-muted)}.px-stats-mini{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:5px}.px-stats-cell{display:flex;flex-direction:column;align-items:center;gap:6px;min-width:0;padding:9px 2px;background:#19191A;border:1px solid #393530;border-radius:10px}.px-stats-cell>b{font-size:12px;color:#F2AE57}.px-stats-cell>strong{font-size:20px;font-variant-numeric:tabular-nums}.px-stats-cell>small{font-size:10px;color:var(--px-muted)}body #homeView .px-stats-open{width:100%;margin-top:14px;min-height:44px;border-color:#695236;color:#F2AE57}.px-stats-radar{padding:12px;margin:16px 0}.px-stats-radar svg{width:100%;height:auto;max-height:300px;display:block}.px-stats-radar p{font-size:12px;text-align:center;margin:0 0 8px}.px-stats-detail{padding:16px;margin:0 0 12px}.px-stats-detail-title{display:flex;align-items:center;justify-content:space-between;gap:12px}.px-stats-detail-title h3{margin:0;font-size:16px}.px-stats-detail-title strong{color:#F2AE57;font-size:22px}.px-stats-detail>small{display:block;color:var(--px-muted);margin-top:6px}.px-stats-detail p{font-size:13px;margin:8px 0 0}.px-stats-disclaimer{font-size:12px;line-height:1.5}
+body #homeView .px-stats-home{padding:16px;margin:0 0 12px}.px-stats-header{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:16px}.px-stats-header h3{margin:0;color:var(--px-text);font-size:17px}.px-stats-header>span{font-size:12px;color:var(--px-muted)}.px-stats-mini{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:5px}.px-stats-cell{display:flex;flex-direction:column;align-items:center;gap:6px;min-width:0;padding:9px 2px;background:#19191A;border:1px solid #393530;border-radius:10px}.px-stats-cell>b{font-size:12px;color:#B8F03A}.px-stats-cell>strong{font-size:20px;font-variant-numeric:tabular-nums}.px-stats-cell>small{font-size:10px;color:var(--px-muted)}body #homeView .px-stats-open{width:100%;margin-top:14px;min-height:44px;border-color:#695236;color:#B8F03A}.px-stats-radar{padding:12px;margin:16px 0}.px-stats-radar svg{width:100%;height:auto;max-height:300px;display:block}.px-stats-radar p{font-size:12px;text-align:center;margin:0 0 8px}.px-stats-detail{padding:16px;margin:0 0 12px}.px-stats-detail-title{display:flex;align-items:center;justify-content:space-between;gap:12px}.px-stats-detail-title h3{margin:0;font-size:16px}.px-stats-detail-title strong{color:#B8F03A;font-size:22px}.px-stats-detail>small{display:block;color:var(--px-muted);margin-top:6px}.px-stats-detail p{font-size:13px;margin:8px 0 0}.px-stats-disclaimer{font-size:12px;line-height:1.5}
 
 /* Athlete characteristics and measurements */
 body #homeView .px-stats-mini{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}.px-stats-cell{align-items:flex-start;padding:12px;gap:6px}.px-stats-cell:last-child{grid-column:1/-1}.px-stats-cell>b{font-size:13px;font-weight:600;overflow-wrap:anywhere}.px-stats-cell>small{font-size:12px}.px-measure-card{padding:16px;margin:16px 0}.px-measure-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin:16px 0}.px-measure-grid label{display:flex;flex-direction:column;gap:6px;min-width:0}.px-measure-grid :is(input,select){width:100%;min-width:0;min-height:44px}.px-measure-grid label:has(#pxMeasureMethod){grid-column:1/-1}.px-measure-card>button{width:100%;min-height:44px}.px-measure-entry{padding:12px 0;border-bottom:1px solid var(--px-border)}.px-measure-entry:last-child{border-bottom:0}.px-measure-entry p{margin:5px 0}.px-measure-entry strong{color:var(--px-accent)}#pxMeasurementStatus{min-height:1.4em}body.px-desktop #measurementsView .px-measure-grid{grid-template-columns:repeat(3,minmax(0,1fr))}
@@ -340,7 +340,7 @@ body #nutritionView .px-n-macro{margin:12px 0;display:grid;gap:5px}
 body #nutritionView .px-n-macro-line,body #nutritionView .px-n-row{display:flex;align-items:center;justify-content:space-between;gap:8px;font-size:13px}
 body #nutritionView .px-n-track{height:5px;border-radius:6px;background:#393530;overflow:hidden}
 body #nutritionView .px-n-track>span{display:block;height:100%;border-radius:6px;background:var(--px-accent)}
-body #nutritionView .px-n-ok{color:#8FB69C}body #nutritionView .px-n-under{color:#F2AE57}body #nutritionView .px-n-over{color:#E8A19A}
+body #nutritionView .px-n-ok{color:#8FB69C}body #nutritionView .px-n-under{color:#B8F03A}body #nutritionView .px-n-over{color:#E8A19A}
 body #nutritionView .px-n-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin:12px 0}
 body #nutritionView label{display:grid;gap:5px;min-width:0;font-size:12px;color:var(--px-muted)}
 body #nutritionView .px-n-wide{grid-column:1/-1}
@@ -386,7 +386,7 @@ body #nutritionView .px-n-sources small{display:block;margin-top:8px;font-size:1
 @media(max-width:600px){body #nutritionView #pxNOnline{margin-top:16px;margin-bottom:20px}}
 body #login #manualLogin:not([hidden])+ #retryLogin:not([hidden]){margin-top:12px}
 /* Consistent inset for every native single-select, including dynamic editors. */
-body select:not([multiple]){-webkit-appearance:none;appearance:none;padding-inline-end:36px!important;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16' fill='none'%3E%3Cpath d='M4 6l4 4 4-4' stroke='%23F2AE57' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E")!important;background-position:right 12px center!important;background-size:16px 16px!important;background-repeat:no-repeat!important}
+body select:not([multiple]){-webkit-appearance:none;appearance:none;padding-inline-end:36px!important;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16' fill='none'%3E%3Cpath d='M4 6l4 4 4-4' stroke='%23B8F03A' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E")!important;background-position:right 12px center!important;background-size:16px 16px!important;background-repeat:no-repeat!important}
 @media(forced-colors:active){body select:not([multiple]){-webkit-appearance:menulist;appearance:auto;padding-inline-end:12px!important;background-image:none!important}}
 #pxNPieceHint{display:block;color:var(--px-muted)}
 #pxNPieceHint[hidden],#pxNFormError:empty{display:none}
@@ -412,7 +412,7 @@ body #trainingView #exercises .set.px-no-side{grid-template-columns:repeat(2,min
 body #trainingView #exercises .set.px-has-side{grid-template-columns:20px repeat(2,minmax(0,1fr))}
 body #trainingView #exercises .set.done{opacity:1;border-color:#695236}
 body #trainingView #exercises .head .px-linked-add{margin:0 0 0 auto;min-width:40px;min-height:40px;padding:4px 8px;line-height:1;font-size:18px}
-body #trainingView #exercises .set-block.px-set-complete{border-color:#695236;background:rgba(242,174,87,.05)}
+body #trainingView #exercises .set-block.px-set-complete{border-color:#695236;background:rgba(184,240,58,.05)}
 body #trainingView #exercises .px-set-toggle{flex:1;min-width:0;min-height:40px;margin:0;padding:2px 4px;background:transparent;border:0;color:inherit;text-align:left;display:flex;align-items:center;gap:8px;flex-wrap:wrap}
 body #trainingView #exercises .px-set-toggle::after{content:'›';margin-left:auto;color:var(--px-accent);font:18px Roboto,sans-serif}
 body #trainingView #exercises .px-set-toggle[aria-expanded=true]::after{transform:rotate(90deg)}
