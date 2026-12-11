@@ -497,29 +497,33 @@ body #homeView :is(.px-athlete-card,.px-home-metric){
   -webkit-backdrop-filter:blur(22px);
 }
 
-/* Home top header + compact circular avatar */
+/* Home top header + compact squircle avatar aligned to card grid */
 body #homeView .px-home-top{
   display:flex;
-  align-items:flex-start;
+  align-items:center;
   justify-content:space-between;
   gap:12px;
+  width:100%;
   margin-bottom:14px;
 }
+body #homeView .px-home-top>div{min-width:0;flex:1}
 body #homeView .px-home-top .px-athlete-title{margin:0 0 4px}
 body #homeView .px-home-top #pxGreeting{margin:0}
 body #homeView .px-top-avatar{
-  flex:0 0 40px;
-  width:40px;
-  height:40px;
-  min-height:40px;
-  padding:0;
-  border-radius:50%!important;
+  flex:0 0 44px;
+  width:44px!important;
+  height:44px!important;
+  min-width:44px!important;
+  min-height:44px!important;
+  padding:0!important;
+  margin:0!important;
+  border-radius:14px!important;
   background:rgba(255,255,255,0.08)!important;
   border:1.5px solid rgba(184,240,58,0.65)!important;
   color:var(--px-text)!important;
   font-family:'Tektur',sans-serif;
   font-weight:700;
-  font-size:15px;
+  font-size:16px;
 }
 
 /* Top metrics bento grid */
@@ -695,8 +699,9 @@ body #pxAthleteNav button.active{
   color:#11130E!important;
 }
 
-/* Avatars */
+/* Avatars: rounded squircle matching design */
 .px-avatar,body #profileView .px-profile-avatar{
+  border-radius:20px!important;
   border-color:rgba(184,240,58,0.55)!important;
   background:rgba(255,255,255,0.08)!important;
 }
