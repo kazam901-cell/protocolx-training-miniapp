@@ -462,23 +462,26 @@ body.px-athlete .px-staff-brand{display:none!important}
    backdrop-blur cards, pill CTAs, preserving Tektur + Roboto
    ===================================================== */
 body,body.px-desktop,body.px-athlete{
-  --px-bg:#080907;
-  --px-panel:rgba(255,255,255,0.065);
-  --px-panel-hover:rgba(255,255,255,0.10);
-  --px-side:rgba(255,255,255,0.055);
+  --px-bg:#0D0E0A;
+  --px-panel:rgba(255,255,255,0.08);
+  --px-panel-hover:rgba(255,255,255,0.12);
+  --px-side:rgba(255,255,255,0.065);
   --px-accent:#B8F03A;
   --px-accent-hover:#C9F65C;
   --px-on:#11130E;
   --px-text:#F6F7F4;
-  --px-muted:#A8ADA2;
-  --px-border:rgba(255,255,255,0.12);
-  background-color:#080907!important;
+  --px-muted:#B4B8AE;
+  --px-border:rgba(255,255,255,0.14);
+  background-color:#0D0E0A!important;
   background-image:
-    radial-gradient(ellipse 85% 50% at 78% 4%,rgba(148,196,42,0.34) 0%,rgba(110,146,32,0.12) 45%,transparent 75%),
-    radial-gradient(ellipse 75% 45% at 15% 42%,rgba(176,106,56,0.24) 0%,rgba(130,78,42,0.08) 50%,transparent 78%),
-    radial-gradient(ellipse 80% 50% at 80% 88%,rgba(122,148,46,0.22) 0%,transparent 72%)!important;
+    radial-gradient(ellipse 110% 55% at 82% 8%,rgba(124,164,36,0.58) 0%,rgba(86,116,26,0.30) 42%,transparent 76%),
+    radial-gradient(ellipse 95% 50% at 12% 48%,rgba(164,104,54,0.44) 0%,rgba(118,74,38,0.22) 48%,transparent 78%),
+    radial-gradient(ellipse 90% 45% at 88% 72%,rgba(116,142,42,0.34) 0%,transparent 72%),
+    linear-gradient(180deg,#1F2910 0%,#211A12 52%,#0B0C09 100%)!important;
+  background-size:100% 100%!important;
   background-repeat:no-repeat!important;
   background-attachment:fixed!important;
+  min-height:100vh!important;
   color:var(--px-text);
 }
 
