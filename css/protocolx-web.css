@@ -806,3 +806,202 @@ body #nutritionView .px-n-meal-head h3,
 body #trainingView .px-exercise-toggle::after,
 body #trainingView .px-exercise-tools>summary,
 body #trainingView #exercises .px-exercise-state{font-family:'PX Tektur Digits','Roboto',Arial,sans-serif!important;}
+
+/* =====================================================
+   UNIFIED SPACING POLISH PASS (2026-12-12)
+   Consistent 16px screen gutter, 12px card rhythm,
+   generous 16-18px insets inside 26px glass cards,
+   clean clearance above floating bottom nav
+   ===================================================== */
+body.px-athlete main{
+  padding:18px 16px calc(112px + env(safe-area-inset-bottom))!important;
+}
+body:not(.px-athlete) main{
+  padding:16px 14px 40px;
+}
+body #pxAthleteBrand{
+  margin:4px auto 20px!important;
+}
+body #pxAthletePreviewBar:not([hidden]){
+  margin:0 0 18px!important;
+  padding:14px 16px!important;
+  gap:10px!important;
+  border-radius:20px!important;
+}
+
+/* Home Hero Bento: balanced height now that workout title is hidden */
+body #homeView .px-bento-hero{
+  gap:10px!important;
+  margin-bottom:14px!important;
+}
+body #homeView .px-bento-hero .px-athlete-card{
+  min-height:132px!important;
+  padding:16px 16px 14px!important;
+}
+body #homeView .px-home-metrics{
+  gap:10px!important;
+  margin-bottom:10px!important;
+}
+body #homeView .px-home-metric{
+  padding:14px 16px!important;
+  min-height:76px!important;
+}
+body #homeView .px-recent-card,
+body #homeView .px-stats-home.px-stats-radar{
+  padding:16px 18px!important;
+  margin-bottom:14px!important;
+}
+
+/* Training cards: give text & chevron room inside 26px rounded corners */
+body #trainingView #exercises{
+  display:grid;
+  gap:10px;
+  margin-top:12px;
+}
+body #trainingView #exercises .exercise{
+  margin:0!important;
+  padding:14px 18px!important;
+}
+body #trainingView .px-exercise-body{
+  margin-top:12px!important;
+}
+body #trainingView .px-exercise-toggle{
+  column-gap:12px!important;
+  padding:4px 0!important;
+}
+body #trainingView #exercises .set-block{
+  padding:12px!important;
+  margin:8px 0!important;
+  border-radius:18px!important;
+}
+body #trainingView #exercises .set{
+  gap:8px!important;
+  padding:8px!important;
+  border-radius:16px!important;
+}
+body #trainingView #exercises .set input:not([type=checkbox]){
+  padding:10px 8px!important;
+  min-height:42px;
+}
+body #trainingView #tabs{
+  gap:8px!important;
+  margin:14px 0 16px!important;
+}
+body #trainingView #tabs button{
+  padding:10px 14px!important;
+  min-height:42px;
+}
+body #trainingView .px-standalone-card{
+  padding:16px 18px!important;
+  gap:12px!important;
+  margin:12px 0!important;
+  border-radius:22px!important;
+}
+body #trainingView #finishBtn{
+  width:100%;
+  min-height:48px;
+  margin-top:12px;
+}
+
+/* Nutrition, Analytics, Profile, Measurements, Records & Stats */
+body #nutritionView .px-n-date{
+  gap:8px!important;
+  margin:14px 0 16px!important;
+}
+body #nutritionView .px-athlete-card{
+  padding:16px 18px!important;
+  margin:0 0 12px!important;
+}
+body #nutritionView .px-n-food,
+body #nutritionView .px-n-weekrow{
+  padding:12px 0!important;
+  gap:12px!important;
+}
+body #analyticsView .exercise{
+  padding:16px 18px!important;
+  margin:0 0 12px!important;
+}
+body #analyticsView .metrics{
+  gap:10px!important;
+  margin:12px 0!important;
+}
+body #analyticsView .progress-pair{
+  gap:10px!important;
+  margin:12px 0!important;
+}
+body #analyticsView .calendar{
+  gap:6px!important;
+  margin:10px 0!important;
+}
+body #profileView .px-profile-identity{
+  padding:16px 18px!important;
+  gap:14px!important;
+}
+body #profileView .px-profile-heading{
+  margin:20px 0 10px!important;
+}
+body #profileView .px-profile-grid{
+  gap:10px!important;
+  margin-bottom:14px!important;
+}
+body #profileView .px-profile-menu{
+  padding:4px 18px!important;
+  margin-bottom:14px!important;
+}
+body #profileView .px-profile-menu-item{
+  padding:14px 0!important;
+}
+body #profileView .px-profile-refresh{
+  min-height:46px;
+  margin-top:6px;
+}
+body #measurementsView .px-measure-card{
+  padding:16px 18px!important;
+  margin:12px 0!important;
+}
+body #measurementsView .px-measure-grid{
+  gap:10px!important;
+  margin:14px 0!important;
+}
+body #recordsView .px-record-item,
+body #statsView .px-stats-detail{
+  padding:14px 18px!important;
+  margin:0 0 10px!important;
+}
+
+/* Coach, Library & Users cards + pill buttons */
+body #coachView .px-coach-day,
+body #coachView .px-coach-standalone,
+body #coachView .px-custom-exercise,
+body #libraryView .exercise,
+body #usersView .px-owner-group{
+  padding:16px 18px!important;
+}
+body #coachView>button.primary{
+  width:100%;
+  min-height:48px;
+  margin:8px 0 24px!important;
+}
+body #usersView #pxUserTools .exercise{
+  padding:18px!important;
+  margin:0 0 14px!important;
+}
+body #usersView .px-owner-body{
+  gap:12px!important;
+  padding:0 16px 16px!important;
+}
+body #usersView .px-client-card{
+  padding:16px!important;
+}
+body :is(button.compact,.px-user-actions button,.px-client-shortcuts button){
+  padding:10px 14px!important;
+  min-height:42px;
+}
+body #pxAthleteNav{
+  padding:5px!important;
+  gap:3px!important;
+}
+body #pxAthleteNav button{
+  padding:10px 4px!important;
+  min-height:44px!important;
+}
