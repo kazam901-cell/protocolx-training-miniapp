@@ -447,6 +447,16 @@ function pxActiveVoiceExercise(fallbackEx){
   }
   return list.find(x=>x.prefix===fallbackEx.prefix)||fallbackEx;
 }
+function pxVoiceUi(fallbackEx){
+  const ex=pxActiveVoiceExercise(fallbackEx);
+  const card=$('exercises')?.querySelector(`.exercise[data-exercise-prefix="${ex.prefix}"]`)||$('exercises')?.querySelector('.exercise[data-exercise-prefix]');
+  return {
+    ex,
+    voiceBar:card?.querySelector('.px-voice-bar')||null,
+    voiceBtn:card?.querySelector('.px-voice-btn')||null,
+    voiceStatus:card?.querySelector('.px-voice-status')||null
+  };
+}
 async function pxToggleVoiceSet(e,card,voiceBtn,voiceStatus,voiceBar){
   if(pxVoiceRec){try{pxVoiceRec.stop();}catch(err){}return;}
   const SR=window.SpeechRecognition||window.webkitSpeechRecognition;
@@ -466,6 +476,8 @@ async function pxToggleVoiceSet(e,card,voiceBtn,voiceStatus,voiceBar){
       if(parsed){
         const summary=pxApplyVoiceSet(targetEx,parsed);
         status('Голос: '+summary);
+        const ui=pxVoiceUi(targetEx);
+        if(ui.voiceStatus){ui.voiceStatus.hidden=false;ui.voiceStatus.textContent='Записано: '+summary;}
         return true;
       }
     }
@@ -473,26 +485,34 @@ async function pxToggleVoiceSet(e,card,voiceBtn,voiceStatus,voiceBar){
   };
   rec.onresult=ev=>{
     handled=true;
-    const idx=ev.results.length-1;
-    const res=ev.results[idx];
-    lastAlts=Array.from(res||[]).map(x=>x.transcript).filter(Boolean);
-    if(lastAlts[0]&&voiceStatus.isConnected){voiceStatus.hidden=false;voiceStatus.textContent='Услышано: «'+lastAlts[0]+'»';}
-    if(res?.isFinal&&idx>lastFinalIdx){
-      lastFinalIdx=idx;
-      if(!tryApply(lastAlts)&&voiceStatus.isConnected){
-        voiceStatus.hidden=false;
-        voiceStatus.textContent='Не распознано: «'+(lastAlts[0]||'')+'». Пример: «100 на 8»';
+    const startIdx=Math.max(0,ev.resultIndex||0);
+    for(let i=startIdx;i<ev.results.length;i++){
+      const res=ev.results[i];
+      const alts=Array.from(res||[]).map(x=>x.transcript).filter(Boolean);
+      const ui=pxVoiceUi(e);
+      if(alts[0]&&ui.voiceStatus){ui.voiceStatus.hidden=false;ui.voiceStatus.textContent='Услышано: «'+alts[0]+'»';}
+      if(res?.isFinal&&i>lastFinalIdx){
+        lastFinalIdx=i;
+        lastAlts=[];
+        if(!tryApply(alts)&&ui.voiceStatus){
+          ui.voiceStatus.hidden=false;
+          ui.voiceStatus.textContent='Не распознано: «'+(alts[0]||'')+'». Пример: «100 на 8»';
+        }
+      }else if(!res?.isFinal&&alts.length){
+        lastAlts=alts;
       }
-      lastAlts=[];
     }
   };
   rec.onerror=ev=>{
+    if(ev.error==='aborted'||ev.error==='no-speech')return;
     handled=true;
+    const ui=pxVoiceUi(e);
+    if(!ui.voiceBar||!ui.voiceStatus)return;
     if(['not-allowed','service-not-allowed','network','audio-capture'].includes(ev.error)){
       try{localStorage.removeItem('pxMicGranted');}catch(err){}
-      pxShowVoiceFallback(e,voiceBar,voiceStatus,'Микрофон WebView недоступен ('+ev.error+'). Нажмите на поле ниже и используйте микрофон на клавиатуре:');
-    }else if(ev.error!=='no-speech'){
-      pxShowVoiceFallback(e,voiceBar,voiceStatus,'Ошибка диктовки ('+ev.error+'). Можно надиктовать через микрофон клавиатуры ниже:');
+      pxShowVoiceFallback(ui.ex,ui.voiceBar,ui.voiceStatus,'Микрофон WebView недоступен ('+ev.error+'). Нажмите на поле ниже и используйте микрофон на клавиатуре:');
+    }else{
+      pxShowVoiceFallback(ui.ex,ui.voiceBar,ui.voiceStatus,'Ошибка диктовки ('+ev.error+'). Можно надиктовать через микрофон клавиатуры ниже:');
     }
   };
   rec.onend=()=>{
@@ -500,10 +520,12 @@ async function pxToggleVoiceSet(e,card,voiceBtn,voiceStatus,voiceBar){
     for(const b of $('exercises').querySelectorAll('.px-voice-btn')){b.classList.remove('px-voice-listening');b.textContent='🎙 Надиктовать подход';}
     if(lastAlts.length){
       tryApply(lastAlts);
+      lastAlts=[];
       return;
     }
-    if(!handled&&voiceStatus.isConnected&&voiceStatus.textContent.startsWith('Скажите')){
-      pxShowVoiceFallback(e,voiceBar,voiceStatus,'Микрофон WebView не вернул текст — используйте микрофон клавиатуры в поле ниже:');
+    const ui=pxVoiceUi(e);
+    if(!handled&&ui.voiceStatus&&ui.voiceBar&&ui.voiceStatus.textContent.startsWith('Скажите')){
+      pxShowVoiceFallback(ui.ex,ui.voiceBar,ui.voiceStatus,'Микрофон WebView не вернул текст — используйте микрофон клавиатуры в поле ниже:');
     }
   };
   try{rec.start();}catch(err){pxVoiceRec=null;voiceBtn.classList.remove('px-voice-listening');voiceBtn.textContent='🎙 Надиктовать подход';pxShowVoiceFallback(e,voiceBar,voiceStatus,'Не удалось запустить микрофон ('+(err.message||err)+'). Используйте микрофон клавиатуры:');}
