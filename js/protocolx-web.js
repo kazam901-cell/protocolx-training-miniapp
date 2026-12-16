@@ -19,8 +19,10 @@ function pxInitTelegram() {
   if (!tg) return null;
   try { if (typeof tg.ready === 'function') tg.ready(); } catch (e) {}
   try { if (typeof tg.expand === 'function') tg.expand(); } catch (e) {}
-  try { if (typeof tg.setHeaderColor === 'function') tg.setHeaderColor('#0B0B0C'); } catch (e) {}
-  try { if (typeof tg.setBackgroundColor === 'function') tg.setBackgroundColor('#0B0B0C'); } catch (e) {}
+  try { if (typeof tg.requestFullscreen === 'function') tg.requestFullscreen(); } catch (e) {}
+  try { if (typeof tg.disableVerticalSwipes === 'function') tg.disableVerticalSwipes(); } catch (e) {}
+  try { if (typeof tg.setHeaderColor === 'function') tg.setHeaderColor('#0B0D09'); } catch (e) {}
+  try { if (typeof tg.setBackgroundColor === 'function') tg.setBackgroundColor('#0B0D09'); } catch (e) {}
   return tg;
 }
 

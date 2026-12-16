@@ -1403,6 +1403,29 @@ body #usersView #pxUserTools .tools button{
   min-height:46px!important;
   border-radius:16px!important;
 }
+
+/* Full-screen adaptive layout & iPhone Dynamic Island / safe-area support */
+html,body{
+  width:100%;
+  min-height:100dvh;
+  min-height:var(--tg-viewport-stable-height,100dvh);
+  overflow-x:clip;
+}
+@media(max-width:999px){
+  body main,
+  body.px-desktop main,
+  body.px-athlete main{
+    width:100%!important;
+    max-width:100%!important;
+    margin:0!important;
+    padding:calc(12px + var(--tg-safe-area-inset-top,env(safe-area-inset-top,0px)) + var(--tg-content-safe-area-inset-top,0px)) max(14px,var(--tg-safe-area-inset-right,env(safe-area-inset-right,0px))) calc(96px + var(--tg-safe-area-inset-bottom,env(safe-area-inset-bottom,0px))) max(14px,var(--tg-safe-area-inset-left,env(safe-area-inset-left,0px)))!important;
+  }
+  body #pxAthleteNav,
+  body #pxRestTimer{
+    width:calc(100vw - 24px)!important;
+    max-width:560px!important;
+  }
+}
 .px-voice-fallback{
   display:grid;
   grid-template-columns:minmax(0,1fr) auto;
