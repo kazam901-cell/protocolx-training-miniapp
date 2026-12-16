@@ -576,16 +576,28 @@ function pxReorderExercisesDom(){
   const box=$('exercises');if(!box)return;
   const cards=[...box.querySelectorAll(':scope > .exercise[data-exercise-prefix]')];
   if(cards.length<2)return;
-  const firstComplete=cards.find(c=>c.classList.contains('px-exercise-complete'));
-  if(!firstComplete)return;
-  const anchor=cards.find(c=>!c.classList.contains('px-exercise-complete'))?null:firstComplete;
-  const inc=cards.filter(c=>!c.classList.contains('px-exercise-complete'));
-  const comp=cards.filter(c=>c.classList.contains('px-exercise-complete'));
+  const isOpen=c=>!!pxOpenExercises.get(c.dataset.exercisePrefix);
+  const inc=cards.filter(c=>!c.classList.contains('px-exercise-complete')).sort((a,b)=>Number(isOpen(b))-Number(isOpen(a)));
+  const comp=cards.filter(c=>c.classList.contains('px-exercise-complete')).sort((a,b)=>Number(isOpen(b))-Number(isOpen(a)));
   const tail=[...box.children].filter(el=>!el.matches('.exercise[data-exercise-prefix]'));
   const desired=[...inc,...comp,...tail];
   let changed=false;
   for(let i=0;i<desired.length;i++){if(box.children[i]!==desired[i]){changed=true;break;}}
   if(changed)desired.forEach(el=>box.append(el));
+}
+function pxToggleExerciseCard(card,e){
+  const willOpen=!pxOpenExercises.get(e.prefix);
+  if(willOpen){
+    for(const other of $('exercises').querySelectorAll('.exercise[data-exercise-prefix]')){
+      if(other!==card&&pxOpenExercises.get(other.dataset.exercisePrefix))pxSetExerciseOpen(other,false);
+    }
+  }
+  pxSetExerciseOpen(card,willOpen);
+  if(willOpen){
+    const firstEx=$('exercises').querySelector(':scope > .exercise[data-exercise-prefix]');
+    if(firstEx&&firstEx!==card)$('exercises').insertBefore(card,firstEx);
+    requestAnimationFrame(()=>card.scrollIntoView({behavior:'smooth',block:'start'}));
+  }
 }
 function pxSyncAutoFold(card,complete,editing){
   const prefix=card.dataset.exercisePrefix,contentEl=card.querySelector('.px-exercise-content'),inside=contentEl?contentEl.contains(document.activeElement):false;
@@ -725,7 +737,7 @@ const sCur=session(),exercises=entries(key(),db[key()]).sort((a,b)=>Number(exerc
 for(const e of exercises){
 let card=node('div','');card.className='exercise';card.dataset.exercisePrefix=e.prefix;
 let heading=node('h3','');heading.className='px-exercise-heading';
-const title=btn('',()=>pxSetExerciseOpen(card,!pxOpenExercises.get(e.prefix)),'px-exercise-toggle');
+const title=btn('',()=>pxToggleExerciseCard(card,e),'px-exercise-toggle');
 title.append(node('span',`${e.i+1}. ${e.name}`),node('small',`${e.count} × ${e.a[2]}${e.timed?' сек':''}${e.rest>0?' · отдых '+e.rest+'с':''}`));
 let lockState=node('span','');lockState.className='px-exercise-state';lockState.hidden=true;title.append(lockState);
 title.setAttribute('aria-controls','px-exercise-body-'+e.prefix);heading.append(title);card.append(heading);

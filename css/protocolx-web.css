@@ -1443,6 +1443,9 @@ html,body{
   font-family:'PX Tektur Digits',sans-serif;
   font-variant-numeric:tabular-nums;
 }
+#trainingView .exercise[data-exercise-prefix]{
+  scroll-margin-top:calc(14px + var(--tg-safe-area-inset-top,env(safe-area-inset-top,0px)) + var(--tg-content-safe-area-inset-top,0px));
+}
 .px-voice-fallback{
   display:grid;
   grid-template-columns:minmax(0,1fr) auto;
