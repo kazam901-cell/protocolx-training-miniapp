@@ -1446,6 +1446,174 @@ html,body{
 #trainingView .exercise[data-exercise-prefix]{
   scroll-margin-top:calc(14px + var(--tg-safe-area-inset-top,env(safe-area-inset-top,0px)) + var(--tg-content-safe-area-inset-top,0px));
 }
+
+/* =====================================================
+   GLOBAL CARD & BUTTON ALIGNMENT PASS (ALL VIEWS)
+   ===================================================== */
+
+/* 1. Users / Clients view: uniform 2-col shortcuts, full-width primary & plan buttons */
+body.px-desktop #usersView .px-client-shortcuts{
+  display:grid!important;
+  grid-template-columns:repeat(2,minmax(0,1fr))!important;
+  grid-auto-rows:1fr!important;
+  gap:8px!important;
+  margin:12px 0!important;
+  align-items:stretch!important;
+}
+body.px-desktop #usersView .px-client-shortcuts button{
+  width:100%!important;
+  height:100%!important;
+  min-height:46px!important;
+  border-radius:16px!important;
+  margin:0!important;
+  padding:8px 10px!important;
+  flex:none!important;
+}
+body.px-desktop #usersView .px-client-shortcuts button:nth-child(1),
+body.px-desktop #usersView .px-client-shortcuts button:nth-child(2){
+  grid-column:1 / -1!important;
+}
+body.px-desktop #usersView #pxAdminStats{
+  display:grid!important;
+  grid-template-columns:repeat(3,minmax(0,1fr))!important;
+  gap:8px!important;
+}
+body.px-desktop #usersView #pxAdminStats .metric{
+  display:flex!important;
+  flex-direction:column!important;
+  justify-content:space-between!important;
+  padding:12px 10px!important;
+  min-height:82px!important;
+  border-radius:18px!important;
+}
+
+/* 2. Home Bento Hero: equal bottom buttons */
+body #homeView .px-bento-hero .px-athlete-card{
+  display:flex!important;
+  flex-direction:column!important;
+  justify-content:space-between!important;
+}
+body #homeView .px-bento-hero .px-athlete-card button{
+  width:100%!important;
+  min-height:44px!important;
+  border-radius:16px!important;
+  margin-top:auto!important;
+}
+
+/* 3. Nutrition view: aligned date bar, 2-col goal grid, full-width actions */
+body #nutritionView .px-n-date{
+  display:grid!important;
+  grid-template-columns:44px minmax(0,1fr) 44px!important;
+  gap:8px!important;
+  align-items:center!important;
+}
+body #nutritionView .px-n-date button{
+  width:44px!important;
+  height:44px!important;
+  min-height:44px!important;
+  padding:0!important;
+  border-radius:14px!important;
+}
+body #nutritionView .px-n-date input{
+  height:44px!important;
+  min-height:44px!important;
+  border-radius:14px!important;
+}
+body #nutritionView .px-n-goal-grid{
+  display:grid!important;
+  grid-template-columns:repeat(2,minmax(0,1fr))!important;
+  gap:8px!important;
+}
+body #nutritionView .px-n-goal-grid label{
+  min-width:0;
+  display:flex;
+  flex-direction:column;
+  justify-content:space-between;
+  gap:5px;
+}
+body #nutritionView .px-n-goal-grid input{
+  width:100%!important;
+  min-width:0!important;
+  min-height:42px!important;
+  border-radius:12px!important;
+}
+body #nutritionView .px-n-full,
+body #nutritionView #pxNGoalSave,
+body #nutritionView #pxNCommentSave,
+body #nutritionView #pxNReopen{
+  width:100%!important;
+  min-height:46px!important;
+  border-radius:16px!important;
+}
+body #nutritionView .px-n-food-actions{
+  display:grid!important;
+  grid-template-columns:repeat(2,minmax(0,1fr))!important;
+  gap:8px!important;
+}
+body #nutritionView .px-n-food-actions button{
+  width:100%!important;
+  min-height:38px!important;
+  border-radius:12px!important;
+}
+
+/* 4. Coach Program Editor & Library */
+body #coachView #coachEditor .px-coach-actions{
+  display:grid!important;
+  grid-template-columns:repeat(2,minmax(0,1fr))!important;
+  gap:8px!important;
+}
+body #coachView #coachEditor .px-coach-actions button{
+  width:100%!important;
+  min-height:42px!important;
+  border-radius:14px!important;
+  padding:8px 10px!important;
+}
+body #coachView #coachEditor .px-coach-actions button:last-child:nth-child(odd){
+  grid-column:1 / -1!important;
+}
+body #coachView #coachEditor .px-coach-fields{
+  grid-template-columns:repeat(2,minmax(0,1fr))!important;
+  gap:10px!important;
+}
+body #coachView #coachEditor .px-coach-fields label:has(textarea){
+  grid-column:1 / -1!important;
+}
+body #coachView #coachEditor .px-coach-fields :is(input,select){
+  min-height:42px!important;
+  border-radius:12px!important;
+}
+body #coachView .px-custom-row{
+  grid-template-columns:repeat(2,minmax(0,1fr))!important;
+}
+body #coachView .px-custom-exercise>button,
+body #coachView>button.primary{
+  width:100%!important;
+  min-height:48px!important;
+  border-radius:16px!important;
+}
+body #libraryView .tools{
+  display:grid!important;
+  grid-template-columns:repeat(2,minmax(0,1fr))!important;
+  gap:8px!important;
+}
+body #libraryView .tools select{
+  width:100%!important;
+  min-height:44px!important;
+  border-radius:14px!important;
+}
+
+/* 5. Analytics & Profile buttons */
+body #analyticsView .progress-nav button,
+body #analyticsView .head button{
+  min-height:42px!important;
+  border-radius:14px!important;
+}
+body #profileView .px-profile-refresh,
+body #profileView #pxProfileSave{
+  width:100%!important;
+  min-height:48px!important;
+  border-radius:16px!important;
+}
 .px-voice-fallback{
   display:grid;
   grid-template-columns:minmax(0,1fr) auto;
