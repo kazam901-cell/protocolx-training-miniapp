@@ -1073,7 +1073,7 @@ body #pxAthleteNav button{
     grid-auto-rows:1fr!important;
     gap:8px!important;
   }
-  html body.px-desktop #app #pxWorkspaceNav button{
+  html body.px-desktop #app #pxWorkspaceNav button:not([hidden]){
     width:100%!important;
     height:100%!important;
     min-height:46px!important;
