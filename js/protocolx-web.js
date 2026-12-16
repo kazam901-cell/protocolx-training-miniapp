@@ -362,7 +362,17 @@ function pxShowVoiceFallback(e,voiceBar,voiceStatus,msg){
     const summary=pxApplyVoiceSet(e,parsed);
     status('Голос: '+summary);
   };
-  inp.onkeydown=ev=>{if(ev.key==='Enter'){ev.preventDefault();apply();}};
+  let autoT=null;
+  inp.oninput=()=>{
+    clearTimeout(autoT);
+    const val=inp.value.trim();
+    if(!val)return;
+    const parsed=pxParseVoiceSet(val,e);
+    if(parsed&&(e.timed?parsed.reps!=null:(parsed.weight!=null&&parsed.reps!=null))){
+      autoT=setTimeout(()=>{if(inp.isConnected&&inp.value.trim()===val)apply();},800);
+    }
+  };
+  inp.onkeydown=ev=>{if(ev.key==='Enter'){ev.preventDefault();clearTimeout(autoT);apply();}};
   const okBtn=btn('Записать',apply,'compact');
   row.append(inp,okBtn);
   voiceBar.append(row);
@@ -420,10 +430,9 @@ async function pxToggleVoiceSet(e,card,voiceBtn,voiceStatus,voiceBar){
     handled=true;
     if(['not-allowed','service-not-allowed','network','audio-capture'].includes(ev.error)){
       try{localStorage.removeItem('pxMicGranted');}catch(err){}
-      pxShowVoiceFallback(e,voiceBar,voiceStatus,'Распознавание речи заблокировано ('+ev.error+'). Используйте микрофон клавиатуры в поле ниже:');
+      pxShowVoiceFallback(e,voiceBar,voiceStatus,'Микрофон WebView недоступен ('+ev.error+'). Нажмите на поле ниже и используйте микрофон на клавиатуре:');
     }else{
-      voiceStatus.hidden=false;
-      voiceStatus.textContent=ev.error==='no-speech'?'Речь не услышана. Нажмите и скажите громче.':'Ошибка микрофона: '+ev.error;
+      pxShowVoiceFallback(e,voiceBar,voiceStatus,'Ошибка диктовки ('+ev.error+'). Можно надиктовать через микрофон клавиатуры ниже:');
     }
   };
   rec.onend=()=>{
