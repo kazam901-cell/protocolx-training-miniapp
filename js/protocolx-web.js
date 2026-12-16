@@ -983,6 +983,21 @@ function pxProgramDraft(prior,parsed,replace){
   if(JSON.stringify({...prior,plan:updated}).length>45000)throw Error('Программа слишком большая. Черновик не изменён.');
   return updated;
 }
+function pxGuessMuscleGroup(name){
+  const n=String(name||'').toLowerCase();
+  const groups=[...new Set(library().map(x=>x.group).filter(Boolean))];
+  const pick=kw=>groups.find(g=>g.toLowerCase().includes(kw))||'';
+  if(/ягодиц|мостик|лягушк/.test(n))return pick('ягодиц')||'Ягодицы';
+  if(/икр/.test(n))return pick('икр')||'Икры';
+  if(/пресс|планк|скручив|жук/.test(n))return pick('пресс')||'Пресс';
+  if(/трицепс|разгибание рук|француз/.test(n))return pick('трицепс')||'Трицепс';
+  if(/бицепс|молот|сгибание рук/.test(n))return pick('бицепс')||'Бицепс и предплечья';
+  if(/присед|выпад|жим ног|разгибание ног|сгибание ног|квадрицепс|бедр/.test(n))return pick('ног')||'Ноги';
+  if(/дельт|мах|жим сидя|плеч/.test(n))return pick('плеч')||'Плечи';
+  if(/тяг|подтяг|пуловер|спин|широчайш/.test(n))return pick('спин')||'Спина';
+  if(/груд|жим.*штан|жим.*гантел|кроссовер|отжим|бабочк/.test(n))return pick('груд')||'Грудь';
+  return groups[0]||'Другое';
+}
 function pxProgramImportPanel(){
   const panel=node('details','');panel.className='exercise px-import-panel';
   panel.append(node('summary','Вставить программу текстом'),node('p','Вставьте текст из любого чата или документа. Известные названия сопоставятся с библиотекой; для остальных можно выбрать вариант или оставить своё название.'));
@@ -997,6 +1012,9 @@ function pxProgramImportPanel(){
     const parsed=pxProgramParse(source.value,library());
     preview.replaceChildren();controls.replaceChildren();
     const matching=new Map((parsed.matches||[]).map(m=>[m.exercise,m]));
+    const libGroups=[...new Set(library().map(x=>x.group).filter(Boolean))];
+    if(!libGroups.includes('Другое'))libGroups.push('Другое');
+    const customQueue=new Map();
     parsed.days.forEach(d=>{
       preview.append(node('h3',d.title));const ul=node('ul','');
       d.e.forEach(g=>{
@@ -1007,12 +1025,19 @@ function pxProgramImportPanel(){
           describe();line.append(label);
           if(m.matched&&m.original!==a[0])line.append(node('small',' (из текста: '+m.original+')'));
           if(!m.matched){
+            const grpSel=document.createElement('select');
+            for(const gName of libGroups){const opt=node('option',gName);opt.value=gName;grpSel.append(opt);}
+            const skipOpt=node('option','Не добавлять в библиотеку');skipOpt.value='__skip__';grpSel.append(skipOpt);
+            grpSel.value=pxGuessMuscleGroup(a[0]);
+            const grpWrap=coachField('Добавить «'+m.original+'» в библиотеку (группа мышц)',grpSel);
+            customQueue.set(m,{a,grpSel,grpWrap});
             if(m.choices.length){
-              const select=document.createElement('select'),initial=node('option','Оставить как в тексте');initial.value='';select.append(initial);
+              const select=document.createElement('select'),initial=node('option','Оставить как в тексте (добавить в библиотеку)');initial.value='';select.append(initial);
               m.choices.forEach((entry,i)=>{const opt=node('option',entry.name);opt.value=String(i);select.append(opt);});
-              select.addEventListener('change',()=>{if(same()){pxApplyExerciseMatch(m,select.value===''?-1:Number(select.value));describe();}});
+              select.addEventListener('change',()=>{if(same()){const idx=select.value===''?-1:Number(select.value);pxApplyExerciseMatch(m,idx);grpWrap.hidden=idx>=0;describe();}});
               line.append(coachField('Сопоставить «'+m.original+'»',select));
-            }else line.append(node('small',' (не найдено в библиотеке, оставлено как в тексте)'));
+            }else line.append(node('small',' (новое упражнение — будет добавлено в библиотеку)'));
+            line.append(grpWrap);
           }
           lines.append(line);
         }
@@ -1030,6 +1055,16 @@ function pxProgramImportPanel(){
       if(!same())return;
       if(replace&&!confirm('Архивировать текущие дни в черновике? История сохранится. Назначение изменится только после «Сохранить программу».'))return;
       try{
+        draft.custom??=[];
+        for(const [m,info] of customQueue){
+          if(m.matched)continue;
+          const gVal=info.grpSel.value;
+          if(!gVal||gVal==='__skip__')continue;
+          const nm=String(info.a[0]||'').trim();
+          if(!nm)continue;
+          const exists=library().some(x=>x.name.toLowerCase()===nm.toLowerCase())||draft.custom.some(x=>x.name.toLowerCase()===nm.toLowerCase());
+          if(!exists)draft.custom.push({name:nm,group:gVal,equipment:'Свободный вес / тренажёр',technique:info.a[4]||'',video:'',timed:!!info.a[3],mode:info.a[5]||''});
+        }
         draft.plan=pxProgramDraft(draft,parsed,replace);if(!pxStagedProgramDrafts.has(draft))pxStagedProgramDrafts.set(draft,configBase);
         renderCoach();$('coachStatus').textContent='Черновик готов. Проверьте дни и нажмите «Сохранить программу», чтобы назначить его атлету.';
       }catch(e){preview.append(node('p',e.message||String(e)));}
