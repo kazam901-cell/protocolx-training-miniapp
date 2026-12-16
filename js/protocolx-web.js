@@ -303,9 +303,14 @@ function pxStopRestTimer(){clearInterval(pxRestTimerId);pxRestTimerId=null;clear
 let pxVoiceRec=null;
 function pxParseVoiceSet(raw,e){
   let t=String(raw||'').toLowerCase().replace(/,/g,'.').replace(/(\d+)\s+с\s+половиной/g,'$1.5').trim();
+  const ord={перв:1,втор:2,трет:3,четверт:4,четвёрт:4,пят:5,шест:6,седьм:7,восьм:8};
   let setIndex=null,side='';
-  const sm=t.match(/(?:подход|сет)\s*(\d+)/);
-  if(sm){setIndex=Math.max(1,parseInt(sm[1],10));t=t.replace(sm[0],' ');}
+  for(const [stem,num] of Object.entries(ord)){
+    const re=new RegExp(`(?:^|\\s)${stem}\\w*(?:\\s+(?:подход|сет))?(?=\\s|$)`);
+    if(re.test(t)){setIndex=num;t=t.replace(re,' ');break;}
+  }
+  const sm=t.match(/(?:подход|сет)\s*(\d+)|(\d+)\s*(?:-[йяе])?\s*(?:подход|сет)/);
+  if(sm){setIndex=Math.max(1,parseInt(sm[1]||sm[2],10));t=t.replace(sm[0],' ');}
   if(/(?:^|\s)(?:лев\w*|л)(?:\s|$)/.test(t))side='L';
   else if(/(?:^|\s)(?:прав\w*|п)(?:\s|$)/.test(t))side='R';
   const nums=(t.match(/\d+(?:\.\d+)?/g)||[]).map(Number).filter(n=>Number.isFinite(n)&&n>=0);
@@ -381,25 +386,35 @@ async function pxToggleVoiceSet(e,card,voiceBtn,voiceStatus,voiceBar){
   }
   const rec=new SR();
   pxVoiceRec=rec;
-  rec.lang='ru-RU';rec.interimResults=false;rec.maxAlternatives=3;
+  rec.lang='ru-RU';rec.interimResults=true;rec.maxAlternatives=3;
   voiceBtn.classList.add('px-voice-listening');
   voiceBtn.textContent='⏹ Слушаю…';
   voiceStatus.hidden=false;
-  voiceStatus.textContent=e.timed?'Скажите время, например: «45 секунд»':'Скажите вес и повторы, например: «50 на 12»';
-  let handled=false;
-  rec.onresult=ev=>{
-    handled=true;
-    const alts=Array.from(ev.results[0]||[]).map(x=>x.transcript);
+  voiceStatus.textContent=e.timed?'Скажите время, например: «45 секунд»':'Скажите вес и повторы, например: «100 на 8»';
+  let handled=false,applied=false,lastAlts=[];
+  const tryApply=alts=>{
     for(const alt of alts){
       const parsed=pxParseVoiceSet(alt,e);
       if(parsed){
+        applied=true;
         const summary=pxApplyVoiceSet(e,parsed);
         status('Голос: '+summary);
-        return;
+        return true;
       }
     }
-    voiceStatus.hidden=false;
-    voiceStatus.textContent='Не распознано: «'+(alts[0]||'')+'». Пример: «50 на 12»';
+    return false;
+  };
+  rec.onresult=ev=>{
+    handled=true;
+    const res=ev.results[ev.results.length-1];
+    lastAlts=Array.from(res||[]).map(x=>x.transcript).filter(Boolean);
+    if(lastAlts[0]){voiceStatus.hidden=false;voiceStatus.textContent='Услышано: «'+lastAlts[0]+'»';}
+    if(res?.isFinal&&!applied){
+      if(!tryApply(lastAlts)){
+        voiceStatus.hidden=false;
+        voiceStatus.textContent='Не распознано: «'+(lastAlts[0]||'')+'». Пример: «100 на 8»';
+      }
+    }
   };
   rec.onerror=ev=>{
     handled=true;
@@ -414,7 +429,16 @@ async function pxToggleVoiceSet(e,card,voiceBtn,voiceStatus,voiceBar){
   rec.onend=()=>{
     if(pxVoiceRec===rec)pxVoiceRec=null;
     if(voiceBtn.isConnected){voiceBtn.classList.remove('px-voice-listening');voiceBtn.textContent='🎙 Надиктовать подход';}
-    if(!handled&&voiceStatus.isConnected&&voiceStatus.textContent.startsWith('Скажите'))voiceStatus.hidden=true;
+    if(!applied&&lastAlts.length){
+      if(!tryApply(lastAlts)&&voiceStatus.isConnected){
+        voiceStatus.hidden=false;
+        voiceStatus.textContent='Не распознано: «'+lastAlts[0]+'». Пример: «100 на 8»';
+      }
+      return;
+    }
+    if(!handled&&voiceStatus.isConnected&&voiceStatus.textContent.startsWith('Скажите')){
+      pxShowVoiceFallback(e,voiceBar,voiceStatus,'Микрофон WebView не вернул текст — используйте микрофон клавиатуры в поле ниже:');
+    }
   };
   try{rec.start();}catch(err){pxVoiceRec=null;voiceBtn.classList.remove('px-voice-listening');voiceBtn.textContent='🎙 Надиктовать подход';pxShowVoiceFallback(e,voiceBar,voiceStatus,'Не удалось запустить микрофон ('+(err.message||err)+'). Используйте микрофон клавиатуры:');}
 }
