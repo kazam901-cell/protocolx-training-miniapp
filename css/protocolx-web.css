@@ -1356,6 +1356,53 @@ body #measurementsView #pxGoalSave{
   min-height:48px;
   margin-top:4px;
 }
+
+/* Uniform aligned buttons in Users cards & issued-link panel */
+body #usersView .px-user-actions{
+  display:grid!important;
+  grid-template-columns:repeat(2,minmax(0,1fr))!important;
+  grid-auto-rows:1fr!important;
+  gap:8px!important;
+  align-items:stretch!important;
+}
+body #usersView .px-user-actions :is(button,.px-link-button){
+  width:100%!important;
+  height:100%!important;
+  min-height:44px!important;
+  border-radius:16px!important;
+  margin:0!important;
+  padding:8px 12px!important;
+  display:flex!important;
+  align-items:center!important;
+  justify-content:center!important;
+  text-align:center!important;
+  line-height:1.2!important;
+  box-sizing:border-box!important;
+}
+body #usersView .px-user-actions select{
+  width:100%!important;
+  min-height:44px!important;
+  border-radius:16px!important;
+}
+body #usersView .px-user-actions :is(button,.px-link-button):last-child:nth-child(odd){
+  grid-column:1 / -1!important;
+}
+body #usersView .px-issued-link .px-user-actions{
+  grid-template-columns:1fr!important;
+}
+body #usersView #pxUserTools .tools{
+  display:grid!important;
+  grid-template-columns:repeat(2,minmax(0,1fr))!important;
+  gap:8px!important;
+}
+body #usersView #pxUserTools .tools:has(>button:only-child){
+  grid-template-columns:1fr!important;
+}
+body #usersView #pxUserTools .tools button{
+  width:100%!important;
+  min-height:46px!important;
+  border-radius:16px!important;
+}
 .px-voice-fallback{
   display:grid;
   grid-template-columns:minmax(0,1fr) auto;
