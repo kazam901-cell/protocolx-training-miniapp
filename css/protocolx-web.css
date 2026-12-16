@@ -1272,3 +1272,31 @@ body #pxRestTimer .px-rest-actions .px-rest-close{
   background:#B8F03A;
   transition:width 0.25s linear;
 }
+
+/* Voice input inside exercise card */
+.px-voice-bar{
+  display:flex;
+  flex-direction:column;
+  gap:6px;
+  margin:8px 0 10px;
+}
+body #trainingView .px-voice-btn{
+  width:100%!important;
+  min-height:42px!important;
+  border-radius:14px!important;
+  background:rgba(184,240,58,0.12)!important;
+  border:1px solid rgba(184,240,58,0.38)!important;
+  color:#B8F03A!important;
+  justify-content:center!important;
+}
+body #trainingView .px-voice-btn.px-voice-listening{
+  background:#B8F03A!important;
+  border-color:#B8F03A!important;
+  color:#11130E!important;
+  box-shadow:0 0 18px rgba(184,240,58,0.35)!important;
+}
+.px-voice-status{
+  color:var(--px-muted);
+  font-size:12px;
+  line-height:1.35;
+}

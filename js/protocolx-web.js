@@ -300,6 +300,87 @@ function pxRenderRestTimer(){const box=$('pxRestTimer');if(!box||box.hidden)retu
 function pxStartRestTimer(seconds,label='Отдых'){const sec=Math.max(5,Math.floor(Number(seconds)||0));if(!sec)return;clearInterval(pxRestTimerId);clearTimeout(pxRestHideId);pxRestTotal=sec;pxRestEndAt=Date.now()+sec*1000;const box=$('pxRestTimer');if(!box)return;box.classList.remove('px-rest-done');box.hidden=false;$('pxRestLabel').textContent='Отдых · '+label;pxRenderRestTimer();pxRestTimerId=setInterval(pxRenderRestTimer,250);}
 function pxAdjustRestTimer(delta){if(!$('pxRestTimer')||$('pxRestTimer').hidden)return;if($('pxRestTimer').classList.contains('px-rest-done')){if(delta>0)pxStartRestTimer(delta,$('pxRestLabel').textContent.replace(/^Отдых · /,''));return;}const left=Math.max(0,(pxRestEndAt-Date.now())/1000+delta);if(left<=0){pxRestEndAt=Date.now();pxRenderRestTimer();return;}pxRestTotal=Math.max(pxRestTotal,left);pxRestEndAt=Date.now()+left*1000;pxRenderRestTimer();}
 function pxStopRestTimer(){clearInterval(pxRestTimerId);pxRestTimerId=null;clearTimeout(pxRestHideId);pxRestHideId=null;const box=$('pxRestTimer');if(box){box.hidden=true;box.classList.remove('px-rest-done');}}
+let pxVoiceRec=null;
+function pxParseVoiceSet(raw,e){
+  let t=String(raw||'').toLowerCase().replace(/,/g,'.').replace(/(\d+)\s+с\s+половиной/g,'$1.5').trim();
+  let setIndex=null,side='';
+  const sm=t.match(/(?:подход|сет)\s*(\d+)/);
+  if(sm){setIndex=Math.max(1,parseInt(sm[1],10));t=t.replace(sm[0],' ');}
+  if(/(?:^|\s)(?:лев\w*|л)(?:\s|$)/.test(t))side='L';
+  else if(/(?:^|\s)(?:прав\w*|п)(?:\s|$)/.test(t))side='R';
+  const nums=(t.match(/\d+(?:\.\d+)?/g)||[]).map(Number).filter(n=>Number.isFinite(n)&&n>=0);
+  if(!nums.length)return null;
+  if(e.timed){return {setIndex,side,weight:null,reps:String(Math.round(nums[0]))};}
+  if(nums.length>=2){return {setIndex,side,weight:String(nums[0]),reps:String(Math.round(nums[1]))};}
+  if(/(?:повтор|раз)/.test(t))return {setIndex,side,weight:null,reps:String(Math.round(nums[0]))};
+  return {setIndex,side,weight:String(nums[0]),reps:null};
+}
+function pxApplyVoiceSet(e,parsed){
+  const s=ensure(),sideList=sides(e.mode);
+  let targetN=parsed.setIndex!=null?Math.min(e.count-1,Math.max(0,parsed.setIndex-1)):null;
+  let targetSide=parsed.side||'';
+  if(targetN===null){
+    outer:for(let n=0;n<e.count;n++){
+      for(const [sd] of sideList){
+        if(targetSide&&sd!==targetSide)continue;
+        if(!s.sets?.[e.prefix+'-'+n+(sd?'-'+sd:'')]?.done){targetN=n;targetSide=sd;break outer;}
+      }
+    }
+    if(targetN===null)targetN=e.count-1;
+  }
+  if(!targetSide)targetSide=sideList[0][0];
+  const rid=e.prefix+'-'+targetN+(targetSide?'-'+targetSide:'');
+  const r=s.sets[rid]??={};
+  const wasDone=!!r.done,hadWeight=String(r.weight??'').trim()!=='';
+  pxInitSetMeta(r,e);
+  if(!e.timed&&parsed.weight!=null)r.weight=parsed.weight;
+  if(parsed.reps!=null)r.reps=parsed.reps;
+  pxCompleteSet(r,e,true);
+  s.finished=false;save();render();
+  const hasWeight=String(r.weight??'').trim()!=='';
+  if(e.rest>0&&r.done&&(e.timed?!wasDone:(hasWeight&&(!wasDone||!hadWeight))))pxStartRestTimer(e.rest,e.name);
+  const sideTxt=targetSide?(' ('+(targetSide==='L'?'Л':'П')+')'):'';
+  const valTxt=e.timed?((r.reps||'—')+' сек'):((r.weight??'—')+' кг × '+(r.reps??'—'));
+  return `Подход ${targetN+1}${sideTxt}: ${valTxt} ✓`;
+}
+function pxToggleVoiceSet(e,card,voiceBtn,voiceStatus){
+  if(pxVoiceRec){try{pxVoiceRec.stop();}catch(err){}return;}
+  const SR=window.SpeechRecognition||window.webkitSpeechRecognition;
+  if(!SR){voiceStatus.hidden=false;voiceStatus.textContent='Голосовой ввод не поддерживается в этом браузере. Используйте микрофон клавиатуры.';return;}
+  const rec=new SR();
+  pxVoiceRec=rec;
+  rec.lang='ru-RU';rec.interimResults=false;rec.maxAlternatives=3;
+  voiceBtn.classList.add('px-voice-listening');
+  voiceBtn.textContent='⏹ Слушаю…';
+  voiceStatus.hidden=false;
+  voiceStatus.textContent=e.timed?'Скажите время, например: «45 секунд»':'Скажите вес и повторы, например: «50 на 12»';
+  let handled=false;
+  rec.onresult=ev=>{
+    handled=true;
+    const alts=Array.from(ev.results[0]||[]).map(x=>x.transcript);
+    for(const alt of alts){
+      const parsed=pxParseVoiceSet(alt,e);
+      if(parsed){
+        const summary=pxApplyVoiceSet(e,parsed);
+        status('Голос: '+summary);
+        return;
+      }
+    }
+    voiceStatus.hidden=false;
+    voiceStatus.textContent='Не распознано: «'+(alts[0]||'')+'». Пример: «50 на 12»';
+  };
+  rec.onerror=ev=>{
+    handled=true;
+    voiceStatus.hidden=false;
+    voiceStatus.textContent=ev.error==='not-allowed'||ev.error==='service-not-allowed'?'Нет доступа к микрофону. Разрешите доступ в настройках.':ev.error==='no-speech'?'Речь не услышана. Нажмите и скажите громче.':'Ошибка микрофона: '+ev.error;
+  };
+  rec.onend=()=>{
+    if(pxVoiceRec===rec)pxVoiceRec=null;
+    if(voiceBtn.isConnected){voiceBtn.classList.remove('px-voice-listening');voiceBtn.textContent='🎙 Надиктовать подход';}
+    if(!handled&&voiceStatus.isConnected&&voiceStatus.textContent.startsWith('Скажите'))voiceStatus.hidden=true;
+  };
+  try{rec.start();}catch(err){pxVoiceRec=null;voiceBtn.classList.remove('px-voice-listening');voiceBtn.textContent='🎙 Надиктовать подход';voiceStatus.hidden=false;voiceStatus.textContent='Не удалось запустить микрофон: '+(err.message||err);}
+}
 const exerciseEditGrants=new Set();
 let exerciseGrantContext='';
 const pxOpenExercises=new Map(),pxPreviousCompletion=new Map(),pxPendingFold=new Set();
@@ -475,6 +556,10 @@ let edit=btn('Изменить',()=>toggleExerciseEdit(e.prefix),'compact px-exe
 let content=node('fieldset','');content.className='px-exercise-content';body.append(content);
 content.addEventListener('focusout',()=>requestAnimationFrame(()=>{if(card.isConnected)updateExerciseLocks();}));
 if(e.a[4])content.append(node('p',e.a[4]));
+const voiceBar=node('div','');voiceBar.className='px-voice-bar';
+const voiceBtn=btn('🎙 Надиктовать подход',()=>pxToggleVoiceSet(e,card,voiceBtn,voiceStatus),'compact px-voice-btn');
+const voiceStatus=node('small','');voiceStatus.className='px-voice-status';voiceStatus.hidden=true;
+voiceBar.append(voiceBtn,voiceStatus);content.append(voiceBar);
 let menu=node('details','');menu.className='px-exercise-tools';
 menu.append(node('summary','Действия'));
 let tools=node('div','');tools.className='tools';
