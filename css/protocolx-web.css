@@ -1188,3 +1188,87 @@ body #homeView .px-home-progress-arrow{
 body:not(.px-athlete) .px-analytics-back{
   display:none!important;
 }
+
+/* Floating Rest Timer */
+#pxRestTimer{
+  position:fixed;
+  z-index:20;
+  left:50%;
+  transform:translateX(-50%);
+  bottom:calc(18px + env(safe-area-inset-bottom));
+  width:calc(100% - 32px);
+  max-width:448px;
+  padding:12px 14px 14px;
+  border-radius:22px;
+  background:rgba(20,24,16,0.88);
+  border:1px solid rgba(184,240,58,0.5);
+  box-shadow:0 12px 32px rgba(0,0,0,0.5),0 0 24px rgba(184,240,58,0.14);
+  backdrop-filter:blur(22px);
+  -webkit-backdrop-filter:blur(22px);
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:10px;
+  overflow:hidden;
+}
+body.px-athlete #pxRestTimer{
+  bottom:calc(82px + env(safe-area-inset-bottom));
+}
+#pxRestTimer.px-rest-done{
+  border-color:#B8F03A;
+  background:rgba(26,34,16,0.94);
+}
+.px-rest-info{
+  display:flex;
+  flex-direction:column;
+  gap:2px;
+  min-width:0;
+}
+.px-rest-info small{
+  color:rgba(246,247,244,0.72);
+  font-size:12px;
+  white-space:nowrap;
+  overflow:hidden;
+  text-overflow:ellipsis;
+}
+.px-rest-info strong{
+  color:#B8F03A;
+  font-family:'PX Tektur Digits',sans-serif;
+  font-size:22px;
+  font-weight:700;
+  font-variant-numeric:tabular-nums;
+  line-height:1.1;
+}
+.px-rest-actions{
+  display:flex;
+  align-items:center;
+  gap:6px;
+  flex-shrink:0;
+}
+body #pxRestTimer .px-rest-actions button{
+  padding:7px 10px!important;
+  min-height:36px!important;
+  font-size:12px!important;
+  border-radius:12px!important;
+  background:rgba(255,255,255,0.08)!important;
+  border:1px solid rgba(255,255,255,0.14)!important;
+  color:#F6F7F4!important;
+}
+body #pxRestTimer .px-rest-actions .px-rest-close{
+  width:36px;
+  padding:7px 0!important;
+}
+.px-rest-track{
+  position:absolute;
+  left:0;
+  right:0;
+  bottom:0;
+  height:3px;
+  background:rgba(255,255,255,0.08);
+}
+#pxRestFill{
+  height:100%;
+  width:0%;
+  background:#B8F03A;
+  transition:width 0.25s linear;
+}
