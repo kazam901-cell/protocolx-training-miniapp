@@ -906,6 +906,9 @@ body #trainingView #tabs button{
   text-align:center!important;
   line-height:1.2!important;
 }
+body #trainingView #tabs button:last-child:nth-child(odd){
+  grid-column:1 / -1!important;
+}
 body #trainingView .px-standalone-card{
   padding:16px 18px!important;
   gap:12px!important;
@@ -1080,4 +1083,51 @@ body #pxAthleteNav button{
     justify-content:center!important;
     text-align:center!important;
   }
+}
+
+/* Remove square native tap highlight & keep pill tap feedback */
+*{
+  -webkit-tap-highlight-color:transparent!important;
+}
+body button:focus:not(:focus-visible){
+  outline:none!important;
+}
+body #pxAthleteNav{
+  grid-template-columns:repeat(4,minmax(0,1fr))!important;
+  gap:4px!important;
+}
+body #pxAthleteNav button{
+  border-radius:999px!important;
+  overflow:hidden;
+}
+@media(hover:none){
+  body #pxAthleteNav button:not(.active):hover{
+    background:transparent!important;
+    color:var(--px-muted)!important;
+  }
+}
+body #pxAthleteNav button:not(.active):active{
+  background:rgba(255,255,255,0.08)!important;
+  color:var(--px-text)!important;
+}
+
+/* Progress entry on Home view */
+body #homeView .px-home-progress-btn{
+  width:100%!important;
+  min-height:50px!important;
+  margin:0 0 12px!important;
+  padding:12px 18px!important;
+  border-radius:20px!important;
+  display:flex!important;
+  align-items:center!important;
+  justify-content:space-between!important;
+  text-align:left!important;
+}
+body #homeView .px-home-progress-btn span:last-child{
+  color:#B8F03A;
+  font-size:18px;
+  line-height:1;
+}
+body:not(.px-athlete) .px-analytics-back{
+  display:none!important;
 }
