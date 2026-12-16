@@ -289,11 +289,12 @@ function pxCompleteSet(r,e,primary){
   r.done=pxResultReady(r,e.timed);
   if(r.done&&primary&&!e.timed&&r.statsRir==null)r.statsRir=0;
 }
-function change(id,field,value,e,primary,row){let s=ensure(),r=s.sets[id]??={};const wasDone=!!r.done,hadWeight=String(r.weight??'').trim()!=='';if(primary)pxInitSetMeta(r,e);r[field]=value;
+function change(id,field,value,e,primary,row){let s=ensure(),r=s.sets[id]??={};const wasDone=!!r.done,hadWeight=String(r.weight??'').trim()!=='';if(!s.startedAt&&String(value??'').trim()!=='')s.startedAt=new Date().toISOString();if(primary)pxInitSetMeta(r,e);r[field]=value;
   if(field==='reps'||r.done)pxCompleteSet(r,e,primary);
-  row.classList.toggle('done',!!r.done);s.finished=false;save();progress();
+  row.classList.toggle('done',!!r.done);s.finished=false;delete s.endedAt;save();progress();
   const hasWeight=String(r.weight??'').trim()!=='';
-  if(e.rest>0&&r.done&&(e.timed?!wasDone:(hasWeight&&(!wasDone||!hadWeight||field==='reps'||field==='weight'))))pxStartRestTimer(e.rest,e.name);
+  const bothSidesDone=!e.mode||sides(e.mode).every(([sd])=>s.sets?.[id.replace(/-(?:L|R)$/,'')+(sd?'-'+sd:'')]?.done);
+  if(e.rest>0&&r.done&&bothSidesDone&&(e.timed?!wasDone:(hasWeight&&(!wasDone||!hadWeight||field==='reps'||field==='weight'))))pxStartRestTimer(e.rest,e.name);
 }
 let pxRestTimerId=null,pxRestHideId=null,pxRestEndAt=0,pxRestTotal=0,pxAudioCtx=null;
 function pxUnlockAudio(){try{const Ctx=window.AudioContext||window.webkitAudioContext;if(!Ctx)return null;if(!pxAudioCtx||pxAudioCtx.state==='closed')pxAudioCtx=new Ctx();if(pxAudioCtx.state==='suspended')pxAudioCtx.resume().catch(()=>{});return pxAudioCtx;}catch(e){return null;}}
@@ -335,8 +336,9 @@ function pxParseVoiceSet(raw,e){
   const sm=t.match(/(?:подход|поход|сет)\w*\s*(\d+)|(\d+)\s*(?:-[йяе])?\s*(?:подход|поход|сет)\w*/);
   if(sm){setIndex=Math.max(1,parseInt(sm[1]||sm[2],10));t=t.replace(sm[0],' ');}
   t=pxRuWordsToDigits(t).replace(/(\d+)\s+с\s+половиной/g,'$1.5');
-  if(/(?:^|\s)(?:лев\w*|л)(?:\s|$)/.test(t))side='L';
-  else if(/(?:^|\s)(?:прав\w*|п)(?:\s|$)/.test(t))side='R';
+  if(/(?:^|\s)(?:с?лев[а-яё]*|л)(?:\s|$)/.test(t))side='L';
+  else if(/(?:^|\s)(?:с?прав[а-яё]*|п)(?:\s|$)/.test(t))side='R';
+  t=t.replace(/(?:^|\s)(?:с?лев[а-яё]*|с?прав[а-яё]*|рук[а-яё]*|ног[а-яё]*)(?=\s|$)/g,' ');
   const nums=(t.match(/\d+(?:\.\d+)?/g)||[]).map(Number).filter(n=>Number.isFinite(n)&&n>=0);
   if(!nums.length)return null;
   if(e.timed){return {setIndex,side,weight:null,reps:String(Math.round(nums[0]))};}
@@ -361,14 +363,24 @@ function pxApplyVoiceSet(e,parsed){
   const rid=e.prefix+'-'+targetN+(targetSide?'-'+targetSide:'');
   const r=s.sets[rid]??={};
   const wasDone=!!r.done,hadWeight=String(r.weight??'').trim()!=='';
+  if(!s.startedAt)s.startedAt=new Date().toISOString();
   pxInitSetMeta(r,e);
   if(!e.timed&&parsed.weight!=null)r.weight=parsed.weight;
   if(parsed.reps!=null)r.reps=parsed.reps;
   pxCompleteSet(r,e,true);
-  s.finished=false;save();render();
+  s.finished=false;delete s.endedAt;save();render();
   const hasWeight=String(r.weight??'').trim()!=='';
-  if(e.rest>0&&r.done&&(e.timed?!wasDone:(hasWeight&&(!wasDone||!hadWeight))))pxStartRestTimer(e.rest,e.name);
-  const sideTxt=targetSide?(' ('+(targetSide==='L'?'Л':'П')+')'):'';
+  const bothSidesDone=!e.mode||sides(e.mode).every(([sd])=>s.sets?.[e.prefix+'-'+targetN+(sd?'-'+sd:'')]?.done);
+  const exDoneNow=exerciseComplete(e,session());
+  const anyLeft=entries(key(),db[key()]).some(x=>x.prefix!==e.prefix&&!exerciseComplete(x,session()));
+  if(exDoneNow&&anyLeft){
+    pxOpenExercises.set(e.prefix,false);
+    pxStartRestTimer(300,'Переход к следующему упражнению');
+  }else if(e.rest>0&&r.done&&bothSidesDone&&(e.timed?!wasDone:(hasWeight&&(!wasDone||!hadWeight)))){
+    pxStartRestTimer(e.rest,e.name);
+  }
+  const sideName=targetSide?(e.mode==='leg'?(targetSide==='L'?'Левая нога':'Правая нога'):(targetSide==='L'?'Левая рука':'Правая рука')):'';
+  const sideTxt=sideName?(' ('+sideName+')'):'';
   const valTxt=e.timed?((r.reps||'—')+' сек'):((r.weight??'—')+' кг × '+(r.reps??'—'));
   return `Подход ${targetN+1}${sideTxt}: ${valTxt} ✓`;
 }
@@ -402,29 +414,33 @@ function pxShowVoiceFallback(e,voiceBar,voiceStatus,msg){
   voiceBar.append(row);
   inp.focus();
 }
+let pxMicSessionChecked=false;
+async function pxEnsureMicOnce(){
+  if(pxMicSessionChecked)return;
+  pxMicSessionChecked=true;
+  try{if(sessionStorage.getItem('pxMicSessionChecked'))return;sessionStorage.setItem('pxMicSessionChecked','1');}catch(e){}
+  const SR=window.SpeechRecognition||window.webkitSpeechRecognition;
+  if(!SR||!navigator.mediaDevices?.getUserMedia)return;
+  let micState='prompt';
+  try{if(navigator.permissions?.query)micState=(await navigator.permissions.query({name:'microphone'})).state;}catch(e){}
+  if(micState==='granted'||localStorage.getItem('pxMicGranted'))return;
+  try{
+    const stream=await navigator.mediaDevices.getUserMedia({audio:true});
+    stream.getTracks().forEach(t=>t.stop());
+    try{localStorage.setItem('pxMicGranted','1');}catch(e){}
+  }catch(e){}
+}
 async function pxToggleVoiceSet(e,card,voiceBtn,voiceStatus,voiceBar){
   if(pxVoiceRec){try{pxVoiceRec.stop();}catch(err){}return;}
   const SR=window.SpeechRecognition||window.webkitSpeechRecognition;
   if(!SR){pxShowVoiceFallback(e,voiceBar,voiceStatus,'Встроенный микрофон недоступен в этом WebView — нажмите на поле ниже и используйте микрофон на клавиатуре:');return;}
-  let micState='prompt';
-  try{if(navigator.permissions?.query)micState=(await navigator.permissions.query({name:'microphone'})).state;}catch(err){}
-  if(micState!=='granted'&&!localStorage.getItem('pxMicGranted')&&navigator.mediaDevices?.getUserMedia){
-    try{
-      const stream=await navigator.mediaDevices.getUserMedia({audio:true});
-      stream.getTracks().forEach(t=>t.stop());
-      try{localStorage.setItem('pxMicGranted','1');}catch(err){}
-    }catch(err){
-      pxShowVoiceFallback(e,voiceBar,voiceStatus,'Telegram не дал доступ к микрофону ('+(err?.name||'отказ')+'). Нажмите на поле ниже и надиктуйте через микрофон клавиатуры:');
-      return;
-    }
-  }
   const rec=new SR();
   pxVoiceRec=rec;
   rec.lang='ru-RU';rec.interimResults=true;rec.maxAlternatives=3;
   voiceBtn.classList.add('px-voice-listening');
   voiceBtn.textContent='⏹ Слушаю…';
   voiceStatus.hidden=false;
-  voiceStatus.textContent=e.timed?'Скажите время, например: «45 секунд»':'Скажите вес и повторы, например: «100 на 8»';
+  voiceStatus.textContent=e.timed?'Скажите время, например: «45 секунд»':e.mode==='arm'?'Скажите сторону, вес и повторы: «левая рука 20 на 12»':e.mode==='leg'?'Скажите сторону, вес и повторы: «правая нога 40 на 10»':'Скажите вес и повторы, например: «100 на 8»';
   let handled=false,applied=false,lastAlts=[];
   const tryApply=alts=>{
     for(const alt of alts){
@@ -524,18 +540,42 @@ function updateSetFolds(){
 function pxOpenNextIncomplete(foldedCard){
   const cards=[...$('exercises').querySelectorAll('.exercise[data-exercise-prefix]')];
   const anyOtherOpen=cards.some(c=>c!==foldedCard&&!c.classList.contains('px-exercise-complete')&&pxOpenExercises.get(c.dataset.exercisePrefix));
-  if(anyOtherOpen)return;
+  if(anyOtherOpen)return null;
   const idx=cards.indexOf(foldedCard);
   const ordered=idx>=0?[...cards.slice(idx+1),...cards.slice(0,idx)]:cards;
   const next=ordered.find(c=>!c.classList.contains('px-exercise-complete'));
-  if(next)pxSetExerciseOpen(next,true);
+  if(next){pxSetExerciseOpen(next,true);requestAnimationFrame(()=>next.scrollIntoView({behavior:'smooth',block:'start'}));}
+  return next||null;
+}
+function pxReorderExercisesDom(){
+  const box=$('exercises');if(!box)return;
+  const cards=[...box.querySelectorAll(':scope > .exercise[data-exercise-prefix]')];
+  if(cards.length<2)return;
+  const firstComplete=cards.find(c=>c.classList.contains('px-exercise-complete'));
+  if(!firstComplete)return;
+  const anchor=cards.find(c=>!c.classList.contains('px-exercise-complete'))?null:firstComplete;
+  const inc=cards.filter(c=>!c.classList.contains('px-exercise-complete'));
+  const comp=cards.filter(c=>c.classList.contains('px-exercise-complete'));
+  const tail=[...box.children].filter(el=>!el.matches('.exercise[data-exercise-prefix]'));
+  const desired=[...inc,...comp,...tail];
+  let changed=false;
+  for(let i=0;i<desired.length;i++){if(box.children[i]!==desired[i]){changed=true;break;}}
+  if(changed)desired.forEach(el=>box.append(el));
 }
 function pxSyncAutoFold(card,complete,editing){
   const prefix=card.dataset.exercisePrefix,contentEl=card.querySelector('.px-exercise-content'),inside=contentEl?contentEl.contains(document.activeElement):false;
   if(complete&&!pxPreviousCompletion.get(prefix))pxPendingFold.add(prefix);
   if(!complete)pxPendingFold.delete(prefix);
   pxPreviousCompletion.set(prefix,complete);
-  if(pxPendingFold.has(prefix)&&!inside&&!editing){pxPendingFold.delete(prefix);pxSetExerciseOpen(card,false);pxOpenNextIncomplete(card);}
+  if(pxPendingFold.has(prefix)&&!inside&&!editing){
+    pxPendingFold.delete(prefix);
+    pxSetExerciseOpen(card,false);
+    const next=pxOpenNextIncomplete(card);
+    if(next){
+      pxStartRestTimer(300,'Переход к следующему упражнению');
+      requestAnimationFrame(()=>{pxReorderExercisesDom();next.scrollIntoView({behavior:'smooth',block:'start'});});
+    }
+  }
   return inside&&pxPendingFold.has(prefix);
 }
 function pxConfirmPrefilled(e){
@@ -551,14 +591,33 @@ function pxConfirmPrefilled(e){
       if(r&&!r.done&&pxResultReady(r,a.timed)){pxCompleteSet(r,a,false);changed=true;}
     }
   }
-  if(changed){s.finished=false;save();render();}
+  if(changed){if(!s.startedAt)s.startedAt=new Date().toISOString();s.finished=false;delete s.endedAt;save();render();}
 }
 function exerciseComplete(e,s){if(!e.count||!s)return false;let ids=[];for(let n=0;n<e.count;n++){let id=e.prefix+'-'+n;for(let [side] of sides(e.mode))ids.push(id+(side?'-'+side:''));for(let a of s.linked?.[id]||[])for(let [side] of sides(a.mode))ids.push(a.id+(side?'-'+side:''));}return ids.length>0&&ids.every(id=>s.sets?.[id]?.done===true);}
 function exerciseContext(){return clientId+'|'+key();}
 function syncExerciseContext(){let ctx=exerciseContext();if(ctx!==exerciseGrantContext){exerciseEditGrants.clear();pxOpenExercises.clear();pxPreviousCompletion.clear();pxPendingFold.clear();pxOpenSets.clear();pxPreviousSetCompletion.clear();pxPendingSetFold.clear();exerciseGrantContext=ctx;}}
 function updateExerciseLocks(){syncExerciseContext();let s=session(),byPrefix=new Map(entries(key(),db[key()]).map(e=>[e.prefix,e]));for(let card of $('exercises').querySelectorAll('.exercise[data-exercise-prefix]')){let e=byPrefix.get(card.dataset.exercisePrefix);if(!e)continue;let complete=exerciseComplete(e,s);if(!complete)exerciseEditGrants.delete(e.prefix);let editing=complete&&exerciseEditGrants.has(e.prefix),locked=complete&&!editing&&!pxSyncAutoFold(card,complete,editing);if(!complete||editing)pxSyncAutoFold(card,complete,editing);card.classList.toggle('px-exercise-complete',complete);card.classList.toggle('px-exercise-locked',locked);let field=card.querySelector('.px-exercise-content');field.disabled=locked;let status=card.querySelector('.px-exercise-state');status.hidden=!complete;status.textContent=editing?'Корректировка':'Выполнено';let edit=card.querySelector('.px-exercise-edit');edit.hidden=!complete;edit.textContent=editing?'Завершить корректировку':'Изменить';}}
 function toggleExerciseEdit(prefix){syncExerciseContext();let e=entries(key(),db[key()]).find(e=>e.prefix===prefix);if(!e||!exerciseComplete(e,session()))return;if(exerciseEditGrants.has(prefix)){exerciseEditGrants.delete(prefix);pxPendingFold.add(prefix);updateExerciseLocks();return;}if(!confirm('Все подходы выполнены. Разрешить корректировку этого упражнения?'))return;exerciseEditGrants.add(prefix);updateExerciseLocks();}
-function progress(){let rs=rows(key(),session()),n=rs.filter(r=>r.done).length;$('progress').textContent=`Выполнено ${n} из ${rs.length} подходов`+(session().finished?' · Завершена':'');$('fill').style.width=(rs.length?100*n/rs.length:0)+'%';updateExerciseLocks();updateSetFolds();}
+let pxDurationTimerId=null;
+function pxRenderWorkoutDuration(){
+  const el=$('pxWorkoutDuration');if(!el)return;
+  const s=session();
+  if(!s.startedAt){el.hidden=true;clearInterval(pxDurationTimerId);pxDurationTimerId=null;return;}
+  const startMs=Date.parse(s.startedAt);
+  if(!Number.isFinite(startMs)){el.hidden=true;return;}
+  const endMs=s.endedAt?Date.parse(s.endedAt):(s.finishedAt?Date.parse(s.finishedAt):Date.now());
+  const sec=Math.max(0,Math.floor((endMs-startMs)/1000));
+  const h=Math.floor(sec/3600),m=Math.floor((sec%3600)/60),sc=sec%60;
+  const clock=(h?String(h).padStart(2,'0')+':':'')+String(m).padStart(2,'0')+':'+String(sc).padStart(2,'0');
+  el.hidden=false;
+  el.textContent=(s.endedAt||s.finished?'⏱ Общее время тренировки: ':'⏱ Время тренировки: ')+clock;
+  if(!s.endedAt&&!s.finished&&view==='training'){
+    if(!pxDurationTimerId)pxDurationTimerId=setInterval(pxRenderWorkoutDuration,1000);
+  }else{
+    clearInterval(pxDurationTimerId);pxDurationTimerId=null;
+  }
+}
+function progress(){let s=session(),rs=rows(key(),s),n=rs.filter(r=>r.done).length,allDone=rs.length>0&&n===rs.length;if(s.startedAt){if(allDone&&!s.endedAt){s.endedAt=new Date().toISOString();save();}else if(!allDone&&s.endedAt){delete s.endedAt;save();}}$('progress').textContent=`Выполнено ${n} из ${rs.length} подходов`+(s.finished?' · Завершена':'');$('fill').style.width=(rs.length?100*n/rs.length:0)+'%';pxRenderWorkoutDuration();updateExerciseLocks();updateSetFolds();pxReorderExercisesDom();}
 function pxReplacementBlocked(prefix,s=session()){return Object.entries(s.sets||{}).some(([id,r])=>id.startsWith(prefix+'-')&&pxHasSetResult(r))||Object.keys(s.linked||{}).some(id=>id.startsWith(prefix+'-')&&(s.linked[id]||[]).length);}
 function startReplacement(e){if(pxReplacementBlocked(e.prefix)){alert('Сначала очисти результаты этого упражнения.');return;}target={mode:'replace',key:key(),prefix:e.prefix,timed:e.timed};showView('library');}
 let pxStandaloneOpen=false,pxStandaloneDraft=null;
@@ -637,7 +696,7 @@ function pxRenderStandaloneForm(){
   return card;
 }
 function render(){const d=$('date').value,standalone=pxStandaloneSlots(d);if(!db[key()]&&!activeDays().includes(day)){if(activeDays().length)day=activeDays()[0];else if(standalone.length)day=standalone[0].slot;}const p=activePlan();$('tabs').replaceChildren();activeDays().forEach((i,n)=>$('tabs').append(btn('День '+(n+1),()=>{day=i;render()},i===day?'active':'')));standalone.forEach(({slot,s})=>$('tabs').append(btn(s.plan?.title||'Отдельная',()=>{day=slot;render()},slot===day?'active':'')));$('tabs').append(btn('+ Отдельная тренировка',pxOpenStandaloneForm));$('finishBtn').disabled=!p.e.length||(!db[key()]&&!activeDays().includes(day));$('title').textContent=p.title;syncExerciseContext();$('exercises').replaceChildren();const stForm=pxRenderStandaloneForm();if(stForm)$('exercises').append(stForm);
-const exercises=entries(key(),db[key()]),first=exercises.find(e=>!exerciseComplete(e,session()))?.prefix;
+const sCur=session(),exercises=entries(key(),db[key()]).sort((a,b)=>Number(exerciseComplete(a,sCur))-Number(exerciseComplete(b,sCur))),first=exercises.find(e=>!exerciseComplete(e,sCur))?.prefix;
 for(const e of exercises){
 let card=node('div','');card.className='exercise';card.dataset.exercisePrefix=e.prefix;
 let heading=node('h3','');heading.className='px-exercise-heading';
@@ -791,7 +850,7 @@ async function pxUploadAvatar(input){
 function renderAthleteHome(){if(!isAthleteWorkspace())return;const topAv=document.querySelector('#homeView .px-top-avatar');if(topAv)topAv.textContent=((athletePreview?clientName:me.name)||'A').trim().replace(/^@/,'').charAt(0).toUpperCase()||'A';let today=dateStr(new Date()),ids=activeDays(),next=chooseInitialDay(db,today),p=ids.includes(next)?config.plan[next]:null;let all=collect().filter(s=>s.date<=today&&s.rows.some(r=>r.done));let start=new Date(today+'T12:00:00');start.setDate(start.getDate()-(start.getDay()+6)%7);let cutoff=dateStr(start);let best=personalRecords(all);$('pxGreeting').textContent='Добро пожаловать, '+(athletePreview?clientName:me.name)+'!';$('pxTrainerName').textContent=athleteTrainer?.name||'Тренер не указан';$('pxNextWorkout').textContent=p?.title||'Программа пока не назначена';$('pxNextDetails').textContent=p?'День '+(ids.indexOf(next)+1)+' · '+p.e.reduce((n,g)=>n+g.length,0)+' упражнений':'Обратитесь к тренеру';$('pxStartWorkout').disabled=!p;$('pxProfileName').textContent=athletePreview?clientName:me.name;$('pxProfileTrainer').textContent='Тренер: '+(athleteTrainer?.name||'не указан');let metrics=$('pxHomeMetrics');metrics.replaceChildren();for(let [label,value] of [['Тренировки',all.length],['За неделю',all.filter(s=>s.date>=cutoff).length],['Масса тела',latestAthleteWeight()],['Личные рекорды',best.length]]){let isRecords=label==='Личные рекорды',isWeight=label==='Масса тела';let card=node(isRecords||isWeight?'button':'div','');card.className='px-home-metric'+(isRecords||isWeight?' px-records-link':'');card.append(node('b',String(value)),node('small',label));if(isRecords){card.type='button';card.setAttribute('aria-label','Личные рекорды: '+value+'. Открыть список');card.append(node('span','›'));card.onclick=()=>{$('pxRecordSearch').value='';showView('records')};}if(isWeight){card.type='button';card.append(node('span','›'));card.onclick=()=>showView('measurements');}metrics.append(card);}renderRecentResults(all);renderAthleteStats();renderAthleteProfile();}
 function renderRecentResults(all){let box=$('pxRecentResults');box.replaceChildren();let latest=new Map();for(let s of all.slice().reverse()){for(let r of s.rows){if(!r.done||latest.has(r.name))continue;let candidates=s.rows.filter(x=>x.done&&x.name===r.name);let top=candidates.reduce((a,b)=>(b.weight??0)>(a.weight??0)||(b.weight??0)===(a.weight??0)&&(b.reps??0)>(a.reps??0)?b:a);latest.set(r.name,top);}}for(let [name,r] of [...latest].slice(0,3)){let line=node('div','');line.className='px-recent-row';let value=r.timed?(r.reps===null?'—':fmt(r.reps)+' сек'):(r.weight===null?'':fmt(r.weight)+' кг · ')+(r.reps===null?'—':fmt(r.reps)+' повт.');line.append(node('span',name),node('strong',value));box.append(line);}if(!latest.size)box.append(node('p','Результаты появятся после первой тренировки.'));}
 function startAthleteWorkout(){if(!isAthleteWorkspace()||!activeDays().length)return;selectStartupTraining();render();showView('training');}
-function showView(v){if(['measurements','nutrition'].includes(v)&&!clientId)return;if(['home','profile','records','stats'].includes(v)&&!isAthleteWorkspace())return;if(athletePreview&&!['home','profile','records','stats','measurements','training','analytics','library','nutrition'].includes(v))return;if(!['records','measurements'].includes(v))profileReturnView='';view=v;for(let b of $('pxAthleteNav').querySelectorAll('button'))b.classList.toggle('active',b.dataset.view===(['records','stats','measurements'].includes(v)?(profileReturnView==='profile'?'profile':'home'):v==='analytics'?'home':v));if(v==='home'||v==='profile')renderAthleteHome();if(v==='records')renderPersonalRecords();if(v==='stats')renderAthleteStats();if(v==='measurements')renderMeasurements();for(let x of ['training','analytics','library','coach','users','home','profile','records','stats','measurements','nutrition'])$(x+'View').hidden=x!==v;for(let [x,id] of [['training','navTrain'],['analytics','navAnalytics'],['library','navLibrary'],['coach','navCoach'],['users','navUsers'],['nutrition','navNutrition']])$(id).classList.toggle('active',x===v);if(v==='users')renderUsers();if(v==='nutrition')pxNLoad();if(v==='analytics')analytics();if(v==='library')renderLibrary();if(v==='coach'&&coach)renderCoach();window.scrollTo(0,0)}function viewAnalytics(open){showView(open?'analytics':'training')}
+function showView(v){if(['measurements','nutrition'].includes(v)&&!clientId)return;if(['home','profile','records','stats'].includes(v)&&!isAthleteWorkspace())return;if(athletePreview&&!['home','profile','records','stats','measurements','training','analytics','library','nutrition'].includes(v))return;if(!['records','measurements'].includes(v))profileReturnView='';view=v;for(let b of $('pxAthleteNav').querySelectorAll('button'))b.classList.toggle('active',b.dataset.view===(['records','stats','measurements'].includes(v)?(profileReturnView==='profile'?'profile':'home'):v==='analytics'?'home':v));if(v==='home'||v==='profile')renderAthleteHome();if(v==='records')renderPersonalRecords();if(v==='stats')renderAthleteStats();if(v==='measurements')renderMeasurements();for(let x of ['training','analytics','library','coach','users','home','profile','records','stats','measurements','nutrition'])$(x+'View').hidden=x!==v;for(let [x,id] of [['training','navTrain'],['analytics','navAnalytics'],['library','navLibrary'],['coach','navCoach'],['users','navUsers'],['nutrition','navNutrition']])$(id).classList.toggle('active',x===v);if(v==='training')pxEnsureMicOnce();if(v==='users')renderUsers();if(v==='nutrition')pxNLoad();if(v==='analytics')analytics();if(v==='library')renderLibrary();if(v==='coach'&&coach)renderCoach();window.scrollTo(0,0)}function viewAnalytics(open){showView(open?'analytics':'training')}
 function collect(){return Object.entries(db).map(([k,s])=>({key:k,date:k.split('|')[0],day:+k.split('|')[1],finished:!!s.finished,rows:rows(k,s)})).sort((a,b)=>a.key.localeCompare(b.key));}
 let selectedExercise='',swipeStart=null,progressData=null;
 function updateExerciseFilter(){exerciseNames=[...new Set([...(config.plan||[]).filter(p=>!p.archived).flatMap(p=>p.e.flatMap(g=>g.map(a=>a[0]))),...collect().flatMap(s=>s.rows.map(r=>r.name))])];if(!exerciseNames.includes(selectedExercise))selectedExercise=exerciseNames[0]||'';}

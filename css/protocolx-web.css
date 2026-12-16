@@ -1426,6 +1426,13 @@ html,body{
     max-width:560px!important;
   }
 }
+.px-workout-duration{
+  margin:4px 0 10px!important;
+  font-size:13px!important;
+  color:#B8F03A!important;
+  font-family:'PX Tektur Digits',sans-serif;
+  font-variant-numeric:tabular-nums;
+}
 .px-voice-fallback{
   display:grid;
   grid-template-columns:minmax(0,1fr) auto;
