@@ -439,27 +439,26 @@ function pxShowVoiceFallback(e,voiceBar,voiceStatus,msg){
   voiceBar.append(row);
   inp.focus();
 }
-let pxMicSessionChecked=false;
+let pxMicSessionChecked=false,pxMicStream=null,pxSharedRec=null;
 async function pxEnsureMicOnce(){
   if(pxMicSessionChecked)return;
   pxMicSessionChecked=true;
-  try{if(sessionStorage.getItem('pxMicSessionChecked'))return;sessionStorage.setItem('pxMicSessionChecked','1');}catch(e){}
   const SR=window.SpeechRecognition||window.webkitSpeechRecognition;
   if(!SR||!navigator.mediaDevices?.getUserMedia)return;
-  let micState='prompt';
-  try{if(navigator.permissions?.query)micState=(await navigator.permissions.query({name:'microphone'})).state;}catch(e){}
-  if(micState==='granted'||localStorage.getItem('pxMicGranted'))return;
   try{
-    const stream=await navigator.mediaDevices.getUserMedia({audio:true});
-    stream.getTracks().forEach(t=>t.stop());
+    if(!pxMicStream)pxMicStream=await navigator.mediaDevices.getUserMedia({audio:true});
     try{localStorage.setItem('pxMicGranted','1');}catch(e){}
   }catch(e){}
 }
+window.addEventListener('pagehide',()=>{try{pxMicStream?.getTracks().forEach(t=>t.stop());pxMicStream=null;}catch(e){}});
 async function pxToggleVoiceSet(e,card,voiceBtn,voiceStatus,voiceBar){
   if(pxVoiceRec){try{pxVoiceRec.stop();}catch(err){}return;}
   const SR=window.SpeechRecognition||window.webkitSpeechRecognition;
   if(!SR){pxShowVoiceFallback(e,voiceBar,voiceStatus,'Встроенный микрофон недоступен в этом WebView — нажмите на поле ниже и используйте микрофон на клавиатуре:');return;}
-  const rec=new SR();
+  if(!pxMicStream&&navigator.mediaDevices?.getUserMedia){
+    try{pxMicStream=await navigator.mediaDevices.getUserMedia({audio:true});}catch(err){}
+  }
+  const rec=pxSharedRec||(pxSharedRec=new SR());
   pxVoiceRec=rec;
   rec.lang='ru-RU';rec.interimResults=true;rec.maxAlternatives=3;
   voiceBtn.classList.add('px-voice-listening');
