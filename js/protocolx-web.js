@@ -296,12 +296,35 @@ function change(id,field,value,e,primary,row){let s=ensure(),r=s.sets[id]??={};c
   const bothSidesDone=!e.mode||sides(e.mode).every(([sd])=>s.sets?.[id.replace(/-(?:L|R)$/,'')+(sd?'-'+sd:'')]?.done);
   if(e.rest>0&&r.done&&bothSidesDone&&(e.timed?!wasDone:(hasWeight&&(!wasDone||!hadWeight||field==='reps'||field==='weight'))))pxStartRestTimer(e.rest,e.name);
 }
-let pxRestTimerId=null,pxRestHideId=null,pxRestEndAt=0,pxRestTotal=0,pxAudioCtx=null;
+let pxRestTimerId=null,pxRestHideId=null,pxRestEndAt=0,pxRestTotal=0,pxAudioCtx=null,pxBellUrl=null;
+function pxMakeBellWavUrl(){
+  if(pxBellUrl)return pxBellUrl;
+  try{
+    const sr=22050,dur=0.85,len=Math.floor(sr*dur),buf=new ArrayBuffer(44+len*2),v=new DataView(buf);
+    const w=(o,s)=>{for(let i=0;i<s.length;i++)v.setUint8(o+i,s.charCodeAt(i));};
+    w(0,'RIFF');v.setUint32(4,36+len*2,true);w(8,'WAVEfmt ');v.setUint32(16,16,true);v.setUint16(20,1,true);v.setUint16(22,1,true);
+    v.setUint32(24,sr,true);v.setUint32(28,sr*2,true);v.setUint16(32,2,true);v.setUint16(34,16,true);w(36,'data');v.setUint32(40,len*2,true);
+    const hits=[0,0.28,0.56];
+    for(let i=0;i<len;i++){
+      const t=i/sr;let s=0;
+      for(const h of hits){
+        const dt=t-h;
+        if(dt>=0&&dt<0.26){
+          const env=Math.exp(-dt*14);
+          s+=env*(0.55*Math.sin(2*Math.PI*1318.5*dt)+0.3*Math.sin(2*Math.PI*1975.5*dt)+0.15*Math.sin(2*Math.PI*2637*dt));
+        }
+      }
+      v.setInt16(44+i*2,Math.max(-1,Math.min(1,s))*28000,true);
+    }
+    pxBellUrl=URL.createObjectURL(new Blob([buf],{type:'audio/wav'}));
+    return pxBellUrl;
+  }catch(e){return null;}
+}
 function pxUnlockAudio(){try{const Ctx=window.AudioContext||window.webkitAudioContext;if(!Ctx)return null;if(!pxAudioCtx||pxAudioCtx.state==='closed')pxAudioCtx=new Ctx();if(pxAudioCtx.state==='suspended')pxAudioCtx.resume().catch(()=>{});return pxAudioCtx;}catch(e){return null;}}
 document.addEventListener('pointerdown',pxUnlockAudio,{passive:true});
 document.addEventListener('keydown',pxUnlockAudio,{passive:true});
 function pxFmtRest(sec){const s=Math.max(0,Math.ceil(sec));return String(Math.floor(s/60)).padStart(2,'0')+':'+String(s%60).padStart(2,'0');}
-function pxBeepRestDone(){try{window.Telegram?.WebApp?.HapticFeedback?.notificationOccurred?.('success');}catch(e){}try{navigator.vibrate?.([220,90,220,90,320]);}catch(e){}try{const ctx=pxUnlockAudio();if(!ctx)return;const play=()=>{const t0=ctx.currentTime;[0,0.28,0.56].forEach(offset=>{[[1046.5,0.28],[1568,0.14],[2093,0.08]].forEach(([freq,amp])=>{const osc=ctx.createOscillator(),gain=ctx.createGain();osc.type='triangle';osc.frequency.value=freq;gain.gain.setValueAtTime(0.001,t0+offset);gain.gain.exponentialRampToValueAtTime(amp,t0+offset+0.015);gain.gain.exponentialRampToValueAtTime(0.0008,t0+offset+0.34);osc.connect(gain);gain.connect(ctx.destination);osc.start(t0+offset);osc.stop(t0+offset+0.36);});});};if(ctx.state==='suspended')ctx.resume().then(play).catch(()=>{});else play();}catch(e){}}
+function pxBeepRestDone(){try{window.Telegram?.WebApp?.HapticFeedback?.notificationOccurred?.('success');}catch(e){}try{navigator.vibrate?.([220,90,220,90,320]);}catch(e){}let playedCtx=false;try{const ctx=pxUnlockAudio();if(ctx){const play=()=>{const t0=ctx.currentTime;[0,0.28,0.56].forEach(offset=>{[[1318.5,0.55],[1975.5,0.28],[2637,0.16]].forEach(([freq,amp])=>{const osc=ctx.createOscillator(),gain=ctx.createGain();osc.type='triangle';osc.frequency.value=freq;gain.gain.setValueAtTime(0.001,t0+offset);gain.gain.exponentialRampToValueAtTime(amp,t0+offset+0.012);gain.gain.exponentialRampToValueAtTime(0.0008,t0+offset+0.32);osc.connect(gain);gain.connect(ctx.destination);osc.start(t0+offset);osc.stop(t0+offset+0.34);});});};if(ctx.state==='suspended')ctx.resume().then(play).catch(()=>{});else{play();playedCtx=true;}}}catch(e){}try{const url=pxMakeBellWavUrl();if(url){const a=new Audio(url);a.volume=playedCtx?0.6:0.95;a.play().catch(()=>{});}}catch(e){}}
 function pxRenderRestTimer(){const box=$('pxRestTimer');if(!box||box.hidden)return;const left=(pxRestEndAt-Date.now())/1000;if(left<=0){clearInterval(pxRestTimerId);pxRestTimerId=null;$('pxRestClock').textContent='Отдых завершён ✓';$('pxRestFill').style.width='100%';box.classList.add('px-rest-done');pxBeepRestDone();clearTimeout(pxRestHideId);pxRestHideId=setTimeout(pxStopRestTimer,4000);return;}$('pxRestClock').textContent=pxFmtRest(left);const pct=pxRestTotal>0?Math.min(100,Math.max(0,(pxRestTotal-left)/pxRestTotal*100)):0;$('pxRestFill').style.width=pct+'%';}
 function pxSaveRestState(){try{if(pxRestEndAt>Date.now())localStorage.setItem('pxRestTimerState',JSON.stringify({endAt:pxRestEndAt,total:pxRestTotal,label:$('pxRestLabel')?.textContent?.replace(/^Отдых · /,'')||'Отдых'}));else localStorage.removeItem('pxRestTimerState');}catch(e){}}
 function pxRestoreRestState(){try{const raw=JSON.parse(localStorage.getItem('pxRestTimerState')||'null');if(raw&&raw.endAt>Date.now()){pxRestTotal=Number(raw.total)||Math.ceil((raw.endAt-Date.now())/1000);pxRestEndAt=Number(raw.endAt);const box=$('pxRestTimer');if(box){box.classList.remove('px-rest-done');box.hidden=false;$('pxRestLabel').textContent='Отдых · '+(raw.label||'Отдых');pxRenderRestTimer();if(!pxRestTimerId)pxRestTimerId=setInterval(pxRenderRestTimer,250);}}else localStorage.removeItem('pxRestTimerState');}catch(e){}}
