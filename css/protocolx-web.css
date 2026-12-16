@@ -1057,9 +1057,10 @@ body #pxAthleteNav button{
 }
 
 @media(max-width:999px){
-  body.px-desktop #pxWorkspaceNav{
+  html body.px-desktop #app #pxWorkspaceNav{
     background:transparent!important;
     border:0!important;
+    border-radius:0!important;
     box-shadow:none!important;
     backdrop-filter:none!important;
     -webkit-backdrop-filter:none!important;
@@ -1069,7 +1070,7 @@ body #pxAthleteNav button{
     grid-auto-rows:1fr!important;
     gap:8px!important;
   }
-  body.px-desktop #pxWorkspaceNav button{
+  html body.px-desktop #app #pxWorkspaceNav button{
     width:100%!important;
     height:100%!important;
     min-height:46px!important;
