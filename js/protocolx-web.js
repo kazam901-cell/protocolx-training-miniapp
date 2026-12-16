@@ -930,28 +930,60 @@ function pxProgramParse(text,all){
   const match=pxExerciseMatcher(all);
   const raw=String(text||'').trim();
   if(!raw||raw.length>12000)return {days,issues:[raw?'Текст длиннее 12 000 знаков.':'Вставьте текст программы.'],notes};
-  const bits=raw.replace(/\r\n?/g,'\n').split(/\n+|;\s*|\.\s+(?=[А-ЯЁA-Z])/u).map(s=>s.trim().replace(/^(?:[-–—•*]\s+|\d{1,2}[.)]\s+)/u,'')).filter(Boolean);
+  const bits=raw.replace(/\r\n?/g,'\n').split(/\n+|;\s*/u).map(s=>s.trim().replace(/^(?:[-–—•*]\s+|\d{1,2}[.)]\s+)/u,'')).filter(Boolean);
   if(bits.length>400)return {days,issues:['Слишком много строк. Разбейте программу на части.'],notes};
-  // Explicit per-arm prescriptions must work even outside the exercise catalog.
-  const armAmount=/^(?:\(\s*)?(?:по\s+(?:1|одной)\s+руке|на\s+(?:1|одну|каждую)\s+руку|для\s+каждой\s+руки|каждой\s+рукой|поочер[её]дно\s+руками)(?![\p{L}\p{N}])/iu;
+  const armAmount=/^(?:\(\s*)?(?:по\s+(?:1|одной)\s+руке|на\s+(?:1|одну|каждую)\s+руку|для\s+каждой\s+руки|каждой\s+рукой|поочер[её]дно\s+руками|одной\s+рукой)(?![\p{L}\p{N}])/iu;
   const armName=/(?<![\p{L}\p{N}])(?:одной\s+рукой|по\s+(?:1|одной)\s+руке|на\s+(?:1|одну|каждую)\s+руку|поочер[её]дно\s+руками)(?![\p{L}\p{N}])/iu;
-  const findExercise=s=>{
-    const m=/^(.+?)\s+(\d{1,2})\s*(?:[xх×*]|(?:подход(?:а|ов)?|сет(?:а|ов)?)\s+по)\s*(\d{1,3})(?:\s*[-–—]\s*(\d{1,3}))?(?:\s*(повтор(?:ение|ения|ений|а|ов)?|раз|сек(?:унд[аы]?)?\.?|с|мин(?:ут[аы]?)?\.?)(?=\s|[,.;:!—–-]|$))?(.*)$/iu.exec(s);
-    if(!m)return null;
-    const [,label,count,low,high,unit='',tail]=m;
-    const name=label.replace(/[\s:–—-]+$/gu,'').trim(), n=Number(count), lo=Number(low), hi=high===undefined?lo:Number(high);
-    if(!name||name.length>100||!/\p{L}/u.test(name)||n<1||n>30||lo<1||hi<lo)return null;
-    // Do not turn per-set prescriptions (4×8/8/6/6), decimals or an unlabelled
-    // extra number into a lossy target. A separated weight is kept as a note.
-    if(/^\s*(?:[\/×*]|[хx]\s*\d|[-–—]\s*\d|[.,]\d|\d)/iu.test(tail))return null;
-    const timed=/^(?:с|сек|мин)/iu.test(unit), factor=/^мин/iu.test(unit)?60:1;
-    const annotation=tail.replace(/^[\s,:;.!–—-]+/u,'').trim();
-    if(annotation.length>280)return null;
+  const legName=/(?<![\p{L}\p{N}])(?:на\s+(?:1|одну|каждую)\s+ногу|на\s+одной\s+ноге|одной\s+ногой|поочер[её]дно\s+ногами)(?![\p{L}\p{N}])/iu;
+  const makeEx=(label,n,repsText,timed,annotation)=>{
+    const name=label.replace(/[\s:–—-]+$/gu,'').trim();
+    if(!name||name.length>120||!/\p{L}/u.test(name))return null;
     const arm=armAmount.test(annotation)||armName.test(name);
+    const leg=!arm&&(legName.test(annotation)||legName.test(name));
     const {entry,choices}=match(name,timed,arm);
-    const exercise=[entry?.name||name,n,high===undefined?String(lo*factor):lo*factor+'–'+hi*factor,timed?'сек':null,annotation||null,arm?'arm':(entry?.mode||'')];
-    lookup.set(exercise,{exercise,original:name,matched:Boolean(entry),choices,arm});
-    return exercise;
+    const ex=[entry?.name||name,n,repsText,timed?'сек':null,annotation||null,arm?'arm':leg?'leg':(entry?.mode||'')];
+    lookup.set(ex,{exercise:ex,original:name,matched:Boolean(entry),choices,arm});
+    return ex;
+  };
+  const findExercise=s=>{
+    // Handle inline supersets: "Упр1 + Упр2 4*12+15 6кг"
+    const supInline=/^(.+?\+.+?)(?:\s+|(?<=\)))(\d{1,2})\s*[xх×*]\s*(\d{1,3}(?:\s*\+\s*\d{1,3})+)(.*)$/iu.exec(s);
+    if(supInline){
+      const names=supInline[1].split(/\s*\+\s*/u).map(x=>x.trim()).filter(Boolean);
+      const repsList=supInline[3].split(/\s*\+\s*/u).map(x=>x.trim());
+      const n=Number(supInline[2]),tail=supInline[4].replace(/^[\s,:;.!–—-]+/u,'').trim();
+      if(names.length>=2&&names.length===repsList.length&&n>=1&&n<=30){
+        const group=names.map((nm,idx)=>makeEx(nm,n,repsList[idx],false,tail));
+        if(group.every(Boolean))return group;
+      }
+    }
+    // Handle "в сумме 100 раз..."
+    const sumM=/^(.+?)\s+(?:в\s+сумме|суммарно)\s+(\d{1,3})\s*(?:раз|повтор\w*)?(.*)$/iu.exec(s);
+    if(sumM){
+      const ex=makeEx(sumM[1],1,sumM[2],false,('в сумме '+sumM[2]+' раз '+sumM[3]).trim());
+      if(ex)return [ex];
+    }
+    // Standard: "Название 4*10-12 25кг", "Название 3*12/10/10 по 15кг", "Название 3*максимум", "Название 4*в отказ!!"
+    const m=/^(.+?)(?:\s+|(?<=\)))(\d{1,2})\s*(?:[xх×*]|(?:подход(?:а|ов)?|сет(?:а|ов)?)\s+по)\s*(?:(\d{1,3}(?:\/\d{1,3})+)|(\d{1,3})(?:\s*[-–—]\s*(\d{1,3}))?|(максимум|макс|max|в\s*отказ|отказ))(?:\s*(повтор(?:ение|ения|ений|а|ов)?|раз|сек(?:унд[аы]?)?\.?|с|мин(?:ут[аы]?)?\.?)(?=\s|[,.;:!—–-]|$))?(.*)$/iu.exec(s);
+    if(!m)return null;
+    const [,label,count,slashReps,low,high,wordReps,unit='',tail]=m;
+    const n=Number(count);
+    if(n<1||n>30)return null;
+    let repsText='',timed=false;
+    if(slashReps){
+      repsText=slashReps;
+    }else if(wordReps){
+      repsText=/отказ/i.test(wordReps)?'в отказ':'max';
+    }else{
+      const lo=Number(low),hi=high===undefined?lo:Number(high);
+      if(lo<1||hi<lo)return null;
+      timed=/^(?:с|сек|мин)/iu.test(unit);
+      const factor=/^мин/iu.test(unit)?60:1;
+      repsText=high===undefined?String(lo*factor):lo*factor+'–'+hi*factor;
+    }
+    const annotation=tail.replace(/^[\s,:;.!–—-]+/u,'').trim().slice(0,280);
+    const ex=makeEx(label,n,repsText,timed,annotation);
+    return ex?[ex]:null;
   };
   let day=null;
   const newDay=title=>{day={title,e:[]};days.push(day);};
@@ -960,15 +992,28 @@ function pxProgramParse(text,all){
     if(heading){
       let title=heading[3].trim()||'';
       if(!title&&bits[i+1]&&bits[i+2]&&/^[\p{L}][\p{L}\s,/&+–—-]{0,55}$/u.test(bits[i+1])&&findExercise(bits[i+2]))title=bits[++i];
-      newDay(title||'День '+heading[2]);if(day.title.length>100)issues.push('Слишком длинное название: '+day.title);continue;
+      const prefix=(/^тренировка/i.test(heading[1])?'Тренировка ':'День ')+heading[2];
+      newDay(title?prefix+' — '+title:prefix);
+      if(day.title.length>100)issues.push('Слишком длинное название: '+day.title);
+      continue;
+    }
+    if(/^(?:разминка|заминка|греемся|кардио)/iu.test(s)){
+      notes.push((day?day.title+': ':'')+s);
+      continue;
     }
     const sup=/^суперсет\s*[:–—-]\s*(.+)$/iu.exec(s);
-    let g=sup?sup[1].split(/\s*\+\s*/u).map(findExercise):[findExercise(s)];
-    if(g.some(a=>!a)||sup&&g.length<2||g.length>6){issues.push(s);continue;}
+    let g=null;
+    if(sup){
+      const parts=sup[1].split(/\s*\+\s*/u).map(findExercise);
+      if(parts.every(Boolean)&&parts.length>=2&&parts.length<=6)g=parts.flat();
+    }else{
+      g=findExercise(s);
+    }
+    if(!g||!g.length){issues.push(s);continue;}
     if(!day)newDay('Тренировка');
     if(day.e.length>=100){issues.push('В одном дне больше 100 групп упражнений.');break;}
     day.e.push(g);for(const exercise of g)matches.push(lookup.get(exercise));
-    if(!sup&&g.some(a=>/суперсет|дроп.?сет|отказ|кажд(?:ую|ой)\s+ног/iu.test(a[4]||'')||(a[5]!=='arm'&&/кажд(?:ую|ой)\s+рук/iu.test(a[4]||''))))notes.push('«'+g[0][0]+'»: указание сохранено как заметка. Проверьте выполнение в редакторе.');
+    if(!sup&&g.length===1&&g.some(a=>/дроп.?сет|отказ|кажд(?:ую|ой)\s+ног/iu.test(a[4]||'')||(a[5]!=='arm'&&/кажд(?:ую|ой)\s+рук/iu.test(a[4]||''))))notes.push('«'+g[0][0]+'»: указание сохранено как заметка. Проверьте выполнение в редакторе.');
   }
   if(days.some(d=>!d.e.length))issues.push('В каждом указанном дне должно быть хотя бы одно распознанное упражнение.');
   if(!days.length&&!issues.length)issues.push('Упражнения не найдены.');
