@@ -343,10 +343,42 @@ function pxApplyVoiceSet(e,parsed){
   const valTxt=e.timed?((r.reps||'—')+' сек'):((r.weight??'—')+' кг × '+(r.reps??'—'));
   return `Подход ${targetN+1}${sideTxt}: ${valTxt} ✓`;
 }
-function pxToggleVoiceSet(e,card,voiceBtn,voiceStatus){
+function pxShowVoiceFallback(e,voiceBar,voiceStatus,msg){
+  voiceStatus.hidden=false;
+  voiceStatus.textContent=msg;
+  if(voiceBar.querySelector('.px-voice-fallback'))return;
+  const row=node('div','');row.className='px-voice-fallback';
+  const inp=document.createElement('input');
+  inp.type='text';
+  inp.placeholder=e.timed?'Напр.: 45 секунд':'Микрофон клавиатуры: 50 на 12';
+  const apply=()=>{
+    const parsed=pxParseVoiceSet(inp.value,e);
+    if(!parsed){voiceStatus.textContent='Укажите числа, например: «50 на 12»';return;}
+    const summary=pxApplyVoiceSet(e,parsed);
+    status('Голос: '+summary);
+  };
+  inp.onkeydown=ev=>{if(ev.key==='Enter'){ev.preventDefault();apply();}};
+  const okBtn=btn('Записать',apply,'compact');
+  row.append(inp,okBtn);
+  voiceBar.append(row);
+  inp.focus();
+}
+async function pxToggleVoiceSet(e,card,voiceBtn,voiceStatus,voiceBar){
   if(pxVoiceRec){try{pxVoiceRec.stop();}catch(err){}return;}
   const SR=window.SpeechRecognition||window.webkitSpeechRecognition;
-  if(!SR){voiceStatus.hidden=false;voiceStatus.textContent='Голосовой ввод не поддерживается в этом браузере. Используйте микрофон клавиатуры.';return;}
+  if(!SR){pxShowVoiceFallback(e,voiceBar,voiceStatus,'Встроенный микрофон недоступен в этом WebView — нажмите на поле ниже и используйте микрофон на клавиатуре:');return;}
+  let micState='prompt';
+  try{if(navigator.permissions?.query)micState=(await navigator.permissions.query({name:'microphone'})).state;}catch(err){}
+  if(micState!=='granted'&&!localStorage.getItem('pxMicGranted')&&navigator.mediaDevices?.getUserMedia){
+    try{
+      const stream=await navigator.mediaDevices.getUserMedia({audio:true});
+      stream.getTracks().forEach(t=>t.stop());
+      try{localStorage.setItem('pxMicGranted','1');}catch(err){}
+    }catch(err){
+      pxShowVoiceFallback(e,voiceBar,voiceStatus,'Telegram не дал доступ к микрофону ('+(err?.name||'отказ')+'). Нажмите на поле ниже и надиктуйте через микрофон клавиатуры:');
+      return;
+    }
+  }
   const rec=new SR();
   pxVoiceRec=rec;
   rec.lang='ru-RU';rec.interimResults=false;rec.maxAlternatives=3;
@@ -371,15 +403,20 @@ function pxToggleVoiceSet(e,card,voiceBtn,voiceStatus){
   };
   rec.onerror=ev=>{
     handled=true;
-    voiceStatus.hidden=false;
-    voiceStatus.textContent=ev.error==='not-allowed'||ev.error==='service-not-allowed'?'Нет доступа к микрофону. Разрешите доступ в настройках.':ev.error==='no-speech'?'Речь не услышана. Нажмите и скажите громче.':'Ошибка микрофона: '+ev.error;
+    if(['not-allowed','service-not-allowed','network','audio-capture'].includes(ev.error)){
+      try{localStorage.removeItem('pxMicGranted');}catch(err){}
+      pxShowVoiceFallback(e,voiceBar,voiceStatus,'Распознавание речи заблокировано ('+ev.error+'). Используйте микрофон клавиатуры в поле ниже:');
+    }else{
+      voiceStatus.hidden=false;
+      voiceStatus.textContent=ev.error==='no-speech'?'Речь не услышана. Нажмите и скажите громче.':'Ошибка микрофона: '+ev.error;
+    }
   };
   rec.onend=()=>{
     if(pxVoiceRec===rec)pxVoiceRec=null;
     if(voiceBtn.isConnected){voiceBtn.classList.remove('px-voice-listening');voiceBtn.textContent='🎙 Надиктовать подход';}
     if(!handled&&voiceStatus.isConnected&&voiceStatus.textContent.startsWith('Скажите'))voiceStatus.hidden=true;
   };
-  try{rec.start();}catch(err){pxVoiceRec=null;voiceBtn.classList.remove('px-voice-listening');voiceBtn.textContent='🎙 Надиктовать подход';voiceStatus.hidden=false;voiceStatus.textContent='Не удалось запустить микрофон: '+(err.message||err);}
+  try{rec.start();}catch(err){pxVoiceRec=null;voiceBtn.classList.remove('px-voice-listening');voiceBtn.textContent='🎙 Надиктовать подход';pxShowVoiceFallback(e,voiceBar,voiceStatus,'Не удалось запустить микрофон ('+(err.message||err)+'). Используйте микрофон клавиатуры:');}
 }
 const exerciseEditGrants=new Set();
 let exerciseGrantContext='';
@@ -557,7 +594,7 @@ let content=node('fieldset','');content.className='px-exercise-content';body.app
 content.addEventListener('focusout',()=>requestAnimationFrame(()=>{if(card.isConnected)updateExerciseLocks();}));
 if(e.a[4])content.append(node('p',e.a[4]));
 const voiceBar=node('div','');voiceBar.className='px-voice-bar';
-const voiceBtn=btn('🎙 Надиктовать подход',()=>pxToggleVoiceSet(e,card,voiceBtn,voiceStatus),'compact px-voice-btn');
+const voiceBtn=btn('🎙 Надиктовать подход',()=>pxToggleVoiceSet(e,card,voiceBtn,voiceStatus,voiceBar),'compact px-voice-btn');
 const voiceStatus=node('small','');voiceStatus.className='px-voice-status';voiceStatus.hidden=true;
 voiceBar.append(voiceBtn,voiceStatus);content.append(voiceBar);
 let menu=node('details','');menu.className='px-exercise-tools';

@@ -1300,3 +1300,14 @@ body #trainingView .px-voice-btn.px-voice-listening{
   font-size:12px;
   line-height:1.35;
 }
+.px-voice-fallback{
+  display:grid;
+  grid-template-columns:minmax(0,1fr) auto;
+  gap:8px;
+  align-items:center;
+}
+.px-voice-fallback input{
+  min-width:0;
+  padding:9px 12px!important;
+  border-radius:14px!important;
+}
