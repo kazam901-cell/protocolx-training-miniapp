@@ -887,9 +887,24 @@ body #trainingView #tabs{
   gap:8px!important;
   margin:14px 0 16px!important;
 }
+body #trainingView #tabs{
+  display:grid!important;
+  grid-template-columns:repeat(2,minmax(0,1fr))!important;
+  grid-auto-rows:1fr!important;
+  gap:10px!important;
+  margin:12px 0 16px!important;
+}
 body #trainingView #tabs button{
+  width:100%!important;
+  height:100%!important;
+  min-height:52px!important;
   padding:10px 14px!important;
-  min-height:42px;
+  border-radius:16px!important;
+  display:flex!important;
+  align-items:center!important;
+  justify-content:center!important;
+  text-align:center!important;
+  line-height:1.2!important;
 }
 body #trainingView .px-standalone-card{
   padding:16px 18px!important;
@@ -897,10 +912,45 @@ body #trainingView .px-standalone-card{
   margin:12px 0!important;
   border-radius:22px!important;
 }
+body #trainingView > .tools{
+  display:grid!important;
+  grid-template-columns:repeat(2,minmax(0,1fr))!important;
+  grid-auto-rows:1fr!important;
+  gap:10px!important;
+  align-items:stretch!important;
+  margin:14px 0!important;
+}
+body #trainingView > .tools button,
 body #trainingView #finishBtn{
-  width:100%;
-  min-height:48px;
-  margin-top:12px;
+  width:100%!important;
+  height:100%!important;
+  min-height:56px!important;
+  margin:0!important;
+  padding:10px 14px!important;
+  display:flex!important;
+  align-items:center!important;
+  justify-content:center!important;
+  text-align:center!important;
+  line-height:1.2!important;
+}
+body #trainingView .px-exercise-tools .tools{
+  display:grid!important;
+  grid-template-columns:repeat(2,minmax(0,1fr))!important;
+  grid-auto-rows:1fr!important;
+  gap:8px!important;
+  align-items:stretch!important;
+}
+body #trainingView .px-exercise-tools .tools button{
+  width:100%!important;
+  height:100%!important;
+  min-height:48px!important;
+  margin:0!important;
+  padding:8px 12px!important;
+  display:flex!important;
+  align-items:center!important;
+  justify-content:center!important;
+  text-align:center!important;
+  line-height:1.2!important;
 }
 
 /* Nutrition, Analytics, Profile, Measurements, Records & Stats */
@@ -1004,4 +1054,29 @@ body #pxAthleteNav{
 body #pxAthleteNav button{
   padding:10px 4px!important;
   min-height:44px!important;
+}
+
+@media(max-width:999px){
+  body.px-desktop #pxWorkspaceNav{
+    background:transparent!important;
+    border:0!important;
+    box-shadow:none!important;
+    backdrop-filter:none!important;
+    -webkit-backdrop-filter:none!important;
+    padding:0!important;
+    display:grid!important;
+    grid-template-columns:repeat(2,minmax(0,1fr))!important;
+    grid-auto-rows:1fr!important;
+    gap:8px!important;
+  }
+  body.px-desktop #pxWorkspaceNav button{
+    width:100%!important;
+    height:100%!important;
+    min-height:46px!important;
+    border-radius:16px!important;
+    display:flex!important;
+    align-items:center!important;
+    justify-content:center!important;
+    text-align:center!important;
+  }
 }
