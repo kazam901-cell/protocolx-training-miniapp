@@ -1254,7 +1254,8 @@ body #pxRestTimer .px-rest-actions button{
   border:1px solid rgba(255,255,255,0.14)!important;
   color:#F6F7F4!important;
 }
-body #pxRestTimer .px-rest-actions .px-rest-close{
+body #pxRestTimer .px-rest-actions .px-rest-close,
+body #pxRestTimer .px-rest-actions .px-rest-bell{
   width:36px;
   padding:7px 0!important;
 }
