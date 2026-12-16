@@ -301,16 +301,35 @@ function pxStartRestTimer(seconds,label='Отдых'){const sec=Math.max(5,Math.
 function pxAdjustRestTimer(delta){if(!$('pxRestTimer')||$('pxRestTimer').hidden)return;if($('pxRestTimer').classList.contains('px-rest-done')){if(delta>0)pxStartRestTimer(delta,$('pxRestLabel').textContent.replace(/^Отдых · /,''));return;}const left=Math.max(0,(pxRestEndAt-Date.now())/1000+delta);if(left<=0){pxRestEndAt=Date.now();pxRenderRestTimer();return;}pxRestTotal=Math.max(pxRestTotal,left);pxRestEndAt=Date.now()+left*1000;pxRenderRestTimer();}
 function pxStopRestTimer(){clearInterval(pxRestTimerId);pxRestTimerId=null;clearTimeout(pxRestHideId);pxRestHideId=null;const box=$('pxRestTimer');if(box){box.hidden=true;box.classList.remove('px-rest-done');}}
 let pxVoiceRec=null;
+function pxRuWordsToDigits(text){
+  const H={сто:100,двести:200,триста:300,четыреста:400,пятьсот:500};
+  const T={двадцать:20,тридцать:30,сорок:40,пятьдесят:50,шестьдесят:60,семьдесят:70,восемьдесят:80,девяносто:90};
+  const U={ноль:0,один:1,одна:1,два:2,две:2,три:3,четыре:4,пять:5,шесть:6,семь:7,восемь:8,девять:9,десять:10,одиннадцать:11,двенадцать:12,тринадцать:13,четырнадцать:14,пятнадцать:15,шестнадцать:16,семнадцать:17,восемнадцать:18,девятнадцать:19};
+  const tokens=text.split(/\s+/),out=[];
+  for(let i=0;i<tokens.length;i++){
+    let val=null,consumed=0;
+    const w0=tokens[i];
+    if(H[w0]!=null){val=(val||0)+H[w0];consumed=1;}
+    const w1=tokens[i+consumed];
+    if(w1&&T[w1]!=null){val=(val||0)+T[w1];consumed++;}
+    const w2=tokens[i+consumed];
+    if(w2&&U[w2]!=null&&!(val!=null&&U[w2]>=10)){val=(val||0)+U[w2];consumed++;}
+    if(consumed>0){out.push(String(val));i+=consumed-1;}
+    else out.push(w0);
+  }
+  return out.join(' ');
+}
 function pxParseVoiceSet(raw,e){
   let t=String(raw||'').toLowerCase().replace(/,/g,'.').replace(/(\d+)\s+с\s+половиной/g,'$1.5').trim();
-  const ord={перв:1,втор:2,трет:3,четверт:4,четвёрт:4,пят:5,шест:6,седьм:7,восьм:8};
+  const ord=[['перв(?:ый|ого|ому|ом|ая|ую|ой)',1],['втор(?:ой|ого|ому|ом|ая|ую)',2],['трет(?:ий|ьего|ьему|ьем|ья|ью)',3],['четв[её]рт(?:ый|ого|ому|ом|ая|ую|ой)',4],['пят(?:ый|ого|ому|ом|ая|ую|ой)',5],['шест(?:ой|ого|ому|ом|ая|ую|ой)',6],['седьм(?:ой|ого|ому|ом|ая|ую|ой)',7],['восьм(?:ой|ого|ому|ом|ая|ую|ой)',8]];
   let setIndex=null,side='';
-  for(const [stem,num] of Object.entries(ord)){
-    const re=new RegExp(`(?:^|\\s)${stem}\\w*(?:\\s+(?:подход|сет))?(?=\\s|$)`);
+  for(const [pat,num] of ord){
+    const re=new RegExp(`(?:^|\\s)${pat}(?:\\s+(?:подход|поход|сет)\\w*)?(?=\\s|$)`);
     if(re.test(t)){setIndex=num;t=t.replace(re,' ');break;}
   }
-  const sm=t.match(/(?:подход|сет)\s*(\d+)|(\d+)\s*(?:-[йяе])?\s*(?:подход|сет)/);
+  const sm=t.match(/(?:подход|поход|сет)\w*\s*(\d+)|(\d+)\s*(?:-[йяе])?\s*(?:подход|поход|сет)\w*/);
   if(sm){setIndex=Math.max(1,parseInt(sm[1]||sm[2],10));t=t.replace(sm[0],' ');}
+  t=pxRuWordsToDigits(t).replace(/(\d+)\s+с\s+половиной/g,'$1.5');
   if(/(?:^|\s)(?:лев\w*|л)(?:\s|$)/.test(t))side='L';
   else if(/(?:^|\s)(?:прав\w*|п)(?:\s|$)/.test(t))side='R';
   const nums=(t.match(/\d+(?:\.\d+)?/g)||[]).map(Number).filter(n=>Number.isFinite(n)&&n>=0);
