@@ -1753,6 +1753,50 @@ body.px-desktop #usersView .px-client-shortcuts.px-client-shortcuts-v2 button:nt
   cursor:pointer;
   padding:4px 0;
 }
+
+/* Sticky Back-to-Clients bar, Sticky Coach Save, & 1-tap Nutrition chips */
+body #pxAthletePreviewBar:not([hidden]){
+  position:sticky;
+  top:calc(8px + var(--tg-safe-area-inset-top,env(safe-area-inset-top,0px)));
+  z-index:15;
+}
+.px-coach-float-save:not([hidden]){
+  position:sticky;
+  bottom:calc(16px + env(safe-area-inset-bottom));
+  z-index:15;
+  margin-top:12px;
+  padding:8px;
+  border-radius:20px;
+  background:rgba(16,20,12,0.88);
+  border:1px solid rgba(184,240,58,0.45);
+  box-shadow:0 10px 28px rgba(0,0,0,0.45);
+  backdrop-filter:blur(18px);
+  -webkit-backdrop-filter:blur(18px);
+}
+.px-coach-float-save button{
+  width:100%!important;
+  min-height:48px!important;
+  border-radius:14px!important;
+}
+.px-n-quick-card{
+  padding:14px 16px!important;
+  margin-bottom:12px!important;
+}
+.px-n-quick-chips{
+  display:flex;
+  flex-wrap:wrap;
+  gap:8px;
+  margin-top:8px;
+}
+body #nutritionView .px-n-quick-chip{
+  padding:7px 12px!important;
+  min-height:36px!important;
+  border-radius:12px!important;
+  font-size:12px!important;
+  background:rgba(184,240,58,0.12)!important;
+  border-color:rgba(184,240,58,0.35)!important;
+  color:#B8F03A!important;
+}
 .px-voice-fallback{
   display:grid;
   grid-template-columns:minmax(0,1fr) auto;
