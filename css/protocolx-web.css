@@ -1291,6 +1291,27 @@ body #pxRestTimer .px-rest-actions .px-rest-bell svg{
   gap:6px;
   margin:8px 0 10px;
 }
+.px-voice-top{
+  display:grid;
+  grid-template-columns:minmax(0,1fr) auto;
+  gap:8px;
+  align-items:stretch;
+}
+body #trainingView .px-rest-pill{
+  min-height:42px!important;
+  padding:8px 12px!important;
+  border-radius:14px!important;
+  font-size:12px!important;
+  white-space:nowrap!important;
+  background:rgba(255,255,255,0.06)!important;
+  border:1px solid rgba(255,255,255,0.14)!important;
+  color:var(--px-muted)!important;
+}
+body #trainingView .px-rest-pill.active{
+  background:rgba(184,240,58,0.14)!important;
+  border-color:rgba(184,240,58,0.45)!important;
+  color:#B8F03A!important;
+}
 body #trainingView .px-voice-btn{
   width:100%!important;
   min-height:42px!important;
