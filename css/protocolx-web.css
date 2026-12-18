@@ -1614,6 +1614,124 @@ body #profileView #pxProfileSave{
   min-height:48px!important;
   border-radius:16px!important;
 }
+
+/* =====================================================
+   SISTEMA 2: 1-TAP HEVY/STRONG WORKOUT TABLE & CLEAN CARDS
+   ===================================================== */
+.px-set-table-head{
+  display:grid;
+  grid-template-columns:34px minmax(0,1fr) minmax(0,1fr) 44px;
+  gap:8px;
+  padding:8px 8px 4px;
+  font-size:11px;
+  color:var(--px-muted);
+  text-align:center;
+  text-transform:uppercase;
+  letter-spacing:0.04em;
+}
+body #trainingView #exercises .px-set-table-row{
+  padding:6px 0!important;
+  margin:4px 0!important;
+  border-radius:0!important;
+  border-top:1px solid rgba(255,255,255,0.06);
+}
+body #trainingView #exercises .set.px-set-grid{
+  display:grid!important;
+  grid-template-columns:34px minmax(0,1fr) minmax(0,1fr) 44px!important;
+  gap:8px!important;
+  padding:6px 8px!important;
+  border-radius:14px!important;
+  align-items:center!important;
+}
+body #trainingView #exercises .set.px-set-grid.done{
+  opacity:1!important;
+  background:rgba(184,240,58,0.08)!important;
+  border:1px solid rgba(184,240,58,0.22)!important;
+}
+.px-set-num{
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  height:40px;
+  border-radius:11px;
+  background:rgba(255,255,255,0.06);
+  color:var(--px-text);
+  font-size:13px;
+  font-weight:700;
+}
+.px-set-num.L{color:#8ac5fa;}
+.px-set-num.R{color:#B8F03A;}
+body #trainingView #exercises .px-set-check{
+  width:44px!important;
+  height:42px!important;
+  min-height:42px!important;
+  padding:0!important;
+  border-radius:12px!important;
+  background:rgba(255,255,255,0.07)!important;
+  border:1px solid rgba(255,255,255,0.16)!important;
+  color:rgba(246,247,244,0.65)!important;
+  font-size:18px!important;
+  line-height:1!important;
+}
+body #trainingView #exercises .px-set-check.active{
+  background:#B8F03A!important;
+  border-color:#B8F03A!important;
+  color:#11130E!important;
+  box-shadow:0 4px 14px rgba(184,240,58,0.3)!important;
+}
+body #trainingView #exercises .px-set-table-row .prev{
+  margin:3px 0 2px 42px!important;
+  font-size:11px!important;
+  opacity:0.7;
+}
+.px-quick-add-set{
+  margin-top:8px;
+}
+body #trainingView .px-quick-add-set button,
+body #trainingView .px-copy-side{
+  width:100%!important;
+  min-height:40px!important;
+  border-radius:14px!important;
+  margin-top:6px!important;
+}
+body #trainingView > .px-training-finish-wrap{
+  grid-template-columns:1fr!important;
+  margin:16px 0 12px!important;
+}
+body #trainingView .px-training-extra-tools{
+  display:grid!important;
+  grid-template-columns:repeat(3,minmax(0,1fr))!important;
+  gap:8px!important;
+  margin:10px 0!important;
+}
+body #trainingView .px-training-extra-tools button{
+  min-height:42px!important;
+  border-radius:14px!important;
+  font-size:12px!important;
+  padding:6px 8px!important;
+}
+.px-training-hint{
+  font-size:12px;
+  color:var(--px-muted);
+  margin:8px 0 0;
+}
+body.px-desktop #usersView .px-client-shortcuts.px-client-shortcuts-v2 button:nth-child(1){
+  grid-column:1 / -1!important;
+}
+body.px-desktop #usersView .px-client-shortcuts.px-client-shortcuts-v2 button:nth-child(2){
+  grid-column:auto!important;
+}
+.px-client-more{
+  margin-top:10px;
+  border-top:1px solid rgba(255,255,255,0.08);
+  padding-top:8px;
+}
+.px-client-more>summary{
+  font-size:13px;
+  color:var(--px-muted);
+  cursor:pointer;
+  padding:4px 0;
+}
 .px-voice-fallback{
   display:grid;
   grid-template-columns:minmax(0,1fr) auto;
