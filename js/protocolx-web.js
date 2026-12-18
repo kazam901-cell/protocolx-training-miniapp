@@ -986,13 +986,24 @@ function pxProgramParse(text,all){
   const armAmount=/^(?:\(\s*)?(?:по\s+(?:1|одной)\s+руке|на\s+(?:1|одну|каждую)\s+руку|для\s+каждой\s+руки|каждой\s+рукой|поочер[её]дно\s+руками|одной\s+рукой)(?![\p{L}\p{N}])/iu;
   const armName=/(?<![\p{L}\p{N}])(?:одной\s+рукой|по\s+(?:1|одной)\s+руке|на\s+(?:1|одну|каждую)\s+руку|поочер[её]дно\s+руками)(?![\p{L}\p{N}])/iu;
   const legName=/(?<![\p{L}\p{N}])(?:на\s+(?:1|одну|каждую)\s+ногу|на\s+одной\s+ноге|одной\s+ногой|поочер[её]дно\s+ногами)(?![\p{L}\p{N}])/iu;
+  const extractRest=note=>{
+    if(!note)return {rest:null,clean:''};
+    const rm=/(?:\(\s*)?отдых\s*[:–—-]?\s*(\d+(?:[.,]\d+)?)(?:\s*[-–—]\s*(\d+(?:[.,]\d+)?))?\s*(мин(?:ут[аы]?)?\.?|м|сек(?:унд[аы]?)?\.?|с)?(?:\s*\))?/iu.exec(note);
+    if(!rm)return {rest:null,clean:note};
+    const rawVal=Number((rm[2]||rm[1]).replace(',','.'));
+    const isMin=/^м/iu.test(rm[3]||'');
+    const sec=Math.max(0,Math.min(600,Math.round(rawVal*(isMin?60:1))));
+    const clean=note.replace(rm[0],' ').replace(/^[\s,;:.–—-]+|[\s,;:.–—-]+$/gu,'').replace(/\s{2,}/g,' ').trim();
+    return {rest:sec>0?sec:null,clean};
+  };
   const makeEx=(label,n,repsText,timed,annotation)=>{
     const name=label.replace(/[\s:–—-]+$/gu,'').trim();
     if(!name||name.length>120||!/\p{L}/u.test(name))return null;
     const arm=armAmount.test(annotation)||armName.test(name);
     const leg=!arm&&(legName.test(annotation)||legName.test(name));
+    const {rest,clean}=extractRest(annotation);
     const {entry,choices}=match(name,timed,arm);
-    const ex=[entry?.name||name,n,repsText,timed?'сек':null,annotation||null,arm?'arm':leg?'leg':(entry?.mode||'')];
+    const ex=[entry?.name||name,n,repsText,timed?'сек':null,clean||null,arm?'arm':leg?'leg':(entry?.mode||''),rest];
     lookup.set(ex,{exercise:ex,original:name,matched:Boolean(entry),choices,arm});
     return ex;
   };
@@ -1117,7 +1128,7 @@ function pxProgramImportPanel(){
         const item=node('li',g.length>1?'Суперсет':'');const lines=node('ul','');
         for(const a of g){
           const m=matching.get(a),line=node('li',''),label=node('span','');
-          const describe=()=>{label.textContent=a[0]+' · '+a[1]+' × '+a[2]+(a[3]?' '+a[3]:'')+(a[5]==='arm'?' · на каждую руку':a[5]==='leg'?' · на каждую ногу':'')+(a[4]?' · '+a[4]:'');};
+          const describe=()=>{label.textContent=a[0]+' · '+a[1]+' × '+a[2]+(a[3]?' '+a[3]:'')+(a[5]==='arm'?' · на каждую руку':a[5]==='leg'?' · на каждую ногу':'')+(a[6]>0?' · отдых '+a[6]+'с':'')+(a[4]?' · '+a[4]:'');};
           describe();line.append(label);
           if(m.matched&&m.original!==a[0])line.append(node('small',' (из текста: '+m.original+')'));
           if(!m.matched){
