@@ -289,12 +289,37 @@ function pxCompleteSet(r,e,primary){
   r.done=pxResultReady(r,e.timed);
   if(r.done&&primary&&!e.timed&&r.statsRir==null)r.statsRir=0;
 }
-function change(id,field,value,e,primary,row,fromCommit=false){let s=ensure(),r=s.sets[id]??={};const wasDone=!!r.done,hadWeight=String(r.weight??'').trim()!=='';if(!s.startedAt&&String(value??'').trim()!=='')s.startedAt=new Date().toISOString();if(primary)pxInitSetMeta(r,e);r[field]=value;
+let pxInputRestTimer=null,pxLastRestTrigger={key:'',at:0};
+function pxClearInputRestTimer(){if(pxInputRestTimer){clearTimeout(pxInputRestTimer);pxInputRestTimer=null;}}
+function pxTriggerRestAfterSet(e,rid,s){
+  const r=s?.sets?.[rid];
+  if(!r||!r.done)return;
+  const bothSidesDone=!e.mode||sides(e.mode).every(([sd])=>s.sets?.[rid.replace(/-(?:L|R)$/,'')+(sd?'-'+sd:'')]?.done);
+  if(!bothSidesDone)return;
+  const exDoneNow=exerciseComplete(e,s);
+  const anyLeft=entries(key(),db[key()]).some(x=>x.prefix!==e.prefix&&!exerciseComplete(x,s));
+  const kind=exDoneNow&&anyLeft?'ex':'set';
+  const tKey=rid+'|'+(r.weight??'')+'|'+(r.reps??'')+'|'+kind;
+  if(pxLastRestTrigger.key===tKey&&pxRestEndAt>Date.now()&&Date.now()-pxLastRestTrigger.at<10000)return;
+  if(kind==='ex'){
+    pxLastRestTrigger={key:tKey,at:Date.now()};
+    pxOpenExercises.set(e.prefix,false);
+    pxStartRestTimer(300,'Переход к следующему упражнению');
+  }else if(e.rest>0){
+    pxLastRestTrigger={key:tKey,at:Date.now()};
+    pxStartRestTimer(e.rest,e.name);
+  }
+}
+function change(id,field,value,e,primary,row,fromCommit=false){let s=ensure(),r=s.sets[id]??={};if(!s.startedAt&&String(value??'').trim()!=='')s.startedAt=new Date().toISOString();if(primary)pxInitSetMeta(r,e);r[field]=value;
   if(field==='reps'||r.done)pxCompleteSet(r,e,primary);
   row.classList.toggle('done',!!r.done);row.querySelector('.px-set-check')?.classList.toggle('active',!!r.done);s.finished=false;delete s.endedAt;save();progress();
   const hasWeight=String(r.weight??'').trim()!=='';
   const bothSidesDone=!e.mode||sides(e.mode).every(([sd])=>s.sets?.[id.replace(/-(?:L|R)$/,'')+(sd?'-'+sd:'')]?.done);
-  if(fromCommit&&e.rest>0&&r.done&&bothSidesDone&&(e.timed?!wasDone:hasWeight))pxStartRestTimer(e.rest,e.name);
+  pxClearInputRestTimer();
+  if(r.done&&bothSidesDone&&(e.timed||hasWeight)){
+    if(fromCommit)pxTriggerRestAfterSet(e,id,s);
+    else pxInputRestTimer=setTimeout(()=>pxTriggerRestAfterSet(e,id,s),900);
+  }
 }
 let pxRestTimerId=null,pxRestHideId=null,pxRestEndAt=0,pxRestTotal=0,pxAudioCtx=null,pxBellUrl=null;
 function pxMakeBellWavUrl(){
@@ -623,7 +648,7 @@ function pxSyncAutoFold(card,complete,editing){
     pxSetExerciseOpen(card,false);
     const next=pxOpenNextIncomplete(card);
     if(next){
-      pxStartRestTimer(300,'Переход к следующему упражнению');
+      if(!(pxRestEndAt>Date.now()&&pxRestTotal===300))pxStartRestTimer(300,'Переход к следующему упражнению');
       requestAnimationFrame(()=>{pxReorderExercisesDom();next.scrollIntoView({behavior:'smooth',block:'start'});});
     }
   }
@@ -804,16 +829,11 @@ function pxToggleSetDone(rid,e,primary,row,wInp,rInp,prev){
   const chk=row.querySelector('.px-set-check');
   if(chk)chk.classList.toggle('active',!!r.done);
   s.finished=false;delete s.endedAt;save();progress();
+  pxClearInputRestTimer();
   if(!wasDone&&r.done){
-    const bothSidesDone=!e.mode||sides(e.mode).every(([sd])=>s.sets?.[rid.replace(/-(?:L|R)$/,'')+(sd?'-'+sd:'')]?.done);
-    const exDoneNow=exerciseComplete(e,session());
-    const anyLeft=entries(key(),db[key()]).some(x=>x.prefix!==e.prefix&&!exerciseComplete(x,session()));
-    if(exDoneNow&&anyLeft){
-      pxOpenExercises.set(e.prefix,false);
-      pxStartRestTimer(300,'Переход к следующему упражнению');
-    }else if(e.rest>0&&bothSidesDone){
-      pxStartRestTimer(e.rest,e.name);
-    }
+    pxTriggerRestAfterSet(e,rid,s);
+  }else if(wasDone&&!r.done){
+    pxLastRestTrigger={key:'',at:0};
   }
 }
 function appendSet(box,e,id,n,head=null){for(let [side,label] of sides(e.mode)){let rid=id+(side?'-'+side:''),r=session().sets[rid]||{},row=node('div','');row.className='set px-set-grid'+(r.done?' done':'');const numBadge=node('span',(n!==null?String(n+1):'+')+(side?' '+side:''));numBadge.className='px-set-num'+(side?' '+side:'');row.append(numBadge);let prev=n===null?null:previous(e,n,side);const wInp=document.createElement('input'),rInp=document.createElement('input');for(let [field,inp] of [['weight',wInp],['reps',rInp]]){inp.type='number';inp.min=0;inp.step=field==='weight'?'any':'1';inp.inputMode='decimal';inp.placeholder=field==='weight'?(prev?.weight!=null?String(prev.weight):'кг'):(prev?.reps!=null?String(prev.reps):(e.a?.[2]||'повт.')+(e.timed?' с':''));inp.value=r[field]??'';inp.disabled=e.timed&&field==='weight';inp.setAttribute('aria-label',(label?label+' ':'')+(field==='weight'?'Вес':e.timed?'Секунды':'Повторы'));inp.oninput=()=>change(rid,field,inp.value,e,n!==null,row,false);inp.onchange=()=>change(rid,field,inp.value,e,n!==null,row,true);row.append(inp)}
